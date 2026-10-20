@@ -1,0 +1,56 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getCollection } from 'astro:content';
+import { sortByOrder } from '~/utils/contentOrder';
+import { cardData } from '~/utils/card';
+import { Icon } from 'astro-icon/components';
+
+const members = sortByOrder(await getCollection('team'), 'team').map((member) => ({
+  id: member.id,
+  ...cardData(member.data),
+}));
+
+const metadata = {
+  title: 'Команда',
+  description: 'Наша команда: специалисты по маркировке и автоматизации производства.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="px-4 md:px-6 py-12 md:py-16 lg:py-20 mx-auto max-w-7xl">
+    <div class="mb-8 md:mb-12 text-center max-w-3xl mx-auto">
+      <h1 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl">Команда</h1>
+      <p class="mt-4 text-muted text-pretty text-xl">Люди, которые проектируют и внедряют системы маркировки</p>
+    </div>
+
+    {
+      members.length > 0 ? (
+        <div class="grid gap-4 md:gap-6 gap-x-12 lg:grid-cols-3 sm:grid-cols-2">
+          {members.map((member) => (
+            <a
+              href={`/team/${member.id}`}
+              class="relative flex flex-col items-center text-center rounded-lg shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur border border-[#ffffff29] bg-white dark:bg-slate-900 p-6 transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.15)] hover:border-primary/40"
+            >
+              {member.photo ? (
+                <img
+                  src={member.photo}
+                  alt={member.name}
+                  class="w-28 h-28 rounded-full object-cover mb-4"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="w-28 h-28 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center mb-4">
+                  <Icon name="tabler:user" class="w-12 h-12 text-gray-400" />
+                </div>
+              )}
+              <h3 class="text-xl font-bold">{member.name}</h3>
+              <p class="text-muted mt-1">{member.role}</p>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="text-center text-muted">Файлы команды ещё не добавлены в <code>src/content/team/</code></p>
+      )
+    }
+  </section>
+</Layout>

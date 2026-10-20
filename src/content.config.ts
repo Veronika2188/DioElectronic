@@ -2,6 +2,19 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
+// Блок `card:` в шапке md-файла — как карточка выглядит в списке.
+// Любое поле здесь перебивает одноимённое поле верхнего уровня.
+// Все поля внутри card необязательны: чего нет в блоке, берётся из
+// общих полей страницы — дублировать не нужно.
+const cardOverride = <T extends z.ZodRawShape>(shape: T) =>
+  z
+    .object(
+      Object.fromEntries(
+        Object.entries(shape).map(([key, field]) => [key, (field as z.ZodType).optional()])
+      )
+    )
+    .optional();
+
 const metadataDefinition = () =>
   z
     .object({
@@ -48,7 +61,7 @@ const metadataDefinition = () =>
     .optional();
 
 const postCollection = defineCollection({
-  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/data/post' }),
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/blog' }),
   schema: z.object({
     publishDate: z.date().optional(),
     updateDate: z.date().optional(),
@@ -64,10 +77,89 @@ const postCollection = defineCollection({
     tags: z.array(z.string()).optional(),
     author: z.string().optional(),
 
+    card: cardOverride({
+      title: z.string(),
+      excerpt: z.string(),
+      image: z.string(),
+      imageAlt: z.string(),
+      category: z.string(),
+    }),
+
     metadata: metadataDefinition(),
+  }),
+});
+
+const usecases = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/usecases' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    icon: z.string().optional(),
+    price: z.string().optional(),
+    time: z.string().optional(),
+    /** Идентификаторы (id файлов) оборудования из каталога, используемого в решении */
+    equipment: z.array(z.string()).optional(),
+    card: cardOverride({
+      title: z.string(),
+      description: z.string(),
+      icon: z.string(),
+    }),
+  }),
+});
+
+const catalog = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/catalog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    icon: z.string().optional(),
+    category: z.string().optional(),
+    card: cardOverride({
+      title: z.string(),
+      description: z.string(),
+      icon: z.string(),
+      category: z.string(),
+    }),
+  }),
+});
+
+const team = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/team' }),
+  schema: z.object({
+    name: z.string(),
+    role: z.string(),
+    photo: z.string().optional(),
+    telegram: z.string().optional(),
+    card: cardOverride({
+      name: z.string(),
+      role: z.string(),
+      photo: z.string(),
+    }),
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    image: z.string().optional(),
+    partner: z.string().optional(),
+    partnerUrl: z.string().optional(),
+    icon: z.string().optional(),
+    card: cardOverride({
+      title: z.string(),
+      description: z.string(),
+      icon: z.string(),
+      image: z.string(),
+    }),
   }),
 });
 
 export const collections = {
   post: postCollection,
+  usecases,
+  catalog,
+  team,
+  projects,
 };

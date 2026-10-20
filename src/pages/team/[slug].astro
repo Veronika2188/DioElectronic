@@ -1,0 +1,44 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('team');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Layout metadata={{ title: entry.data.name }}>
+  <section class="px-6 py-12 max-w-4xl mx-auto">
+    <div class="flex flex-col sm:flex-row items-center gap-6 mb-8">
+      {entry.data.photo ? (
+        <img src={entry.data.photo} alt={entry.data.name} class="w-32 h-32 rounded-full object-cover" />
+      ) : (
+        <div class="w-32 h-32 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+          <Icon name="tabler:user" class="w-16 h-16 text-gray-400" />
+        </div>
+      )}
+      <div>
+        <h1 class="text-4xl font-bold mb-2">{entry.data.name}</h1>
+        <p class="text-xl text-muted">{entry.data.role}</p>
+        {entry.data.telegram && (
+          <a href={`https://t.me/${entry.data.telegram}`} class="inline-flex items-center gap-1 mt-2 text-primary hover:underline">
+            <Icon name="tabler:brand-telegram" class="w-4 h-4" />
+            {entry.data.telegram}
+          </a>
+        )}
+      </div>
+    </div>
+    <hr class="my-6" />
+    <div class="prose dark:prose-invert">
+      <Content />
+    </div>
+  </section>
+</Layout>

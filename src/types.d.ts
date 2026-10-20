@@ -24,6 +24,18 @@ export interface Post {
   tags?: Taxonomy[];
   author?: string;
 
+  /**
+   * Поля из блока `card:` — как новость выглядит в списке.
+   * Перебивают одноимённые поля страницы; чего нет — берётся сверху.
+   */
+  card?: {
+    title?: string;
+    excerpt?: string;
+    image?: ImageMetadata | string;
+    imageAlt?: string;
+    category?: Taxonomy;
+  };
+
   metadata?: MetaData;
 
   draft?: boolean;
@@ -284,7 +296,7 @@ export interface Content extends Omit<Headline, 'classes'>, Widget {
   callToAction?: CallToAction;
 }
 
-export interface Contact extends Omit<Headline, 'classes'>, Form, Widget {}
+export interface Contact extends Omit<Headline, 'classes'>, Form, Widget { }
 
 export interface ComparisonColumn {
   title: string;

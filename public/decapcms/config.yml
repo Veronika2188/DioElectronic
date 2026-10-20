@@ -8,7 +8,7 @@ public_folder: '/_astro'
 collections:
   - name: 'post'
     label: 'Post'
-    folder: 'src/data/post'
+    folder: 'src/content/blog'
     create: true
     fields:
       - { label: 'Title', name: 'title', widget: 'string' }

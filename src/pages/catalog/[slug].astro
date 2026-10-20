@@ -1,0 +1,45 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { getCatalogUsecases } from '~/utils/relations';
+import { cardData } from '~/utils/card';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('catalog');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const usecases = (await getCatalogUsecases(entry.id)).map((item) => ({
+  id: item.id,
+  ...cardData(item.data),
+}));
+---
+
+<Layout metadata={{ title: entry.data.title }}>
+  <section class="px-6 py-12 max-w-4xl mx-auto prose dark:prose-invert">
+    <h1 class="text-4xl font-bold mb-4">{entry.data.title}</h1>
+    <p class="text-xl text-gray-500 mb-8">{entry.data.description}</p>
+    <hr class="my-6" />
+    <Content />
+
+    {usecases.length > 0 ? (
+      <>
+        <hr class="my-10" />
+        <h2 class="text-2xl font-bold mt-8 mb-4">Решаемые задачи</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          {usecases.map((item) => (
+            <a href={"/usecases/" + item.id} class="block p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              <h3 class="font-semibold text-lg">{item.title}</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{item.description}</p>
+            </a>
+          ))}
+        </div>
+      </>
+    ) : null}
+  </section>
+</Layout>

@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import type { Post, Taxonomy } from '~/types';
 import { APP_BLOG } from 'astrowind:config';
 import { cleanSlug, trimSlash, BLOG_BASE, POST_PERMALINK_PATTERN, CATEGORY_BASE, TAG_BASE } from './permalinks';
+import { sortByOrder } from './contentOrder';
 
 const generatePermalink = async ({
   id,
@@ -56,6 +57,7 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     author,
     draft = false,
     metadata = {},
+    card: rawCard,
   } = data;
 
   const slug = cleanSlug(id);
@@ -64,15 +66,29 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
 
   const category = rawCategory
     ? {
-        slug: cleanSlug(rawCategory),
-        title: rawCategory,
-      }
+      slug: cleanSlug(rawCategory),
+      title: rawCategory,
+    }
     : undefined;
 
   const tags = rawTags.map((tag: string) => ({
     slug: cleanSlug(tag),
     title: tag,
   }));
+
+  // Блок `card:` — только переопределения для карточки в списке.
+  // Страница поста при этом сохраняет общие title/excerpt/image.
+  const card = rawCard
+    ? {
+      title: rawCard.title,
+      excerpt: rawCard.excerpt,
+      image: rawCard.image,
+      imageAlt: rawCard.imageAlt,
+      category: rawCard.category
+        ? { slug: cleanSlug(rawCard.category), title: rawCard.category }
+        : undefined,
+    }
+    : undefined;
 
   return {
     id: id,
@@ -90,6 +106,8 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     category: category,
     tags: tags,
     author: author,
+
+    card: card,
 
     draft: draft,
 
@@ -110,7 +128,13 @@ const load = async function (): Promise<Array<Post>> {
     .sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf())
     .filter((post) => !post.draft);
 
-  return results;
+  // Порядок из src/contentOrder.md: перечисленные новости — первыми (в порядке
+  // строк списка), остальные — по дате публикации (новые в начало).
+  return sortByOrder(
+    results,
+    'blog',
+    (a, b) => b.publishDate.valueOf() - a.publishDate.valueOf()
+  );
 };
 
 let _posts: Array<Post>;

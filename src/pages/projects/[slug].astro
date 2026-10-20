@@ -1,0 +1,40 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Layout metadata={{ title: entry.data.title }}>
+  <section class="px-6 py-12 max-w-4xl mx-auto">
+    <h1 class="text-4xl font-bold mb-4">{entry.data.title}</h1>
+    <p class="text-xl text-muted mb-4">{entry.data.description}</p>
+    {entry.data.partner && (
+      <p class="flex items-center gap-2 text-muted mb-6">
+        <Icon name="tabler:building-bank" class="w-5 h-5" />
+        {entry.data.partnerUrl ? (
+          <a href={entry.data.partnerUrl} class="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+            {entry.data.partner}
+          </a>
+        ) : (
+          entry.data.partner
+        )}
+      </p>
+    )}
+    {entry.data.image && <img src={entry.data.image} alt={entry.data.title} class="w-full rounded-lg mb-8" />}
+    <hr class="my-6" />
+    <div class="prose dark:prose-invert">
+      <Content />
+    </div>
+  </section>
+</Layout>

@@ -293,7 +293,7 @@ Ask your AI coding assistant. AstroWind is _AI-ready_: the repository ships an [
 Every section is a component in `src/components/widgets/` with typed props. The catalogue with props and where each one is demoed is in [`.agents/skills/use-widgets.md`](./.agents/skills/use-widgets.md); the six pages in `src/pages/landing/` show them combined into complete landing pages.
 
 **Where do blog posts go?**
-`src/data/post/` as `.md` or `.mdx` files. They are read at build time.
+`src/content/blog/` as `.md` or `.mdx` files. They are read at build time.
 
 **Where do I change colors and fonts?**
 Colors in `src/components/CustomStyles.astro` (CSS variables for light and dark), Tailwind tokens and utilities in `src/assets/styles/tailwind.css`, fonts in the `fonts` entry of `astro.config.ts`.
