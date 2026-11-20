@@ -219,6 +219,8 @@ export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' |
   content?: string;
   actions?: string | CallToAction[];
   image?: string | HeroImage;
+  /** `left` aligns the headline, subtitle and actions to the left edge. */
+  align?: 'left' | 'center';
 }
 
 export interface Stats extends Omit<Headline, 'classes'>, Widget {
@@ -259,6 +261,14 @@ export interface Features extends Omit<Headline, 'classes'>, Widget {
   defaultIcon?: string;
   isBeforeContent?: boolean;
   isAfterContent?: boolean;
+  /** Optional call-to-action shown at the right edge of the headline row. */
+  cta?: CallToAction;
+  /** `left` puts the headline on the left edge and the CTA on the right. */
+  align?: 'left' | 'center';
+  /** Text + CTA group pinned to the right edge of the headline row. */
+  right?: { text?: string; cta?: CallToAction };
+  /** Row rendered under the cards: text at the left edge, CTA in the middle, `textAfter` at the right edge. */
+  bottom?: { text?: string; cta?: CallToAction; textAfter?: string };
 }
 
 export interface Faqs extends Omit<Headline, 'classes'>, Widget {
@@ -296,7 +306,12 @@ export interface Content extends Omit<Headline, 'classes'>, Widget {
   callToAction?: CallToAction;
 }
 
-export interface Contact extends Omit<Headline, 'classes'>, Form, Widget { }
+export interface Contact extends Omit<Headline, 'classes'>, Form, Widget {
+  /** Phone number shown above the form, e.g. "+7 (900) 000-00-00". */
+  phone?: string;
+  /** Messenger / social links shown as icon buttons above the form. */
+  socials?: Array<{ icon: string; href: string; label: string }>;
+}
 
 export interface ComparisonColumn {
   title: string;

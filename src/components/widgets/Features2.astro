@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { twMerge } from 'tailwind-merge';
 import Button from '~/components/ui/Button.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
@@ -13,6 +14,10 @@ const {
   items = [],
   columns = 3,
   defaultIcon,
+  cta,
+  right,
+  bottom,
+  align = 'center',
 
   id,
   isDark = false,
@@ -22,12 +27,45 @@ const {
 
 const columnsClass = getColumnsClass(columns);
 
+const isLeft = align === 'left';
+const hasSide = Boolean(right || cta);
+
+const headlineClasses = {
+  container: twMerge(
+    'max-w-3xl',
+    isLeft ? 'text-left mx-0 md:mx-0' : 'text-center md:mx-auto',
+    hasSide ? 'mb-0 md:mb-0' : ''
+  ),
+  ...(classes?.headline as Record<string, string> | undefined),
+};
+
 const cardClass =
   'relative flex flex-col rounded-lg shadow-[0_4px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur border border-[#ffffff29] bg-white dark:bg-slate-900 p-6 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade';
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
-  <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
+  {
+    (title || subtitle || tagline || hasSide) && (
+      <div
+        class:list={[
+          'mb-8 md:mb-12',
+          isLeft && hasSide ? 'flex flex-col gap-6 md:flex-row md:items-end md:justify-between' : '',
+        ]}
+      >
+        <Headline title={title} subtitle={subtitle} tagline={tagline} classes={headlineClasses} />
+        {right ? (
+          <div class="shrink-0 md:ml-auto md:text-right">
+            {right.text && <p class="text-muted mb-4 max-w-sm md:ml-auto">{right.text}</p>}
+            {right.cta && <Button {...right.cta} />}
+          </div>
+        ) : cta ? (
+          <div class="shrink-0">
+            <Button {...cta} />
+          </div>
+        ) : null}
+      </div>
+    )
+  }
 
   {
     items.length > 0 && (
@@ -55,6 +93,20 @@ const cardClass =
             </Card>
           );
         })}
+      </div>
+    )
+  }
+
+  {
+    bottom && (
+      <div class="mt-10 md:mt-12 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        {bottom.text && <p class="text-lg font-medium text-heading">{bottom.text}</p>}
+        {bottom.cta && (
+          <div class="shrink-0">
+            <Button {...bottom.cta} />
+          </div>
+        )}
+        {bottom.textAfter && <p class="text-lg font-medium text-heading">{bottom.textAfter}</p>}
       </div>
     )
   }

@@ -9,6 +9,7 @@ import { cardData } from '~/utils/card';
 
 const allUsecases = sortByOrder(await getCollection('usecases'), 'usecases');
 const allCatalog = sortByOrder(await getCollection('catalog'), 'catalog');
+const allProjects = sortByOrder(await getCollection('projects'), 'projects');
 
 const usecaseCards = allUsecases.map((item) => {
   const card = cardData(item.data);
@@ -30,6 +31,16 @@ const catalogCards = allCatalog.map((item) => {
   };
 });
 
+const projectCards = allProjects.map((item) => {
+  const card = cardData(item.data);
+  return {
+    title: card.title,
+    description: card.description,
+    icon: card.icon || 'tabler:building-factory',
+    href: `/projects/${item.id}`,
+  };
+});
+
 const metadata = {
   title: 'Главная — Оборудование для маркировки',
 };
@@ -37,14 +48,13 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <Hero
+    align="left"
     actions={[
-      { variant: 'primary', text: 'Смотреть каталог', href: '#catalog' },
-      { text: 'Готовые решения', href: '#usecases' },
+      { variant: 'primary', text: 'Наше оборудование', href: '#catalog', icon: 'tabler:arrow-right' },
+      { text: 'Заказать у нас комплекс', href: '#contact' },
     ]}
   >
-    <Fragment slot="title">
-      Оборудование и ПО для <span class="text-accent highlight">маркировки и этикетирования</span>
-    </Fragment>
+    <Fragment slot="title">Оборудование и ПО для маркировки и этикетирования</Fragment>
     <Fragment slot="subtitle">
       Комплексные решения для малых предприятий: сериализация, отбраковка и групповая упаковка.
     </Fragment>
@@ -52,22 +62,57 @@ const metadata = {
 
   <Features2
     id="usecases"
-    title="Готовые решения (Usecase)"
-    subtitle="Выберите направление, чтобы узнать подробности, стоимость и нормативную базу"
+    align="left"
+    title="Какие проблемы мы решаем"
+    subtitle="Подберём оборудование и ПО под конкретную задачу вашего производства."
     items={usecaseCards}
+    bottom={{
+      text: 'У Вас уникальная проблема?',
+      cta: { text: 'Свяжитесь с нами', href: '#contact', icon: 'tabler:arrow-right' },
+      textAfter: 'и мы поможем её решить',
+    }}
   />
 
   <Features2
     id="catalog"
-    title="Каталог оборудования и ПО"
-    subtitle="Оборудование и софт для работы с маркировкой"
+    align="left"
+    title="Какое оборудование мы производим"
+    subtitle="Проектируем и производим оборудование для маркировки, контроля качества и упаковки."
     items={catalogCards}
+    right={{
+      text: 'Хотите узнать о нашем оборудовании подробнее?',
+      cta: { text: 'Получить коммерческое предложение', href: '#contact', icon: 'tabler:arrow-right' },
+    }}
+  />
+
+  <Features2
+    id="services"
+    align="left"
+    title="Услуги после установки оборудования"
+    subtitle="Остаёмся на связи после запуска: диагностика, плановое обслуживание и оперативная поддержка."
+  />
+
+  <Features2
+    id="projects"
+    align="left"
+    title="Наши клиенты"
+    subtitle="Системы маркировки, которые уже работают на предприятиях."
+    items={projectCards}
+    bottom={{
+      text: 'Хотите быть среди них?',
+      cta: { text: 'Связаться с нами', href: '#contact' },
+    }}
   />
 
   <Contact
     id="contact"
-    title="Оставить заявку"
-    subtitle="Заполните форму, и мы подберём оборудование под ваши задачи"
+    title="Форма связи"
+    phone="+7 (900) 000-00-00"
+    socials={[
+      { icon: 'tabler:brand-telegram', href: '#', label: 'Telegram' },
+      { icon: 'tabler:brand-whatsapp', href: '#', label: 'WhatsApp' },
+      { icon: 'tabler:brand-vk', href: '#', label: 'ВКонтакте' },
+    ]}
     inputs={[
       { type: 'text', name: 'name', label: 'Ваше имя' },
       { type: 'email', name: 'email', label: 'Email или Телефон' },

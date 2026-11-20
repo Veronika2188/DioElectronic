@@ -15,8 +15,11 @@ const {
   image = await Astro.slots.render('image'),
 
   id,
+  align = 'center',
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
+
+const isLeft = align === 'left';
 
 // `image.aspect: 'auto'` shows the picture whole (transparent illustrations);
 // the default crops it to the hero frame.
@@ -33,7 +36,7 @@ const imageWhole = imageAspect === 'auto';
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
     <div class="py-12 md:py-20">
-      <div class="text-center pb-10 md:pb-16 max-w-5xl mx-auto">
+      <div class:list={['pb-10 md:pb-16 max-w-5xl', isLeft ? 'text-left' : 'text-center mx-auto']}>
         {
           badge && (
             <span class="inline-block mb-4 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary dark:bg-primary/25 dark:text-blue-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
@@ -57,7 +60,7 @@ const imageWhole = imageAspect === 'auto';
             />
           )
         }
-        <div class="max-w-3xl mx-auto">
+        <div class:list={['max-w-3xl', isLeft ? '' : 'mx-auto']}>
           {
             subtitle && (
               <p
@@ -68,7 +71,12 @@ const imageWhole = imageAspect === 'auto';
           }
           {
             actions && (
-              <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+              <div
+                class:list={[
+                  'max-w-xs sm:max-w-md flex flex-nowrap flex-col sm:flex-row gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+                  isLeft ? 'sm:justify-start' : 'm-auto sm:justify-center',
+                ]}
+              >
                 {Array.isArray(actions) ? (
                   actions.map((action) => (
                     <div class="flex w-full sm:w-auto">
