@@ -1,10 +1,13 @@
 ---
 import { APP_BLOG } from 'astrowind:config';
 
-import { getRelatedPosts } from '~/utils/blog';
-import BlogHighlightedPosts from '~/components/widgets/BlogHighlightedPosts.astro';
-import type { Post } from '~/types';
+import PostsGrid from '~/components/blog/PostsGrid.astro';
+import SectionTint from '~/components/common/SectionTint.astro';
+import Button from '~/components/ui/Button.astro';
+
+import { findLatestPosts, getRelatedPosts } from '~/utils/blog';
 import { getBlogPermalink } from '~/utils/permalinks';
+import type { Post } from '~/types';
 
 export interface Props {
   post: Post;
@@ -12,20 +15,25 @@ export interface Props {
 
 const { post } = Astro.props;
 
-const relatedPosts = post.tags ? await getRelatedPosts(post, 4) : [];
+// Связанные по тегам; если тегов нет — три свежие публикации, кроме текущей
+const tagged = post.tags ? await getRelatedPosts(post, 3) : [];
+const related =
+  tagged.length > 0
+    ? tagged
+    : (await findLatestPosts({ count: 6 })).filter((entry) => entry.id !== post.id).slice(0, 3);
 ---
 
 {
-  APP_BLOG.isRelatedPostsEnabled ? (
-    <BlogHighlightedPosts
-      classes={{
-        container:
-          'pt-0 lg:pt-0 md:pt-0 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
-      }}
-      title="Related Posts"
-      linkText="View All Posts"
-      linkUrl={getBlogPermalink()}
-      postIds={relatedPosts.map((post) => post.id)}
-    />
-  ) : null
+  APP_BLOG.isRelatedPostsEnabled && related.length > 0 && (
+    <section class="relative">
+      <SectionTint />
+      <div class="relative mx-auto max-w-7xl px-4 py-16 md:px-6 lg:py-20">
+        <div class="mb-8 flex flex-col gap-4 md:mb-12 md:flex-row md:items-center md:justify-between">
+          <h2 class="type-h2 font-bold text-heading text-balance">Похожие материалы</h2>
+          <Button variant="tertiary" text="Все статьи" href={getBlogPermalink()} icon="tabler:arrow-right" />
+        </div>
+        <PostsGrid posts={related} />
+      </div>
+    </section>
+  )
 }

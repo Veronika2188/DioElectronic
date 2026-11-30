@@ -1,6 +1,7 @@
 ---
 import Image from '~/components/common/Image.astro';
 import Button from '~/components/ui/Button.astro';
+import { Icon } from 'astro-icon/components';
 
 import type { Hero as Props } from '~/types';
 
@@ -16,10 +17,17 @@ const {
 
   id,
   align = 'center',
+  scrollTo,
+  theme = 'light',
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
 
 const isLeft = align === 'left';
+// `theme: 'dark'` — для первого экрана с тёмной фотографией: текст становится белым.
+const isDarkHero = theme === 'dark';
+const taglineClass = isDarkHero ? 'text-blue-200' : 'text-secondary dark:text-blue-200';
+const titleClass = isDarkHero ? 'text-white' : 'text-heading';
+const subtitleClass = isDarkHero ? 'text-white/85' : 'text-muted dark:text-slate-300';
 
 // `image.aspect: 'auto'` shows the picture whole (transparent illustrations);
 // the default crops it to the hero frame.
@@ -27,19 +35,21 @@ const { aspect: imageAspect, ...imageProps } = typeof image === 'object' && imag
 const imageWhole = imageAspect === 'auto';
 ---
 
-<section class="relative md:-mt-[76px] not-prose" {...id ? { id } : {}}>
+<section
+  class="relative flex min-h-[100svh] flex-col justify-center not-prose md:-mt-[76px] md:pt-[76px]"
+  {...id ? { id } : {}}
+>
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
     <slot name="bg">
       {bg ? <Fragment set:html={bg} /> : null}
     </slot>
   </div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
+  <div class="relative w-full max-w-7xl mx-auto px-4 md:px-6">
     <div class="py-12 md:py-20">
-      <div class:list={['pb-10 md:pb-16 max-w-5xl', isLeft ? 'text-left' : 'text-center mx-auto']}>
+      <div class:list={['pb-10 md:pb-16', isLeft ? 'text-left max-w-4xl' : 'text-center mx-auto max-w-5xl']}>
         {
           badge && (
-            <span class="inline-block mb-4 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary dark:bg-primary/25 dark:text-blue-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+            <span class="inline-block mb-4 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 type-body font-bold uppercase tracking-wide text-primary dark:bg-primary/25 dark:text-blue-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
               {badge}
             </span>
           )
@@ -47,7 +57,10 @@ const imageWhole = imageAspect === 'auto';
         {
           tagline && (
             <p
-              class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+              class:list={[
+                'type-body font-bold tracking-wide uppercase intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+                taglineClass,
+              ]}
               set:html={tagline}
             />
           )
@@ -55,7 +68,10 @@ const imageWhole = imageAspect === 'auto';
         {
           title && (
             <h1
-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+              class:list={[
+                'type-display font-bold mb-4 font-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+                titleClass,
+              ]}
               set:html={title}
             />
           )
@@ -64,7 +80,10 @@ const imageWhole = imageAspect === 'auto';
           {
             subtitle && (
               <p
-                class="text-xl text-muted mb-6 dark:text-slate-300 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+                class:list={[
+                  'type-lead mb-6 text-pretty intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+                  subtitleClass,
+                ]}
                 set:html={subtitle}
               />
             )
@@ -73,14 +92,26 @@ const imageWhole = imageAspect === 'auto';
             actions && (
               <div
                 class:list={[
-                  'max-w-xs sm:max-w-md flex flex-nowrap flex-col sm:flex-row gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+                  'max-w-xs sm:max-w-fit flex flex-nowrap flex-col sm:flex-row gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
                   isLeft ? 'sm:justify-start' : 'm-auto sm:justify-center',
                 ]}
               >
                 {Array.isArray(actions) ? (
                   actions.map((action) => (
                     <div class="flex w-full sm:w-auto">
-                      <Button {...(action || {})} class="w-full sm:mb-0" />
+                      <Button
+                        {...(action || {})}
+                        class={[
+                          'w-full whitespace-nowrap sm:mb-0',
+                          // На тёмном первом экране текстовая кнопка тоже светлая:
+                          // стеклянная заливка без обводки
+                          isDarkHero && action?.variant === 'tertiary'
+                            ? 'bg-white/10 text-white/85 hover:bg-white/20 hover:text-white'
+                            : '',
+                        ]
+                          .filter(Boolean)
+                          .join(' ')}
+                      />
                     </div>
                   ))
                 ) : (
@@ -121,4 +152,19 @@ const imageWhole = imageAspect === 'auto';
       </div>
     </div>
   </div>
+
+  {
+    scrollTo && (
+      <a
+        href={scrollTo}
+        aria-label="Перейти к следующему блоку"
+        class:list={[
+          'absolute bottom-6 left-1/2 -translate-x-1/2 transition-colors motion-safe:animate-bounce',
+          isDarkHero ? 'text-white/85 hover:text-white' : 'text-primary hover:text-secondary',
+        ]}
+      >
+        <Icon name="tabler:chevron-down" class="h-10 w-10" />
+      </a>
+    )
+  }
 </section>

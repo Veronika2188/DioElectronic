@@ -3,6 +3,7 @@ title: "Программное обеспечение DioTrack"
 description: "Управление заказами кодов маркировки, агрегацией и обменом с ГИС МТ."
 icon: "tabler:settings"
 category: "ПО"
+image: "/images/photos/diotrack.jpg"
 card:
   title: "Программное обеспечение DioTrack"
   description: "Управление заказами кодов маркировки, агрегацией и обменом с ГИС МТ."

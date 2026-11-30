@@ -29,6 +29,26 @@ const columnsClass = getColumnsClass(columns);
 
 const isLeft = align === 'left';
 const hasSide = Boolean(right || cta);
+const isBottomStacked = bottom?.layout === 'stacked';
+const isBottomCentered = bottom?.layout === 'centered';
+const bottomClass = isBottomStacked
+  ? 'flex flex-col items-center gap-5 text-center'
+  : isBottomCentered
+    ? 'flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-center'
+    : 'flex flex-col gap-4 md:flex-row md:items-center md:justify-between';
+
+// Emphasis for the row under the cards: an accent call-out (larger type, no
+// divider line — the block starts where the line used to be), or a white panel.
+const isBottomAccent = bottom?.highlight === 'accent';
+const bottomHighlightClass =
+  bottom?.highlight === 'panel'
+    ? 'mx-auto max-w-4xl rounded-lg border border-gray-200 bg-white p-8 shadow-[0_4px_30px_rgba(0,0,0,0.08)] md:p-10 dark:border-gray-700 dark:bg-slate-900'
+    : '';
+
+// Подписи рядом с CTA идут тем же кеглем, что текст кнопки: в обычном ряду —
+// `type-body`, в акцентном блоке под карточками — на ступень крупнее.
+const bottomTextClass = isBottomAccent ? 'font-bold type-lead text-heading text-balance' : 'type-body text-heading';
+const bottomTextAfterClass = isBottomAccent ? 'type-lead text-muted' : 'type-body text-muted';
 
 const headlineClasses = {
   container: twMerge(
@@ -39,8 +59,11 @@ const headlineClasses = {
   ...(classes?.headline as Record<string, string> | undefined),
 };
 
-const cardClass =
-  'relative flex flex-col rounded-lg shadow-[0_4px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur border border-[#ffffff29] bg-white dark:bg-slate-900 p-6 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade';
+const cardClass = twMerge(
+  'relative flex flex-col rounded-md border border-gray-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+  // Секция может переопределить вид карточки (например, на тёмной полосе)
+  (classes?.card as string) ?? ''
+);
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
@@ -49,14 +72,18 @@ const cardClass =
       <div
         class:list={[
           'mb-8 md:mb-12',
-          isLeft && hasSide ? 'flex flex-col gap-6 md:flex-row md:items-end md:justify-between' : '',
+          isLeft && hasSide ? 'flex flex-col gap-6 md:flex-row md:items-center md:justify-between' : '',
         ]}
       >
         <Headline title={title} subtitle={subtitle} tagline={tagline} classes={headlineClasses} />
         {right ? (
-          <div class="shrink-0 md:ml-auto md:text-right">
-            {right.text && <p class="text-muted mb-4 max-w-sm md:ml-auto">{right.text}</p>}
-            {right.cta && <Button {...right.cta} />}
+          <div class="flex shrink-0 flex-col items-center gap-3 md:ml-auto">
+            {right.text && <p class="type-body max-w-sm text-balance text-center text-muted">{right.text}</p>}
+            {right.cta && (
+              <div class="shrink-0">
+                <Button {...right.cta} />
+              </div>
+            )}
           </div>
         ) : cta ? (
           <div class="shrink-0">
@@ -70,7 +97,7 @@ const cardClass =
   {
     items.length > 0 && (
       <div class:list={['grid gap-4 md:gap-6 gap-x-12', columnsClass]}>
-        {items.map(({ title: itemTitle, description, icon, callToAction, href }) => {
+        {items.map(({ title: itemTitle, description, icon, image, callToAction, href }) => {
           // Items with `href` render as a link: the whole card is clickable.
           const Card = href ? 'a' : 'div';
           return (
@@ -78,13 +105,24 @@ const cardClass =
               href={href}
               class:list={[
                 cardClass,
+                // Свои состояния наведения — только если карточка не переопределена
                 href &&
-                  'transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.15)] hover:border-primary/40',
+                  !classes?.card &&
+                  'transition hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-slate-800/60',
               ]}
             >
-              {(icon || defaultIcon) && <Icon name={icon || defaultIcon} class="mb-6 w-12 h-12 text-primary" />}
-              <h3 class="text-xl font-bold">{itemTitle}</h3>
-              {description && <p class="text-muted mt-2" set:html={description} />}
+              {image ? (
+                <img
+                  src={typeof image === 'string' ? image : image.src}
+                  alt={itemTitle ? `Изображение: ${itemTitle}` : ''}
+                  loading="lazy"
+                  class="mb-6 w-full rounded-md border border-gray-200 object-cover dark:border-slate-700"
+                />
+              ) : icon || defaultIcon ? (
+                <Icon name={icon || defaultIcon} class="mb-6 w-12 h-12 text-primary dark:text-blue-300" />
+              ) : null}
+              <h3 class="type-h3 font-bold text-balance">{itemTitle}</h3>
+              {description && <p class="type-body text-muted mt-3 text-pretty" set:html={description} />}
               {callToAction && !href && (
                 <div class="mt-2">
                   <Button {...callToAction} />
@@ -99,14 +137,14 @@ const cardClass =
 
   {
     bottom && (
-      <div class="mt-10 md:mt-12 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        {bottom.text && <p class="text-lg font-medium text-heading">{bottom.text}</p>}
+      <div class:list={['mt-16 md:mt-24', bottomClass, bottomHighlightClass]}>
+        {bottom.text && <p class={bottomTextClass}>{bottom.text}</p>}
         {bottom.cta && (
           <div class="shrink-0">
             <Button {...bottom.cta} />
           </div>
         )}
-        {bottom.textAfter && <p class="text-lg font-medium text-heading">{bottom.textAfter}</p>}
+        {bottom.textAfter && <p class={bottomTextAfterClass}>{bottom.textAfter}</p>}
       </div>
     )
   }

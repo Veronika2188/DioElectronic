@@ -1,0 +1,14 @@
+---
+import PostCard from '~/components/blog/PostCard.astro';
+import type { Post } from '~/types';
+
+export interface Props {
+  posts: Array<Post>;
+}
+
+const { posts } = Astro.props;
+---
+
+<div class="grid gap-4 md:gap-6 gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+  {posts.map((post) => <PostCard post={post} />)}
+</div>

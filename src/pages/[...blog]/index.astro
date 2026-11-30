@@ -18,6 +18,7 @@ import { findImage } from '~/utils/images';
 import { truncateAtWord } from '~/utils/utils';
 import type { MetaData } from '~/types';
 import RelatedPosts from '~/components/blog/RelatedPosts.astro';
+import PageCta from '~/components/common/PageCta.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'astrowind:config';
@@ -80,8 +81,8 @@ const articleSchema = {
 };
 
 const breadcrumbs = [
-  { text: 'Home', href: getPermalink('/') },
-  ...(isBlogListRouteEnabled ? [{ text: 'Blog', href: getBlogPermalink() }] : []),
+  { text: 'Главная', href: getPermalink('/') },
+  ...(isBlogListRouteEnabled ? [{ text: 'Блог', href: getBlogPermalink() }] : []),
   ...(post.category && isBlogCategoryRouteEnabled
     ? [{ text: post.category.title, href: getPermalink(post.category.slug, 'category') }]
     : []),
@@ -97,4 +98,8 @@ const breadcrumbs = [
   </SinglePost>
   <ToBlogLink />
   <RelatedPosts post={post} />
+  <PageCta
+    title="Нужен такой же результат?"
+    text="Расскажите о задаче — подберём оборудование, посчитаем стоимость и сроки внедрения."
+  />
 </Layout>

@@ -26,9 +26,12 @@ const columnsClass = getColumnsClass(columns, 'max-w-4xl');
 
 // Accordion mode is always a single column of separated rows; `columns`
 // only applies to the classic always-open layout (`collapsible={false}`).
-// One <details name="…"> group per widget instance, so opening a question
-// closes the others of the same FAQ (native exclusive accordion, no JS).
+// `groupName` — префикс id для связки кнопки и панели (aria-controls/labelledby).
 const groupName = `faq-${id ?? Math.random().toString(36).slice(2, 8)}`;
+
+// Без JS аккордеон не раскрыть — показываем ответы сразу. Вставляем строкой,
+// иначе Astro переносит <style> в <head> и правило работает всегда.
+const noJsFallback = '<noscript><style>[data-aw-faq-panel] { grid-template-rows: 1fr !important; }</style></noscript>';
 
 // Plain-text version of the answers for the FAQPage structured data.
 const stripHtml = (html = '') =>
@@ -53,34 +56,58 @@ const faqSchema = schema
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  <Fragment set:html={noJsFallback} />
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
 
   {
     items.length > 0 && collapsible && (
       <div class:list={['mx-auto max-w-3xl divide-y divide-gray-200 dark:divide-slate-700', classes?.list ?? '']}>
-        {items.map(({ title: itemTitle, description, icon, callToAction }, index) => (
-          <details
-            class="group intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-            name={groupName}
-            open={index === defaultOpen}
-          >
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
-              {itemTitle && <h3 class="text-lg font-semibold text-heading md:text-xl">{itemTitle}</h3>}
-              <Icon
-                name={icon || 'tabler:chevron-down'}
-                class="h-6 w-6 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180"
-              />
-            </summary>
-            <div class="pb-5 pr-10 rtl:pr-0 rtl:pl-10">
-              {description && <p class="text-muted" set:html={description} />}
-              {callToAction && (
-                <div class="mt-3">
-                  <Button variant="link" {...callToAction} />
+        {items.map(({ title: itemTitle, description, icon, callToAction }, index) => {
+          const isOpen = index === defaultOpen;
+          const panelId = `${groupName}-panel-${index}`;
+          const triggerId = `${groupName}-trigger-${index}`;
+          return (
+            <div data-aw-faq-item>
+              <h3 class="min-w-0">
+                <button
+                  type="button"
+                  id={triggerId}
+                  class="group flex w-full min-w-0 cursor-pointer items-center justify-between gap-4 rounded-sm py-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40"
+                  aria-expanded={isOpen ? 'true' : 'false'}
+                  aria-controls={panelId}
+                  data-aw-faq-trigger
+                >
+                  <span class="type-lead font-bold text-heading">{itemTitle}</span>
+                  <Icon
+                    name={icon || 'tabler:chevron-down'}
+                    class="h-6 w-6 shrink-0 text-primary transition-transform duration-300 ease-out group-aria-expanded:rotate-180"
+                  />
+                </button>
+              </h3>
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={triggerId}
+                aria-expanded={isOpen ? 'true' : 'false'}
+                aria-hidden={isOpen ? undefined : 'true'}
+                inert={!isOpen}
+                class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out aria-expanded:grid-rows-[1fr]"
+                data-aw-faq-panel
+              >
+                <div class="min-w-0 overflow-hidden">
+                  <div class="pb-5 pr-10 rtl:pr-0 rtl:pl-10">
+                    {description && <p class="type-body text-muted" set:html={description} />}
+                    {callToAction && (
+                      <div class="mt-3">
+                        <Button variant="link" {...callToAction} />
+                      </div>
+                    )}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
-          </details>
-        ))}
+          );
+        })}
       </div>
     )
   }
@@ -98,8 +125,10 @@ const faqSchema = schema
                 />
               </div>
               <div class="mt-0.5">
-                {itemTitle && <h3 class="text-xl font-bold">{itemTitle}</h3>}
-                {description && <p class:list={[{ 'mt-3': itemTitle }, 'text-muted']} set:html={description} />}
+                {itemTitle && <h3 class="type-lead font-bold">{itemTitle}</h3>}
+                {description && (
+                  <p class:list={[{ 'mt-3': itemTitle }, 'type-body text-muted']} set:html={description} />
+                )}
                 {callToAction && (
                   <div class:list={[{ 'mt-3': itemTitle || description }]}>
                     <Button variant="link" {...callToAction} />
@@ -115,3 +144,46 @@ const faqSchema = schema
 
   {faqSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 </WidgetWrapper>
+
+<script>
+  // Аккордеон «Вопросы»: один открытый вопрос за раз, состояние — в aria-expanded
+  // (по нему же поворачивается стрелка и раскрывается панель по высоте).
+  const setFaqState = (item: HTMLElement, open: boolean) => {
+    const trigger = item.querySelector<HTMLElement>('[data-aw-faq-trigger]');
+    const panel = item.querySelector<HTMLElement>('[data-aw-faq-panel]');
+    if (!trigger || !panel) return;
+
+    trigger.setAttribute('aria-expanded', String(open));
+    panel.setAttribute('aria-expanded', String(open));
+
+    if (open) {
+      panel.removeAttribute('aria-hidden');
+      panel.removeAttribute('inert');
+    } else {
+      panel.setAttribute('aria-hidden', 'true');
+      panel.setAttribute('inert', '');
+    }
+  };
+
+  const initFaq = (scope: ParentNode = document) => {
+    scope.querySelectorAll<HTMLElement>('[data-aw-faq-item]').forEach((item) => {
+      const trigger = item.querySelector<HTMLElement>('[data-aw-faq-trigger]');
+      if (!trigger || trigger.dataset.awFaqReady) return;
+
+      trigger.dataset.awFaqReady = 'true';
+      trigger.addEventListener('click', () => {
+        const next = trigger.getAttribute('aria-expanded') !== 'true';
+
+        // Остальные вопросы списка закрываем — открытым остаётся один
+        item.parentElement?.querySelectorAll<HTMLElement>('[data-aw-faq-item]').forEach((sibling) => {
+          if (sibling !== item) setFaqState(sibling, false);
+        });
+
+        setFaqState(item, next);
+      });
+    });
+  };
+
+  initFaq();
+  document.addEventListener('astro:after-swap', () => initFaq());
+</script>

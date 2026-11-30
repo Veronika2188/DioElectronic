@@ -18,13 +18,16 @@
 
 Соответствие разделов страницам сайта:
 
-| Раздел в этом файле | Список карточек    | Страницы карточек |
-|---------------------|--------------------|-------------------|
-| usecases            | главная, «Решения» | /usecases/имя     |
-| catalog             | главная, «Каталог» | /catalog/имя      |
-| team                | /team              | /team/имя         |
-| projects            | /projects          | /projects/имя     |
-| blog                | /blog              | /blog/имя         |
+| Раздел в этом файле | Список карточек      | Страницы карточек |
+| ------------------- | -------------------- | ----------------- |
+| usecases            | главная, «Решения»   | /usecases/имя     |
+| catalog             | главная, «Каталог»   | /catalog/имя      |
+| team                | /team                | /team/имя         |
+| projects            | /projects            | /projects/имя     |
+| blog                | /blog                | /blog/имя         |
+| services            | главная, «Услуги»    | нет страниц       |
+| steps               | главная, «Этапы»     | нет страниц       |
+| advantages          | главная, «Почему мы» | нет страниц       |
 
 ## usecases
 
@@ -43,6 +46,7 @@
 - [Программное обеспечение DioTrack](content/catalog/diotrack.md)
 
 ## team
+
 - [Алексей Резнов](content/team/alex-reznov.md)
 - [Анна Смирнова](content/team/anna-smirnova.md)
 - [Иван Петров](content/team/ivan-petrov.md)
@@ -55,6 +59,27 @@
 - [Сериализация косметики](content/projects/cosmetics.md)
 - [Агрегация напитков «АкваЛайф»](content/projects/beverages.md)
 - [Маркировка крафтового пивовара](content/projects/craft.md)
+
+## services
+
+- [Диагностика и настройка](content/services/diagnostics.md)
+- [Плановое обслуживание](content/services/maintenance.md)
+- [Поддержка и запчасти](content/services/support.md)
+
+## steps
+
+- [Аудит линии](content/steps/audit.md)
+- [Проект и коммерческое предложение](content/steps/offer.md)
+- [Производство и настройка](content/steps/production.md)
+- [Монтаж и пусконаладка](content/steps/installation.md)
+- [Обучение и сервис](content/steps/training.md)
+
+## advantages
+
+- [Сертифицированные инженеры](content/advantages/certified.md)
+- [Гарантия и запчасти](content/advantages/warranty.md)
+- [Обучаем персонал](content/advantages/training.md)
+- [Поддержка после запуска](content/advantages/support.md)
 
 ## blog
 

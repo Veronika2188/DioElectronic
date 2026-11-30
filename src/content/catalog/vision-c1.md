@@ -3,6 +3,7 @@ title: "Система машинного зрения Vision-C1"
 description: "Проверяет наличие, качество и читаемость кодов DataMatrix прямо на конвейере."
 icon: "tabler:eye-check"
 category: "Контроль"
+image: "/images/photos/vision-c1.jpg"
 card:
   title: "Система машинного зрения Vision-C1"
   description: "Проверяет наличие, качество и читаемость кодов DataMatrix прямо на конвейере."

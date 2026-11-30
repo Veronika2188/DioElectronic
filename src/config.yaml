@@ -1,17 +1,16 @@
 site:
   name: DioElectronic
+  # ЗАГЛУШКА: замените на реальный домен — отсюда берутся canonical, OG-теги и sitemap
   site: 'https://astrowind.vercel.app'
   base: '/'
   trailingSlash: false
-
-  googleSiteVerificationId: orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M
 
 # Default SEO metadata
 metadata:
   title:
     default: DioElectronic
     template: '%s — DioElectronic'
-  description: "Оборудование и ПО для маркировки, сериализации и групповой упаковки малых предприятий."
+  description: 'Оборудование и ПО для маркировки, сериализации и групповой упаковки малых предприятий.'
   robots:
     index: true
     follow: true
@@ -23,8 +22,6 @@ metadata:
         height: 628
     type: website
   twitter:
-    handle: '@arthelokyo'
-    site: '@arthelokyo'
     cardType: summary_large_image
 
 i18n:

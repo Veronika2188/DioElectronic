@@ -25,6 +25,9 @@ const SECTIONS: Record<string, SectionConfig> = {
   catalog: { base: 'src/content/catalog', newAtEnd: false },
   projects: { base: 'src/content/projects', newAtEnd: false },
   blog: { base: 'src/content/blog', newAtEnd: false },
+  services: { base: 'src/content/services', newAtEnd: true },
+  steps: { base: 'src/content/steps', newAtEnd: true },
+  advantages: { base: 'src/content/advantages', newAtEnd: true },
 };
 
 let cache: Record<string, string[]> | null = null;
@@ -60,9 +63,7 @@ function parseOrderFile(): Record<string, string[]> {
         // Путь в ссылке относительный от src/content (или от src: content/...)
         const rel = link[1].trim().replace(/^content[\/]/, '');
         if (!existsSync(path.join('src/content', rel))) {
-          console.warn(
-            `[contentOrder] раздел "${current}": ссылка "${link[1]}" не ведёт к файлу — строка пропущена`
-          );
+          console.warn(`[contentOrder] раздел "${current}": ссылка "${link[1]}" не ведёт к файлу — строка пропущена`);
           continue;
         }
         result[current].push(path.basename(rel).replace(/\.mdx?$/i, ''));

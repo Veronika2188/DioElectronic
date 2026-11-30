@@ -1,0 +1,141 @@
+---
+// Плавная прокрутка к разделам страницы по якорным ссылкам: стрелка на первом
+// экране, пункты меню и CTA, ведущие к форме связи. Клик перехватывается в фазе
+// перехвата и отменяется: роутер Astro проверяет `event.defaultPrevented` и такой
+// переход не дублирует, а браузер не делает мгновенный скачок.
+---
+
+<script>
+  const MIN_DURATION = 350;
+  const MAX_DURATION = 900;
+  const DURATION_PER_PIXEL = 0.35;
+  const HEADER_SELECTOR = '#header';
+  const STILL_TOLERANCE = 2;
+
+  const easeOutCubic = (progress: number) => 1 - (1 - progress) ** 3;
+
+  /** Смещение цели: `scroll-margin-top` раздела или высота липкой шапки */
+  const targetOffset = (target: Element) => {
+    const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop);
+    if (Number.isFinite(margin) && margin > 0) return margin;
+
+    const header = document.querySelector<HTMLElement>(HEADER_SELECTOR);
+    if (!header) return 0;
+
+    const position = getComputedStyle(header).position;
+    return position === 'sticky' || position === 'fixed' ? header.getBoundingClientRect().height : 0;
+  };
+
+  let stopRunning: (() => void) | null = null;
+
+  const stopScroll = () => {
+    stopRunning?.();
+    stopRunning = null;
+  };
+
+  /**
+   * Прокрутка с анимацией на requestAnimationFrame: CSS `scroll-behavior: smooth`
+   * и системная настройка «уменьшить движение» её не отключают, поэтому раздел
+   * всегда доезжает плавно.
+   */
+  const animateScrollTo = (top: number) => {
+    stopScroll();
+
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    // Иначе CSS-сглаживание подменит наши шаги анимации
+    root.style.scrollBehavior = 'auto';
+
+    const finish = () => {
+      root.style.scrollBehavior = previousBehavior;
+      window.removeEventListener('wheel', stopScroll);
+      window.removeEventListener('touchstart', stopScroll);
+      window.removeEventListener('keydown', stopScroll);
+      stopRunning = null;
+    };
+
+    const from = window.scrollY;
+    const maxTop = Math.max(0, root.scrollHeight - window.innerHeight);
+    const to = Math.max(0, Math.min(Math.round(top), maxTop));
+    const distance = to - from;
+
+    let frame = 0;
+
+    stopRunning = () => {
+      if (frame) cancelAnimationFrame(frame);
+      finish();
+    };
+
+    // Ручная прокрутка отменяет анимацию
+    window.addEventListener('wheel', stopScroll, { passive: true });
+    window.addEventListener('touchstart', stopScroll, { passive: true });
+    window.addEventListener('keydown', stopScroll);
+
+    if (Math.abs(distance) < STILL_TOLERANCE) {
+      window.scrollTo({ top: to, behavior: 'instant' });
+      finish();
+      return;
+    }
+
+    const duration = Math.min(MAX_DURATION, MIN_DURATION + Math.abs(distance) * DURATION_PER_PIXEL);
+    let startedAt = 0;
+
+    const step = (time: number) => {
+      if (!startedAt) startedAt = time;
+      const progress = Math.min(1, (time - startedAt) / duration);
+      window.scrollTo({ top: from + distance * easeOutCubic(progress), behavior: 'instant' });
+      if (progress < 1) frame = requestAnimationFrame(step);
+      else finish();
+    };
+
+    frame = requestAnimationFrame(step);
+  };
+
+  /** Фокус на разделе: скринридер узнаёт, что контент сменился */
+  const focusTarget = (target: HTMLElement) => {
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  };
+
+  const onClick = (event: MouseEvent) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const clicked = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!(clicked instanceof HTMLAnchorElement)) return;
+    if (clicked.target && clicked.target !== '_self') return;
+    if (clicked.hasAttribute('download') || clicked.dataset.astroReload !== undefined) return;
+
+    const url = new URL(clicked.href, location.href);
+    if (url.origin !== location.origin) return;
+    // Ссылки на другие страницы не трогаем — там своя навигация
+    if (url.pathname !== location.pathname || url.search !== location.search) return;
+
+    const sameHash = url.hash === location.hash;
+    if (!url.hash && !location.hash && window.scrollY < STILL_TOLERANCE) return;
+
+    const target = url.hash ? document.getElementById(url.hash.slice(1)) : null;
+    if (url.hash && !target) return;
+
+    event.preventDefault();
+
+    if (!sameHash) {
+      const state = history.state as { index?: number } | null;
+      history.pushState(
+        { ...(state ?? {}), index: (state?.index ?? 0) + 1, scrollX: 0, scrollY: window.scrollY },
+        '',
+        url.href
+      );
+    }
+
+    if (!target) {
+      animateScrollTo(0);
+      return;
+    }
+
+    animateScrollTo(window.scrollY + target.getBoundingClientRect().top - targetOffset(target));
+    focusTarget(target);
+  };
+
+  document.addEventListener('click', onClick, true);
+</script>

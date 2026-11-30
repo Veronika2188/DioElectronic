@@ -2,11 +2,12 @@
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 
 import Layout from '~/layouts/PageLayout.astro';
-import HorizList from '~/components/blog/HorizList.astro';
+import PostsGrid from '~/components/blog/PostsGrid.astro';
 import Headline from '~/components/blog/Headline.astro';
 import Pagination from '~/components/blog/Pagination.astro';
-import Newsletter from '~/components/widgets/Newsletter.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import SectionTint from '~/components/common/SectionTint.astro';
+import PageCta from '~/components/common/PageCta.astro';
 import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
 // import PostTags from "~/components/blog/Tags.astro";
 
@@ -35,8 +36,7 @@ const breadcrumbs = [
 
 const metadata = {
   title: `Блог${currentPage > 1 ? ` — Страница ${currentPage}` : ''}`,
-  description:
-    'Новости DioElectronic: новое оборудование, контракты, юзкейсы и изменения в законодательстве.',
+  description: 'Новости DioElectronic: новое оборудование, контракты, юзкейсы и изменения в законодательстве.',
   robots: {
     index: blogListRobots?.index && currentPage === 1,
     follow: blogListRobots?.follow,
@@ -53,11 +53,18 @@ const metadata = {
     {page.url.next && <link rel="next" href={page.url.next} />}
   </Fragment>
   <Breadcrumbs bar items={breadcrumbs} />
-  <section class="px-6 sm:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
-    <Headline subtitle="Новости компании: оборудование, контракты, юзкейсы и законодательство">
-      Блог
-    </Headline>
-    <HorizList posts={page.data} />
-    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+
+  {/* Секция блога устроена как секции главной: полоса, надзаголовок, заголовок, сетка */}
+  <section class="relative">
+    <SectionTint />
+    <div class="relative mx-auto max-w-7xl px-4 py-16 md:px-6 lg:py-20">
+      <Headline tagline="БЛОГ" subtitle="Новости компании: оборудование, контракты, юзкейсы и законодательство">
+        Новости и статьи
+      </Headline>
+      <PostsGrid posts={page.data} />
+      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+    </div>
   </section>
+
+  <PageCta title="Остались вопросы по оборудованию?" text="Подберём решение под вашу задачу и посчитаем стоимость." />
 </Layout>

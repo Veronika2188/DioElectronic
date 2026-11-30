@@ -10,14 +10,6 @@
 @custom-variant intersect (&:not([no-intersect]));
 
 @theme {
-  --color-primary: var(--aw-color-primary);
-  --color-secondary: var(--aw-color-secondary);
-  --color-accent: var(--aw-color-accent);
-  --color-heading: var(--aw-color-text-heading);
-  --color-default: var(--aw-color-text-default);
-  --color-muted: var(--aw-color-text-muted);
-  --color-link: var(--aw-color-link, var(--aw-color-primary));
-
   --font-sans:
     var(--aw-font-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
@@ -38,6 +30,22 @@
   }
 }
 
+/*
+ * Цветовые токены объявлены через `inline`: утилиты подставляют `var(--aw-color-*)`
+ * напрямую. Без этого значение считается на `:root`, и вложенный `.dark`
+ * (тёмная полоса секции внутри светлой страницы) не перекрашивает текст —
+ * заголовки и основной текст оставались бы чёрными на тёмном фоне.
+ */
+@theme inline {
+  --color-primary: var(--aw-color-primary);
+  --color-secondary: var(--aw-color-secondary);
+  --color-accent: var(--aw-color-accent);
+  --color-heading: var(--aw-color-text-heading);
+  --color-default: var(--aw-color-text-default);
+  --color-muted: var(--aw-color-text-muted);
+  --color-link: var(--aw-color-link, var(--aw-color-primary));
+}
+
 @utility bg-page {
   background-color: var(--aw-color-bg-page);
 }
@@ -55,19 +63,57 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center rounded-md border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+  @apply inline-flex items-center justify-center rounded-md text-center type-body transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 cursor-pointer;
 }
 
+/* Единственный синий CTA: кнопка на первом экране главной и кнопка формы связи.
+   В блоках синий не используется — там приглушённые заливки ниже. */
 @utility btn-primary {
-  @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+  @apply btn bg-primary text-white hover:bg-secondary hover:text-white dark:bg-primary dark:text-white dark:hover:bg-secondary;
 }
 
+/* CTA в блоках: приглушённая нейтральная заливка, без обводки. */
 @utility btn-secondary {
-  @apply btn;
+  @apply btn bg-slate-100 text-heading hover:bg-slate-200 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15;
 }
 
+/* Тихий вариант: та же заливка, но текст приглушённый; на тёмных полосах —
+   стеклянная, как в блоке «Блог». */
 @utility btn-tertiary {
-  @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
+  @apply btn bg-slate-100 text-muted hover:bg-slate-200 hover:text-heading dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white;
+}
+
+/* Крупный CTA: для акцентных призывов — на ступень больше текст и отступы. */
+@utility btn-lg {
+  @apply type-lead py-4 px-8 md:px-10;
+}
+
+/*
+  Type scale — the only text sizes used on the site.
+  Sizes grow by an increasing ratio (16 → 20 ×1.25, 20 → 24 ×1.2, 24 → 30 ×1.25, 30 → 48 ×1.6)
+  and line-height tightens as the type grows: 150 % → 140 % → 130 % → 120 % → 110 %.
+  Body text sits in the 140–150 % range recommended for reading; display type is
+  set tighter so multi-line headings keep their shape.
+  Use these utilities instead of raw `text-*` sizes in components.
+*/
+@utility type-display {
+  @apply text-5xl leading-[1.1] tracking-tight;
+}
+
+@utility type-h2 {
+  @apply text-3xl leading-[1.2] tracking-tight;
+}
+
+@utility type-h3 {
+  @apply text-2xl leading-[1.3] tracking-tight;
+}
+
+@utility type-lead {
+  @apply text-xl leading-[1.4];
+}
+
+@utility type-body {
+  @apply text-base leading-[1.5];
 }
 
 /* Sticky header: solid page background on phones, translucent page background with blur on desktop. */

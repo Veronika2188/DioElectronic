@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { Icon } from 'astro-icon/components';
+import PageCta from '~/components/common/PageCta.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('projects');
@@ -16,25 +17,37 @@ const { Content } = await render(entry);
 ---
 
 <Layout metadata={{ title: entry.data.title }}>
-  <section class="px-6 py-12 max-w-4xl mx-auto">
-    <h1 class="text-4xl font-bold mb-4">{entry.data.title}</h1>
-    <p class="text-xl text-muted mb-4">{entry.data.description}</p>
-    {entry.data.partner && (
-      <p class="flex items-center gap-2 text-muted mb-6">
-        <Icon name="tabler:building-bank" class="w-5 h-5" />
-        {entry.data.partnerUrl ? (
-          <a href={entry.data.partnerUrl} class="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
-            {entry.data.partner}
-          </a>
-        ) : (
-          entry.data.partner
-        )}
-      </p>
-    )}
-    {entry.data.image && <img src={entry.data.image} alt={entry.data.title} class="w-full rounded-lg mb-8" />}
-    <hr class="my-6" />
-    <div class="prose dark:prose-invert">
+  <section class="mx-auto max-w-4xl px-4 py-16 md:px-6">
+    <h1 class="type-display font-bold text-heading text-balance">{entry.data.title}</h1>
+    <p class="type-lead text-muted mt-6 text-pretty">{entry.data.description}</p>
+    {
+      entry.data.partner && (
+        <p class="type-body flex items-center gap-2 text-muted mt-4">
+          <Icon name="tabler:building-bank" class="w-5 h-5" />
+          {entry.data.partnerUrl ? (
+            <a
+              href={entry.data.partnerUrl}
+              class="text-primary hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {entry.data.partner}
+            </a>
+          ) : (
+            entry.data.partner
+          )}
+        </p>
+      )
+    }
+    {entry.data.image && <img src={entry.data.image} alt={entry.data.title} class="w-full rounded-lg mt-8" />}
+
+    <div class="prose dark:prose-invert mt-10">
       <Content />
     </div>
   </section>
+
+  <PageCta
+    title="Хотите такой же результат?"
+    text="Расскажите о своём производстве — подберём комплекс и посчитаем сроки внедрения."
+  />
 </Layout>

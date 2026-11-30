@@ -17,6 +17,14 @@ const {
   phone,
   socials,
 
+  action,
+  method,
+  name,
+  honeypot,
+  successMessage,
+  errorMessage,
+  unconfiguredMessage,
+
   id,
   isDark = false,
   classes = {},
@@ -32,10 +40,10 @@ const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : undefined;
   {
     (phone || (socials && socials.length > 0)) && (
       <div class="max-w-xl mx-auto mb-8 text-center">
-        <p class="text-muted">
+        <p class="type-lead text-muted">
           Вы можете позвонить нам по номеру{' '}
           {phone && phoneHref ? (
-            <a class="font-medium text-primary hover:underline" href={phoneHref}>
+            <a class="font-bold text-primary hover:underline" href={phoneHref}>
               {phone}
             </a>
           ) : (
@@ -70,6 +78,13 @@ const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : undefined;
           disclaimer={disclaimer}
           button={button}
           description={description}
+          action={action}
+          method={method}
+          name={name}
+          honeypot={honeypot}
+          successMessage={successMessage}
+          errorMessage={errorMessage}
+          unconfiguredMessage={unconfiguredMessage}
         />
       </div>
     )

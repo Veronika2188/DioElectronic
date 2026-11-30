@@ -2,122 +2,329 @@
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
 import Contact from '~/components/widgets/Contact.astro';
+import SectionTint from '~/components/common/SectionTint.astro';
 import { getCollection } from 'astro:content';
 import { sortByOrder } from '~/utils/contentOrder';
 import { cardData } from '~/utils/card';
+import { contactsData } from '~/navigation';
+
+// Куда отправлять заявки: адрес сервиса (Formspree, Web3Forms) или своего
+// эндпоинта. Пока строка пустая — форма проверит поля и покажет подсказку
+// вместо отправки. Подробнее: .agents/skills/configure-contact-form.md
+const FORM_ACTION = '';
 
 const allUsecases = sortByOrder(await getCollection('usecases'), 'usecases');
 const allCatalog = sortByOrder(await getCollection('catalog'), 'catalog');
 const allProjects = sortByOrder(await getCollection('projects'), 'projects');
+const allServices = sortByOrder(await getCollection('services'), 'services');
+const allSteps = sortByOrder(await getCollection('steps'), 'steps');
+const allAdvantages = sortByOrder(await getCollection('advantages'), 'advantages');
 
-const usecaseCards = allUsecases.map((item) => {
-  const card = cardData(item.data);
-  return {
-    title: card.title,
-    description: card.description,
-    icon: card.icon || 'tabler:check',
-    href: `/usecases/${item.id}`,
-  };
-});
+const statsEntry = (await getCollection('stats'))[0];
+const faqEntry = (await getCollection('faq'))[0];
 
-const catalogCards = allCatalog.map((item) => {
-  const card = cardData(item.data);
-  return {
-    title: card.title,
-    description: card.description,
-    icon: card.icon || 'tabler:box',
-    href: `/catalog/${item.id}`,
-  };
-});
+/** Дата в формате «5 октября 2026» */
+const formatDate = (date?: Date) =>
+  date
+    ? date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '')
+    : '';
 
-const projectCards = allProjects.map((item) => {
-  const card = cardData(item.data);
-  return {
-    title: card.title,
-    description: card.description,
-    icon: card.icon || 'tabler:building-factory',
-    href: `/projects/${item.id}`,
-  };
-});
+// Три свежие публикации блога — блок «Новости и статьи» на главной
+const latestPosts = (await getCollection('post'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => (b.data.publishDate?.valueOf() ?? 0) - (a.data.publishDate?.valueOf() ?? 0))
+  .slice(0, 3)
+  .map((post) => {
+    const card = cardData(post.data) as { title: string; excerpt?: string; category?: string };
+    const lead = [formatDate(post.data.publishDate), card.category].filter(Boolean).join(' · ');
+    return {
+      title: card.title,
+      description: lead ? `${lead} — ${card.excerpt ?? ''}` : (card.excerpt ?? ''),
+      icon: 'tabler:news',
+      href: `/blog/${post.id}`,
+    };
+  });
+
+type Entry = { id: string; data: { card?: Record<string, unknown> } };
+
+/** md-файл → карточка: поля блока `card:` перебивают общие, как в других коллекциях */
+const toCards = (entries: Entry[], fallbackIcon: string) =>
+  entries.map((item) => {
+    const card = cardData(item.data) as { title: string; description: string; icon?: string; image?: string };
+    return {
+      title: card.title,
+      description: card.description,
+      icon: card.icon || fallbackIcon,
+      image: card.image,
+    };
+  });
+
+const usecaseCards = toCards(allUsecases, 'tabler:check');
+const catalogCards = toCards(allCatalog, 'tabler:box');
+const projectCards = toCards(allProjects, 'tabler:building-factory');
+const serviceCards = toCards(allServices, 'tabler:tool');
+const advantageCards = toCards(allAdvantages, 'tabler:shield-check');
+const stepItems = toCards(allSteps, 'tabler:point');
+
+const statItems = statsEntry ? statsEntry.data.items : [];
+const faqItems = faqEntry
+  ? faqEntry.data.items.map(({ question, answer }) => ({ title: question, description: answer }))
+  : [];
+
+const socials = [
+  { icon: 'tabler:brand-telegram', href: contactsData.telegram, label: 'Telegram' },
+  { icon: 'tabler:brand-whatsapp', href: contactsData.whatsapp, label: 'WhatsApp' },
+  { icon: 'tabler:brand-vk', href: contactsData.vk, label: 'ВКонтакте' },
+];
+
+// Секции примерно в один экран: контент центрируется по вертикали.
+const screen = { container: 'min-h-[80vh] flex flex-col justify-center' };
+const screenLeft = {
+  container: 'min-h-[80vh] flex flex-col justify-center',
+  headline: { container: 'max-w-3xl text-left mx-0 md:mx-0' },
+};
+// Тёмная акцентная полоса: карточки светлее фона — «стеклянные», с белой рамкой
+const darkCard = {
+  container: 'min-h-[80vh] flex flex-col justify-center',
+  card: 'dark:border-white/15 dark:bg-white/[0.07] transition dark:hover:border-primary/40 dark:hover:bg-white/[0.12]',
+  headline: { container: 'max-w-3xl text-left mx-0 md:mx-0' },
+};
 
 const metadata = {
-  title: 'Главная — Оборудование для маркировки',
+  title: 'Оборудование для маркировки и сериализации',
 };
 ---
 
 <Layout metadata={metadata}>
+  {
+    /* Первый экран тёмный: пока шапка лежит на нём, её текст и кнопка светлые.
+      После прокрутки шапка получает класс .scroll и возвращается к обычному виду. */
+  }
+  <Fragment slot="head">
+    <style is:inline>
+      /* Первый экран тёмный: пока шапка лежит на нём, её текст и кнопка светлые.
+         При прокрутке шапка получает .scroll, при раскрытом мобильном меню —
+         .expanded: в обоих случаях возвращаются обычные цвета. */
+      #header:not(.scroll):not(.expanded) :is(a, button, span, li) {
+        color: #fff;
+      }
+      #header:not(.scroll):not(.expanded) .btn-secondary {
+        background-color: rgb(255 255 255 / 16%);
+        color: #fff;
+      }
+    </style>
+  </Fragment>
+
+  {/* 1. Первый экран: оффер, два действия и короткая строка доверия */}
   <Hero
     align="left"
+    theme="dark"
+    scrollTo="#advantages"
     actions={[
-      { variant: 'primary', text: 'Наше оборудование', href: '#catalog', icon: 'tabler:arrow-right' },
-      { text: 'Заказать у нас комплекс', href: '#contact' },
+      { variant: 'primary', text: 'Заказать у нас комплекс', href: '#contact' },
+      { variant: 'tertiary', text: 'Наше оборудование', href: '#catalog', icon: 'tabler:arrow-right' },
     ]}
   >
-    <Fragment slot="title">Оборудование и ПО для маркировки и этикетирования</Fragment>
+    <Fragment slot="bg">
+      {/* Фото приподнято над секцией, чтобы упираться в самый верх страницы и уходить под шапку */}
+      <div class="absolute inset-x-0 -top-[120px] h-[calc(100%+120px)]">
+        <img
+          src="/images/photos/hero-line.jpg"
+          alt=""
+          aria-hidden="true"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/75 to-slate-950/35 dark:from-slate-950/95 dark:via-slate-950/85 dark:to-slate-950/55"
+        >
+        </div>
+      </div>
+    </Fragment>
+    <Fragment slot="title">Оборудование и ПО<br />для маркировки и этикетирования</Fragment>
     <Fragment slot="subtitle">
       Комплексные решения для малых предприятий: сериализация, отбраковка и групповая упаковка.
     </Fragment>
+    <Fragment slot="content">
+      <p class="type-body text-white/75 mt-6">Внедряем за 6 недель · Гарантия 12 месяцев · Поддержка после запуска</p>
+    </Fragment>
   </Hero>
 
+  {/* 2. Рассказ о проекте: почему мы */}
+  <Features2
+    id="advantages"
+    align="left"
+    tagline="О КОМПАНИИ"
+    title="Почему нам доверяют"
+    subtitle="Оборудование и программу делаем сами, поэтому отвечаем за результат от аудита линии до сервиса."
+    items={advantageCards}
+    classes={screen}
+  >
+    <SectionTint slot="bg" />
+  </Features2>
+
+  {/* 3. Понятные выгоды: задачи, которые закрываем */}
   <Features2
     id="usecases"
     align="left"
+    tagline="ЗАДАЧИ"
     title="Какие проблемы мы решаем"
     subtitle="Подберём оборудование и ПО под конкретную задачу вашего производства."
     items={usecaseCards}
     bottom={{
       text: 'У Вас уникальная проблема?',
-      cta: { text: 'Свяжитесь с нами', href: '#contact', icon: 'tabler:arrow-right' },
+      cta: {
+        variant: 'secondary',
+        text: 'Свяжитесь с нами',
+        href: '#contact',
+        icon: 'tabler:arrow-right',
+        // Акцентный блок: крупная кнопка и более плотная заливка
+        class: 'btn-lg bg-slate-200 hover:bg-slate-300',
+      },
       textAfter: 'и мы поможем её решить',
+      layout: 'stacked',
+      highlight: 'accent',
     }}
+    classes={screen}
   />
 
+  {/* 4. Рассказ о проекте: что производим */}
   <Features2
     id="catalog"
     align="left"
+    tagline="ОБОРУДОВАНИЕ"
     title="Какое оборудование мы производим"
     subtitle="Проектируем и производим оборудование для маркировки, контроля качества и упаковки."
     items={catalogCards}
+    classes={screen}
     right={{
       text: 'Хотите узнать о нашем оборудовании подробнее?',
-      cta: { text: 'Получить коммерческое предложение', href: '#contact', icon: 'tabler:arrow-right' },
+      cta: {
+        variant: 'secondary',
+        text: 'Получить коммерческое предложение',
+        href: '#contact',
+        icon: 'tabler:arrow-right',
+        // Секция на серой полосе: заливка светлее фона, иначе кнопка сливается
+        class: 'bg-white hover:bg-slate-50',
+      },
     }}
+  >
+    <SectionTint slot="bg" />
+  </Features2>
+
+  {/* 5. Как проходит внедрение */}
+  <Steps
+    id="steps"
+    tagline="ВНЕДРЕНИЕ"
+    title="Как мы работаем"
+    subtitle="Пять шагов от аудита линии до сервиса — на каждом этапе за вами закреплён инженер."
+    items={stepItems}
+    classes={screenLeft}
   />
 
+  {/* 6. Услуги после запуска */}
   <Features2
     id="services"
     align="left"
+    tagline="СЕРВИС"
     title="Услуги после установки оборудования"
     subtitle="Остаёмся на связи после запуска: диагностика, плановое обслуживание и оперативная поддержка."
-  />
+    items={serviceCards}
+    classes={screen}
+    right={{
+      text: 'Оборудование уже работает?',
+      cta: {
+        variant: 'tertiary',
+        text: 'Запросить обслуживание',
+        href: '#contact',
+        icon: 'tabler:arrow-right',
+        // Секция на серой полосе: заливка светлее фона
+        class: 'bg-white hover:bg-slate-50',
+      },
+    }}
+  >
+    <SectionTint slot="bg" />
+  </Features2>
 
+  {/* 7. Блок доверия: цифры (единственная акцентная секция) */}
+  <Stats
+    id="facts"
+    isDark
+    tagline="РЕЗУЛЬТАТЫ"
+    title="Факты в цифрах"
+    subtitle="Результаты, которые уже работают на предприятиях."
+    stats={statItems}
+    classes={screenLeft}
+  >
+    <SectionTint slot="bg" tone="dark" />
+  </Stats>
+
+  {/* 8. Блок доверия: истории успеха */}
   <Features2
     id="projects"
     align="left"
+    tagline="ЗАКАЗЧИКИ"
     title="Наши клиенты"
     subtitle="Системы маркировки, которые уже работают на предприятиях."
     items={projectCards}
-    bottom={{
+    classes={screen}
+    right={{
       text: 'Хотите быть среди них?',
-      cta: { text: 'Связаться с нами', href: '#contact' },
+      cta: { variant: 'tertiary', text: 'Связаться с нами', href: '#contact', icon: 'tabler:arrow-right' },
     }}
   />
 
+  {/* 9. Блог: свежие материалы — второй акцентный блок (лендинг длинный) */}
+  <Features2
+    id="blog"
+    isDark
+    align="left"
+    tagline="БЛОГ"
+    title="Новости и статьи"
+    subtitle="Рассказываем о внедрениях, изменениях требований маркировки и нашем оборудовании."
+    items={latestPosts}
+    classes={darkCard}
+    right={{
+      text: 'Хотите читать всё?',
+      cta: { variant: 'tertiary', text: 'Все статьи', href: '/blog', icon: 'tabler:arrow-right' },
+    }}
+  >
+    <SectionTint slot="bg" tone="dark" />
+  </Features2>
+
+  {/* 10. Целевое действие: форма связи */}
   <Contact
     id="contact"
-    title="Форма связи"
-    phone="+7 (900) 000-00-00"
-    socials={[
-      { icon: 'tabler:brand-telegram', href: '#', label: 'Telegram' },
-      { icon: 'tabler:brand-whatsapp', href: '#', label: 'WhatsApp' },
-      { icon: 'tabler:brand-vk', href: '#', label: 'ВКонтакте' },
-    ]}
+    tagline="КОНТАКТЫ"
+    title="Обсудим вашу задачу"
+    subtitle="Ответим в рабочее время, подберём оборудование и посчитаем стоимость."
+    classes={screen}
+    phone={contactsData.phone}
+    socials={socials}
+    action={FORM_ACTION || undefined}
     inputs={[
-      { type: 'text', name: 'name', label: 'Ваше имя' },
-      { type: 'email', name: 'email', label: 'Email или Телефон' },
+      { type: 'text', name: 'name', label: 'Ваше имя', autocomplete: 'name', required: true },
+      { type: 'tel', name: 'phone', label: 'Телефон', autocomplete: 'tel', required: true },
+      { type: 'email', name: 'email', label: 'Email (необязательно)', autocomplete: 'email' },
     ]}
-    textarea={{ label: 'Опишите вашу задачу' }}
+    textarea={{ label: 'Опишите задачу', name: 'message', required: true }}
+    disclaimer={{ label: 'Я согласен с', href: '/privacy', required: true }}
     button="Отправить запрос"
   />
+
+  {/* 11. Последняя секция: частые вопросы — снимает оставшиеся сомнения перед выходом */}
+  <FAQs
+    id="faq"
+    tagline="ВОПРОСЫ"
+    title="Частые вопросы"
+    subtitle="Коротко о сроках, стоимости и работе с «Честным ЗНАКом»."
+    items={faqItems}
+    schema
+    classes={screenLeft}
+  >
+    <SectionTint slot="bg" />
+  </FAQs>
 </Layout>

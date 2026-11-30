@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { sortByOrder } from '~/utils/contentOrder';
 import { cardData } from '~/utils/card';
 import { Icon } from 'astro-icon/components';
+import PageCta from '~/components/common/PageCta.astro';
 
 const projectCards = sortByOrder(await getCollection('projects'), 'projects').map((item) => {
   const card = cardData(item.data);
@@ -22,10 +23,10 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <section class="px-4 md:px-6 py-12 md:py-16 lg:py-20 mx-auto max-w-7xl">
+  <section class="px-4 md:px-6 py-16 lg:py-20 mx-auto max-w-7xl">
     <div class="mb-8 md:mb-12 text-center max-w-3xl mx-auto">
-      <h1 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl">Реализованные проекты</h1>
-      <p class="mt-4 text-muted text-pretty text-xl">Системы маркировки, которые уже работают на предприятиях</p>
+      <h1 class="font-bold font-heading text-heading type-display text-balance">Реализованные проекты</h1>
+      <p class="mt-4 text-muted text-pretty type-lead">Системы маркировки, которые уже работают на предприятиях</p>
     </div>
 
     {
@@ -34,17 +35,24 @@ const metadata = {
           {projectCards.map((card) => (
             <a
               href={card.href}
-              class="relative flex flex-col rounded-lg shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur border border-[#ffffff29] bg-white dark:bg-slate-900 p-6 transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.15)] hover:border-primary/40"
+              class="relative flex flex-col rounded-md border border-gray-200 bg-white p-6 transition hover:border-primary/50 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800/60"
             >
               <Icon name={card.icon} class="mb-6 w-12 h-12 text-primary" />
-              <h3 class="text-xl font-bold">{card.title}</h3>
-              <p class="text-muted mt-2">{card.description}</p>
+              <h3 class="type-h3 font-bold text-balance">{card.title}</h3>
+              <p class="type-body text-muted mt-3 text-pretty">{card.description}</p>
             </a>
           ))}
         </div>
       ) : (
-        <p class="text-center text-muted">Файлы проектов ещё не добавлены в <code>src/content/projects/</code></p>
+        <p class="text-center type-body text-muted">
+          Файлы проектов ещё не добавлены в <code>src/content/projects/</code>
+        </p>
       )
     }
   </section>
+
+  <PageCta
+    title="Хотите такой же результат?"
+    text="Расскажите о своём производстве — подберём комплекс и посчитаем сроки внедрения."
+  />
 </Layout>

@@ -3,6 +3,7 @@ title: "Отбраковщик Reject-B1"
 description: "Пневматическое удаление некондиционной продукции из потока с высокой скоростью."
 icon: "tabler:filter"
 category: "Отбраковка"
+image: "/images/photos/reject-b1.jpg"
 card:
   title: "Отбраковщик Reject-B1"
   description: "Пневматическое удаление некондиционной продукции из потока с высокой скоростью."

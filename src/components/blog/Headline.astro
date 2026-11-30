@@ -1,12 +1,15 @@
 ---
-const { title = await Astro.slots.render('default'), subtitle = await Astro.slots.render('subtitle') } = Astro.props;
+// Заголовок страниц блога: надзаголовок + крупный заголовок + лид.
+// Оформлен как заголовки секций лендинга (слева, по общей шкале размеров).
+const {
+  title = await Astro.slots.render('default'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline,
+} = Astro.props;
 ---
 
-<header class="mb-8 md:mb-16 text-center max-w-3xl mx-auto">
-  <h1 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading" set:html={title} />
-  {
-    subtitle && (
-      <div class="mt-2 md:mt-3 mx-auto text-xl text-gray-500 dark:text-slate-400 font-medium" set:html={subtitle} />
-    )
-  }
+<header class="mb-8 md:mb-12 max-w-3xl">
+  {tagline && <p class="type-body font-bold uppercase tracking-[0.14em] text-secondary mb-3">{tagline}</p>}
+  <h1 class="type-display font-bold font-heading text-heading text-balance" set:html={title} />
+  {subtitle && <div class="type-lead text-muted mt-4 text-pretty" set:html={subtitle} />}
 </header>

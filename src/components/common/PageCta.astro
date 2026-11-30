@@ -1,0 +1,24 @@
+---
+import Button from '~/components/ui/Button.astro';
+
+// Целевое действие в конце страницы: одинаковый блок на всех детальных страницах.
+const {
+  title = 'Обсудим вашу задачу',
+  text = 'Ответим в рабочее время, подберём оборудование и посчитаем стоимость.',
+  button = { variant: 'secondary', text: 'Оставить заявку', href: '/#contact', icon: 'tabler:arrow-right' },
+} = Astro.props;
+---
+
+<section class="border-t border-gray-200 dark:border-slate-800">
+  <div
+    class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-16 md:flex-row md:items-center md:justify-between md:px-6 lg:py-20"
+  >
+    <div class="max-w-2xl">
+      <h2 class="type-h2 font-bold text-heading text-balance">{title}</h2>
+      <p class="type-lead text-muted mt-4 text-pretty">{text}</p>
+    </div>
+    <div class="shrink-0">
+      <Button {...button} />
+    </div>
+  </div>
+</section>

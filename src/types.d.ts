@@ -133,7 +133,8 @@ export interface Item {
   icon?: string;
   classes?: Record<string, string>;
   callToAction?: CallToAction;
-  image?: Image;
+  /** Картинка карточки: путь в public/, например /images/products/printer-x1.svg */
+  image?: string | Image;
   /** Makes the whole item a link (used by Features2 cards). */
   href?: string;
 }
@@ -175,6 +176,8 @@ export interface Input {
   label?: string;
   autocomplete?: string;
   placeholder?: string;
+  /** Mandatory field: the browser blocks submitting until it is filled. */
+  required?: boolean;
 }
 
 export interface Textarea {
@@ -182,10 +185,15 @@ export interface Textarea {
   name?: string;
   placeholder?: string;
   rows?: number;
+  required?: boolean;
 }
 
 export interface Disclaimer {
   label?: string;
+  /** Privacy-policy link appended to the label. */
+  href?: string;
+  /** Makes the consent checkbox mandatory (152-ФЗ). */
+  required?: boolean;
 }
 
 // COMPONENTS
@@ -203,6 +211,19 @@ export interface Form {
   disclaimer?: Disclaimer;
   button?: string;
   description?: string;
+  /** Where the form posts (Formspree, Web3Forms, own endpoint). Empty = not connected yet. */
+  action?: string;
+  method?: 'post' | 'get';
+  /** Form name; also the value of the hidden `form-name` field (Netlify Forms). */
+  name?: string;
+  /** Hidden anti-spam field name: bots fill it, people do not. */
+  honeypot?: string;
+  /** Message shown after a successful submission. */
+  successMessage?: string;
+  /** Message shown when the request fails. */
+  errorMessage?: string;
+  /** Message shown while `action` is not configured yet. */
+  unconfiguredMessage?: string;
 }
 
 // WIDGETS
@@ -221,6 +242,10 @@ export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' |
   image?: string | HeroImage;
   /** `left` aligns the headline, subtitle and actions to the left edge. */
   align?: 'left' | 'center';
+  /** Anchor of the next block: adds a scroll-down chevron at the bottom of the hero. */
+  scrollTo?: string;
+  /** `dark` — text turns white, for a hero with a dark photo background. */
+  theme?: 'light' | 'dark';
 }
 
 export interface Stats extends Omit<Headline, 'classes'>, Widget {
@@ -267,8 +292,25 @@ export interface Features extends Omit<Headline, 'classes'>, Widget {
   align?: 'left' | 'center';
   /** Text + CTA group pinned to the right edge of the headline row. */
   right?: { text?: string; cta?: CallToAction };
-  /** Row rendered under the cards: text at the left edge, CTA in the middle, `textAfter` at the right edge. */
-  bottom?: { text?: string; cta?: CallToAction; textAfter?: string };
+  /**
+   * Row rendered under the cards.
+   * `row`: text at the left edge, CTA in the middle, `textAfter` at the right edge (default).
+   * `centered`: everything on one centered line.
+   * `stacked`: centered lines, one under another (text, CTA, `textAfter`).
+   */
+  bottom?: {
+    text?: string;
+    cta?: CallToAction;
+    textAfter?: string;
+    layout?: 'row' | 'centered' | 'stacked';
+    /**
+     * Visual emphasis for the row.
+     * `accent`: larger subheading and muted trailing text, no divider line —
+     * the block starts where the hairline used to be.
+     * `panel`: white card with border, shadow and padding.
+     */
+    highlight?: 'accent' | 'panel';
+  };
 }
 
 export interface Faqs extends Omit<Headline, 'classes'>, Widget {

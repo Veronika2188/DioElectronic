@@ -8,11 +8,7 @@ import { glob } from 'astro/loaders';
 // общих полей страницы — дублировать не нужно.
 const cardOverride = <T extends z.ZodRawShape>(shape: T) =>
   z
-    .object(
-      Object.fromEntries(
-        Object.entries(shape).map(([key, field]) => [key, (field as z.ZodType).optional()])
-      )
-    )
+    .object(Object.fromEntries(Object.entries(shape).map(([key, field]) => [key, (field as z.ZodType).optional()])))
     .optional();
 
 const metadataDefinition = () =>
@@ -114,11 +110,14 @@ const catalog = defineCollection({
     description: z.string(),
     icon: z.string().optional(),
     category: z.string().optional(),
+    /** Картинка товара: путь в public/images/..., например /images/products/printer-x1.svg */
+    image: z.string().optional(),
     card: cardOverride({
       title: z.string(),
       description: z.string(),
       icon: z.string(),
       category: z.string(),
+      image: z.string(),
     }),
   }),
 });
@@ -156,10 +155,88 @@ const projects = defineCollection({
   }),
 });
 
+// Услуги после запуска — карточки на главной
+const services = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/services' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    icon: z.string().optional(),
+    card: cardOverride({
+      title: z.string(),
+      description: z.string(),
+      icon: z.string(),
+    }),
+  }),
+});
+
+// Этапы работы — нумерованный список на главной
+const steps = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/steps' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    icon: z.string().optional(),
+    card: cardOverride({
+      title: z.string(),
+      description: z.string(),
+      icon: z.string(),
+    }),
+  }),
+});
+
+// Почему нам доверяют — карточки на главной
+const advantages = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/advantages' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    icon: z.string().optional(),
+    card: cardOverride({
+      title: z.string(),
+      description: z.string(),
+      icon: z.string(),
+    }),
+  }),
+});
+
+// Факты в цифрах — список показателей в одном файле
+const stats = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/stats' }),
+  schema: z.object({
+    items: z.array(
+      z.object({
+        amount: z.string(),
+        title: z.string(),
+        icon: z.string().optional(),
+      })
+    ),
+  }),
+});
+
+// Частые вопросы — список «вопрос — ответ» в одном файле
+const faq = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/faq' }),
+  schema: z.object({
+    items: z.array(
+      z.object({
+        question: z.string(),
+        answer: z.string(),
+        icon: z.string().optional(),
+      })
+    ),
+  }),
+});
+
 export const collections = {
   post: postCollection,
   usecases,
   catalog,
   team,
   projects,
+  services,
+  steps,
+  advantages,
+  stats,
+  faq,
 };

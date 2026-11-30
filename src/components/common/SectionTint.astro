@@ -1,0 +1,10 @@
+---
+// Подложка секции на всю ширину страницы.
+// `tone="grey"` — светло-серая (ритм страницы), `tone="dark"` — тёмная акцентная.
+// Используется как слот: <SectionTint slot="bg" /> или <SectionTint slot="bg" tone="dark" />
+const { tone = 'grey' } = Astro.props;
+
+const toneClass = tone === 'dark' ? 'bg-slate-800 dark:bg-slate-800' : 'bg-slate-200 dark:bg-slate-800/60';
+---
+
+<div class:list={['absolute inset-0', toneClass]}></div>
