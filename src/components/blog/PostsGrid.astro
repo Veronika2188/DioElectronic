@@ -4,11 +4,12 @@ import type { Post } from '~/types';
 
 export interface Props {
   posts: Array<Post>;
+  layout?: 'grid' | 'list';
 }
 
-const { posts } = Astro.props;
+const { posts, layout = 'grid' } = Astro.props;
 ---
 
-<div class="grid gap-4 md:gap-6 gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+<div class:list={['grid', layout === 'list' ? 'grid-cols-1 gap-5 md:gap-6' : 'gap-4 gap-x-12 md:gap-6 sm:grid-cols-2 lg:grid-cols-3']}>
   {posts.map((post) => <PostCard post={post} />)}
 </div>

@@ -153,25 +153,12 @@ const metadata = {
     </Fragment>
   </Hero>
 
-  {/* 2. Рассказ о проекте: почему мы */}
-  <Features2
-    id="advantages"
-    align="left"
-    tagline="О КОМПАНИИ"
-    title="Почему нам доверяют"
-    subtitle="Оборудование и программу делаем сами, поэтому отвечаем за результат от аудита линии до сервиса."
-    items={advantageCards}
-    classes={screen}
-  >
-    <SectionTint slot="bg" />
-  </Features2>
-
-  {/* 3. Понятные выгоды: задачи, которые закрываем */}
+  {/* 2. Решим проблемы вашего производства */}
   <Features2
     id="usecases"
     align="left"
     tagline="ЗАДАЧИ"
-    title="Какие проблемы мы решаем"
+    title="Решим проблемы вашего производства"
     subtitle="Подберём оборудование и ПО под конкретную задачу вашего производства."
     items={usecaseCards}
     bottom={{
@@ -191,12 +178,12 @@ const metadata = {
     classes={screen}
   />
 
-  {/* 4. Рассказ о проекте: что производим */}
+  {/* 3. Наше оборудование */}
   <Features2
     id="catalog"
     align="left"
     tagline="ОБОРУДОВАНИЕ"
-    title="Какое оборудование мы производим"
+    title="Наше оборудование"
     subtitle="Проектируем и производим оборудование для маркировки, контроля качества и упаковки."
     items={catalogCards}
     classes={screen}
@@ -215,22 +202,12 @@ const metadata = {
     <SectionTint slot="bg" />
   </Features2>
 
-  {/* 5. Как проходит внедрение */}
-  <Steps
-    id="steps"
-    tagline="ВНЕДРЕНИЕ"
-    title="Как мы работаем"
-    subtitle="Пять шагов от аудита линии до сервиса — на каждом этапе за вами закреплён инженер."
-    items={stepItems}
-    classes={screenLeft}
-  />
-
-  {/* 6. Услуги после запуска */}
+  {/* 4. Поддерживаем после внедрения */}
   <Features2
     id="services"
     align="left"
     tagline="СЕРВИС"
-    title="Услуги после установки оборудования"
+    title="Поддерживаем после внедрения"
     subtitle="Остаёмся на связи после запуска: диагностика, плановое обслуживание и оперативная поддержка."
     items={serviceCards}
     classes={screen}
@@ -249,25 +226,12 @@ const metadata = {
     <SectionTint slot="bg" />
   </Features2>
 
-  {/* 7. Блок доверия: цифры (единственная акцентная секция) */}
-  <Stats
-    id="facts"
-    isDark
-    tagline="РЕЗУЛЬТАТЫ"
-    title="Факты в цифрах"
-    subtitle="Результаты, которые уже работают на предприятиях."
-    stats={statItems}
-    classes={screenLeft}
-  >
-    <SectionTint slot="bg" tone="dark" />
-  </Stats>
-
-  {/* 8. Блок доверия: истории успеха */}
+  {/* 5. Работаем с различными отраслями */}
   <Features2
     id="projects"
     align="left"
     tagline="ЗАКАЗЧИКИ"
-    title="Наши клиенты"
+    title="Работаем с различными отраслями"
     subtitle="Системы маркировки, которые уже работают на предприятиях."
     items={projectCards}
     classes={screen}
@@ -277,7 +241,7 @@ const metadata = {
     }}
   />
 
-  {/* 9. Блог: свежие материалы — второй акцентный блок (лендинг длинный) */}
+  {/* 6. Новости и статьи */}
   <Features2
     id="blog"
     isDark
@@ -295,7 +259,43 @@ const metadata = {
     <SectionTint slot="bg" tone="dark" />
   </Features2>
 
-  {/* 10. Целевое действие: форма связи */}
+  {/* 7. О компании — факты в цифрах */}
+  <Stats
+    id="facts"
+    isDark
+    tagline="РЕЗУЛЬТАТЫ"
+    title="О компании"
+    subtitle="Результаты, которые уже работают на предприятиях."
+    stats={statItems}
+    classes={screenLeft}
+  >
+    <SectionTint slot="bg" tone="dark" />
+  </Stats>
+
+  {/* Дополнительный блок компании */}
+  <Features2
+    id="advantages"
+    align="left"
+    tagline="О КОМПАНИИ"
+    title="Почему нам доверяют"
+    subtitle="Оборудование и программу делаем сами, поэтому отвечаем за результат от аудита линии до сервиса."
+    items={advantageCards}
+    classes={screen}
+  >
+    <div slot="bg" class="absolute inset-0 bg-white dark:bg-slate-800/60"></div>
+  </Features2>
+
+  {/* 8. Этапы внедрения */}
+  <Steps
+    id="steps"
+    tagline="ВНЕДРЕНИЕ"
+    title="Этапы внедрения"
+    subtitle="Пять шагов от аудита линии до сервиса — на каждом этапе за вами закреплён инженер."
+    items={stepItems}
+    classes={screenLeft}
+  />
+
+  {/* 9. Обсудим вашу задачу */}
   <Contact
     id="contact"
     tagline="КОНТАКТЫ"
@@ -315,7 +315,7 @@ const metadata = {
     button="Отправить запрос"
   />
 
-  {/* 11. Последняя секция: частые вопросы — снимает оставшиеся сомнения перед выходом */}
+  {/* 10. Частые вопросы */}
   <FAQs
     id="faq"
     tagline="ВОПРОСЫ"

@@ -58,11 +58,13 @@ const metadata = {
   <section class="relative">
     <SectionTint />
     <div class="relative mx-auto max-w-7xl px-4 py-16 md:px-6 lg:py-20">
-      <Headline tagline="БЛОГ" subtitle="Новости компании: оборудование, контракты, юзкейсы и законодательство">
-        Новости и статьи
-      </Headline>
-      <PostsGrid posts={page.data} />
-      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+      <div class="mx-auto max-w-3xl">
+        <Headline tagline="БЛОГ" subtitle="Новости компании: оборудование, контракты, юзкейсы и законодательство">
+          Новости и статьи
+        </Headline>
+        <PostsGrid posts={page.data} layout="list" />
+        <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+      </div>
     </div>
   </section>
 

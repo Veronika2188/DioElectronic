@@ -9,7 +9,7 @@ const {
 ---
 
 <header class="mb-8 md:mb-12 max-w-3xl">
-  {tagline && <p class="type-body font-bold uppercase tracking-[0.14em] text-secondary mb-3">{tagline}</p>}
-  <h1 class="type-display font-bold font-heading text-heading text-balance" set:html={title} />
-  {subtitle && <div class="type-lead text-muted mt-4 text-pretty" set:html={subtitle} />}
+  {tagline && <p class="text-lg leading-[1.5] font-bold uppercase tracking-[0.14em] text-secondary mb-3">{tagline}</p>}
+  <h1 class="text-4xl leading-[1.2] tracking-tight font-bold font-heading text-heading text-balance" set:html={title} />
+  {subtitle && <div class="text-[1.375rem] leading-[1.4] md:text-lg text-muted mt-4 text-pretty" set:html={subtitle} />}
 </header>

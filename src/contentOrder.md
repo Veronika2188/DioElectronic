@@ -83,6 +83,10 @@
 
 ## blog
 
+- [Маркировка на линии: путь кода до ГИС МТ](content/blog/marking-line.md)
+- [Агрегация кодов: продукт, коробка, паллета](content/blog/aggregation-hierarchy.md)
+- [Как работает автоматическая отбраковка кодов](content/blog/code-rejection.md)
+- [Аппликатор АМЭ-1А: скорость и точность нанесения](content/blog/ame-1a-applicator.md)
 - [Новый контракт: завод «Молочник»](content/blog/contract-molochnik.md)
 - [Новое оборудование: Serie-X2](content/blog/new-printer-x2.md)
 - [Новый юзкейс: отбраковка](content/blog/new-usecase-reject.md)
