@@ -11,6 +11,7 @@ const {
 
 const {
   container: containerClass = 'max-w-3xl',
+  tagline: taglineClass = '',
   title: titleClass = 'type-h2',
   subtitle: subtitleClass = 'type-lead',
 } = classes;
@@ -21,7 +22,7 @@ const {
     <div class={twMerge('mb-8 md:mx-auto md:mb-12 text-center', containerClass)}>
       {tagline && (
         <p
-          class="type-body text-secondary dark:text-blue-200 font-bold uppercase tracking-[0.14em] mb-3"
+          class={twMerge('type-body text-secondary dark:text-blue-200 font-bold uppercase tracking-[0.14em] mb-3', taglineClass)}
           set:html={tagline}
         />
       )}

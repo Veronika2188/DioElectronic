@@ -52,7 +52,7 @@ const latestPosts = (await getCollection('post'))
 type Entry = { id: string; data: { card?: Record<string, unknown> } };
 
 /** md-файл → карточка: поля блока `card:` перебивают общие, как в других коллекциях */
-const toCards = (entries: Entry[], fallbackIcon: string) =>
+const toCards = (entries: Entry[], fallbackIcon: string, route?: string) =>
   entries.map((item) => {
     const card = cardData(item.data) as { title: string; description: string; icon?: string; image?: string };
     return {
@@ -60,12 +60,13 @@ const toCards = (entries: Entry[], fallbackIcon: string) =>
       description: card.description,
       icon: card.icon || fallbackIcon,
       image: card.image,
+      ...(route ? { href: `${route}/${item.id}` } : {}),
     };
   });
 
-const usecaseCards = toCards(allUsecases, 'tabler:check');
-const catalogCards = toCards(allCatalog, 'tabler:box');
-const projectCards = toCards(allProjects, 'tabler:building-factory');
+const usecaseCards = toCards(allUsecases, 'tabler:check', '/usecases');
+const catalogCards = toCards(allCatalog, 'tabler:box', '/catalog');
+const projectCards = toCards(allProjects, 'tabler:building-factory', '/projects');
 const serviceCards = toCards(allServices, 'tabler:tool');
 const advantageCards = toCards(allAdvantages, 'tabler:shield-check');
 const stepItems = toCards(allSteps, 'tabler:point');
@@ -285,19 +286,10 @@ const metadata = {
     <div slot="bg" class="absolute inset-0 bg-white dark:bg-slate-800/60"></div>
   </Features2>
 
-  {/* 8. Этапы внедрения */}
-  <Steps
-    id="steps"
-    tagline="ВНЕДРЕНИЕ"
-    title="Этапы внедрения"
-    subtitle="Пять шагов от аудита линии до сервиса — на каждом этапе за вами закреплён инженер."
-    items={stepItems}
-    classes={screenLeft}
-  />
-
   {/* 9. Обсудим вашу задачу */}
   <Contact
     id="contact"
+    isDark
     tagline="КОНТАКТЫ"
     title="Обсудим вашу задачу"
     subtitle="Ответим в рабочее время, подберём оборудование и посчитаем стоимость."
@@ -313,9 +305,23 @@ const metadata = {
     textarea={{ label: 'Опишите задачу', name: 'message', required: true }}
     disclaimer={{ label: 'Я согласен с', href: '/privacy', required: true }}
     button="Отправить запрос"
-  />
+  >
+    <div slot="bg" class="absolute inset-0 bg-[#526f91]"></div>
+  </Contact>
 
-  {/* 10. Частые вопросы */}
+  {/* 10. Этапы внедрения */}
+  <Steps
+    id="steps"
+    tagline="ВНЕДРЕНИЕ"
+    title="Этапы внедрения"
+    subtitle="Пять шагов от аудита линии до сервиса — на каждом этапе за вами закреплён инженер."
+    items={stepItems}
+    classes={screenLeft}
+  >
+    <div slot="bg" class="absolute inset-0 bg-white dark:bg-slate-800/60"></div>
+  </Steps>
+
+  {/* 11. Частые вопросы */}
   <FAQs
     id="faq"
     tagline="ВОПРОСЫ"
