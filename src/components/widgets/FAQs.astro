@@ -77,7 +77,7 @@ const faqSchema = schema
                   aria-controls={panelId}
                   data-aw-faq-trigger
                 >
-                  <span class="type-lead font-bold text-heading">{itemTitle}</span>
+                  <span class="type-lead font-normal text-heading">{itemTitle}</span>
                   <Icon
                     name={icon || 'tabler:chevron-down'}
                     class="h-6 w-6 shrink-0 text-primary transition-transform duration-300 ease-out group-aria-expanded:rotate-180"
@@ -125,7 +125,7 @@ const faqSchema = schema
                 />
               </div>
               <div class="mt-0.5">
-                {itemTitle && <h3 class="type-lead font-bold">{itemTitle}</h3>}
+                {itemTitle && <h3 class="type-lead font-normal">{itemTitle}</h3>}
                 {description && (
                   <p class:list={[{ 'mt-3': itemTitle }, 'type-body text-muted']} set:html={description} />
                 )}

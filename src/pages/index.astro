@@ -84,6 +84,7 @@ const socials = [
 
 // Секции примерно в один экран: контент центрируется по вертикали.
 const screen = { container: 'min-h-[80vh] flex flex-col justify-center' };
+const screenSpacious = { container: 'min-h-[80vh] flex flex-col justify-center py-20 lg:py-24' };
 const screenLeft = {
   container: 'min-h-[80vh] flex flex-col justify-center',
   headline: { container: 'max-w-3xl text-left mx-0 md:mx-0' },
@@ -162,21 +163,16 @@ const metadata = {
     title="Решим проблемы вашего производства"
     subtitle="Подберём оборудование и ПО под конкретную задачу вашего производства."
     items={usecaseCards}
-    bottom={{
-      text: 'У Вас уникальная проблема?',
+    right={{
       cta: {
         variant: 'secondary',
         text: 'Свяжитесь с нами',
         href: '#contact',
         icon: 'tabler:arrow-right',
-        // Акцентный блок: крупная кнопка и более плотная заливка
-        class: 'btn-lg bg-slate-200 hover:bg-slate-300',
+        class: 'type-lead py-3.5 pl-8 pr-5 bg-slate-200 hover:bg-slate-300',
       },
-      textAfter: 'и мы поможем её решить',
-      layout: 'stacked',
-      highlight: 'accent',
     }}
-    classes={screen}
+    classes={screenSpacious}
   />
 
   {/* 3. Наше оборудование */}
@@ -184,19 +180,18 @@ const metadata = {
     id="catalog"
     align="left"
     tagline="ОБОРУДОВАНИЕ"
-    title="Наше оборудование"
+    title="Производим оборудование"
     subtitle="Проектируем и производим оборудование для маркировки, контроля качества и упаковки."
     items={catalogCards}
-    classes={screen}
+    classes={screenSpacious}
     right={{
-      text: 'Хотите узнать о нашем оборудовании подробнее?',
       cta: {
         variant: 'secondary',
-        text: 'Получить коммерческое предложение',
+        text: 'Заказать комплекс',
         href: '#contact',
         icon: 'tabler:arrow-right',
         // Секция на серой полосе: заливка светлее фона, иначе кнопка сливается
-        class: 'bg-white hover:bg-slate-50',
+        class: 'type-lead py-3.5 pl-8 pr-5 bg-white hover:bg-slate-50',
       },
     }}
   >
@@ -213,19 +208,16 @@ const metadata = {
     items={serviceCards}
     classes={screen}
     right={{
-      text: 'Оборудование уже работает?',
       cta: {
         variant: 'tertiary',
         text: 'Запросить обслуживание',
         href: '#contact',
         icon: 'tabler:arrow-right',
         // Секция на серой полосе: заливка светлее фона
-        class: 'bg-white hover:bg-slate-50',
+        class: 'type-lead py-3.5 pl-8 pr-5 bg-white hover:bg-slate-50',
       },
     }}
-  >
-    <SectionTint slot="bg" />
-  </Features2>
+  />
 
   {/* 5. Работаем с различными отраслями */}
   <Features2
@@ -237,10 +229,11 @@ const metadata = {
     items={projectCards}
     classes={screen}
     right={{
-      text: 'Хотите быть среди них?',
-      cta: { variant: 'tertiary', text: 'Связаться с нами', href: '#contact', icon: 'tabler:arrow-right' },
+      cta: { variant: 'secondary', text: 'Связаться с нами', href: '#contact', icon: 'tabler:arrow-right', class: 'type-lead py-3.5 pl-8 pr-5 bg-slate-200 hover:bg-slate-300' },
     }}
-  />
+  >
+    <SectionTint slot="bg" />
+  </Features2>
 
   {/* 6. Новости и статьи */}
   <Features2
@@ -253,8 +246,7 @@ const metadata = {
     items={latestPosts}
     classes={darkCard}
     right={{
-      text: 'Хотите читать всё?',
-      cta: { variant: 'tertiary', text: 'Все статьи', href: '/blog', icon: 'tabler:arrow-right' },
+      cta: { variant: 'tertiary', text: 'Все статьи', href: '/blog', icon: 'tabler:arrow-right', class: 'type-lead py-3.5 pl-8 pr-5' },
     }}
   >
     <SectionTint slot="bg" tone="dark" />

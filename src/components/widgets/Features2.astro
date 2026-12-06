@@ -72,21 +72,20 @@ const cardClass = twMerge(
       <div
         class:list={[
           'mb-8 md:mb-12',
-          isLeft && hasSide ? 'flex flex-col gap-6 md:flex-row md:items-center md:justify-between' : '',
+          isLeft && hasSide ? 'flex flex-col gap-6 md:flex-row md:items-start md:justify-between' : '',
         ]}
       >
         <Headline title={title} subtitle={subtitle} tagline={tagline} classes={headlineClasses} />
         {right ? (
-          <div class="flex shrink-0 flex-col items-center gap-3 md:ml-auto">
-            {right.text && <p class="type-body max-w-sm text-balance text-center text-muted">{right.text}</p>}
+          <div class="flex shrink-0 flex-col items-center gap-3 md:ml-auto md:mt-[30px]">
             {right.cta && (
-              <div class="shrink-0">
+              <div class="shrink-0 [&_svg]:!ml-6 [&_svg]:!mr-0">
                 <Button {...right.cta} />
               </div>
             )}
           </div>
         ) : cta ? (
-          <div class="shrink-0">
+          <div class="shrink-0 [&_svg]:!ml-6 [&_svg]:!mr-0">
             <Button {...cta} />
           </div>
         ) : null}
@@ -121,7 +120,7 @@ const cardClass = twMerge(
               ) : icon || defaultIcon ? (
                 <Icon name={icon || defaultIcon} class="mb-6 w-12 h-12 text-primary dark:text-blue-300" />
               ) : null}
-              <h3 class="type-h3 font-bold text-balance">{itemTitle}</h3>
+              <h3 class="type-h3 font-light text-balance">{itemTitle}</h3>
               {description && <p class="type-body text-muted mt-3 text-pretty" set:html={description} />}
               {callToAction && !href && (
                 <div class="mt-2">
