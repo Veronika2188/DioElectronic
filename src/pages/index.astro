@@ -118,6 +118,13 @@ const metadata = {
         background-color: rgb(255 255 255 / 16%);
         color: #fff;
       }
+
+      @media (min-width: 768px) {
+        section:not(#steps) > .relative.mx-auto {
+          transform: scale(0.9);
+          transform-origin: center;
+        }
+      }
     </style>
   </Fragment>
 
@@ -160,7 +167,7 @@ const metadata = {
     id="usecases"
     align="left"
     tagline="ЗАДАЧИ"
-    title="Решим проблемы вашего производства"
+    title="Решаем проблемы автоматизации"
     subtitle="Подберём оборудование и ПО под конкретную задачу вашего производства."
     items={usecaseCards}
     right={{
