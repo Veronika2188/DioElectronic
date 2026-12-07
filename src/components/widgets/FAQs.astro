@@ -56,6 +56,11 @@ const faqSchema = schema
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  {classes?.widthMatchText && (
+    <span aria-hidden="true" class="hidden h-0 overflow-hidden whitespace-nowrap pl-14 type-body md:block">
+      {classes.widthMatchText}
+    </span>
+  )}
   <Fragment set:html={noJsFallback} />
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
 
