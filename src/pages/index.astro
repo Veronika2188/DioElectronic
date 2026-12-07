@@ -85,6 +85,10 @@ const socials = [
 // Секции примерно в один экран: контент центрируется по вертикали.
 const screen = { container: 'min-h-[80vh] flex flex-col justify-center' };
 const screenSpacious = { container: 'min-h-[80vh] flex flex-col justify-center py-20 lg:py-24' };
+const catalogClasses = {
+  ...screenSpacious,
+  image: '-mt-6 -mx-6 w-[calc(100%+3rem)] max-w-none rounded-none rounded-t-md border-0',
+};
 const screenLeft = {
   container: 'min-h-[80vh] flex flex-col justify-center',
   headline: { container: 'max-w-3xl text-left mx-0 md:mx-0' },
@@ -190,7 +194,7 @@ const metadata = {
     title="Производим оборудование"
     subtitle="Проектируем и производим оборудование для маркировки, контроля качества и упаковки."
     items={catalogCards}
-    classes={screenSpacious}
+    classes={catalogClasses}
     right={{
       cta: {
         variant: 'secondary',

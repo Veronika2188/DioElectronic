@@ -115,7 +115,10 @@ const cardClass = twMerge(
                   src={typeof image === 'string' ? image : image.src}
                   alt={itemTitle ? `Изображение: ${itemTitle}` : ''}
                   loading="lazy"
-                  class="mb-6 w-full rounded-md border border-gray-200 object-cover dark:border-slate-700"
+                  class={twMerge(
+                    'mb-6 w-full rounded-md border border-gray-200 object-cover dark:border-slate-700',
+                    classes?.image as string
+                  )}
                 />
               ) : icon || defaultIcon ? (
                 <Icon name={icon || defaultIcon} class="mb-6 w-12 h-12 text-primary dark:text-blue-300" />
