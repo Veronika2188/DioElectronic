@@ -3,7 +3,7 @@ title: "Принтер-аппликатор Серия-X"
 description: "Автоматическая печать и нанесение этикеток со скоростью до 120 шт/мин."
 icon: "tabler:printer"
 category: "Нанесение маркировки"
-image: "/images/photos/printer-x1.jpg"
+image: "/images/photos/printer-x1-device.webp"
 card:
   title: "Принтер-аппликатор Серия-X"
   description: "Автоматическая печать и нанесение этикеток со скоростью до 120 шт/мин."
