@@ -89,6 +89,10 @@ const catalogClasses = {
   ...screenSpacious,
   image: '-mt-6 -mx-6 w-[calc(100%+3rem)] max-w-none aspect-[3/2] object-cover rounded-none rounded-t-md border-0',
 };
+const projectClasses = {
+  ...screen,
+  image: '-mt-6 -mx-6 w-[calc(100%+3rem)] max-w-none aspect-[3/2] object-cover rounded-none rounded-t-md border-0',
+};
 const screenLeft = {
   container: 'min-h-[80vh] flex flex-col justify-center',
   headline: { container: 'max-w-3xl text-left mx-0 md:mx-0' },
@@ -238,7 +242,7 @@ const metadata = {
     title="Работаем с различными отраслями"
     subtitle="Системы маркировки, которые уже работают на предприятиях."
     items={projectCards}
-    classes={screen}
+    classes={projectClasses}
     right={{
       cta: { variant: 'secondary', text: 'Связаться с нами', href: '#contact', icon: 'tabler:arrow-right', class: 'type-lead py-3.5 pl-8 pr-5 bg-slate-200 hover:bg-slate-300' },
     }}

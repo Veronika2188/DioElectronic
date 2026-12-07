@@ -1,6 +1,7 @@
 ---
 title: "Сериализация косметики для сети «Красный Яр»"
 description: "Полный цикл сериализации: от печати кодов на единицу до передачи в ГИС МТ."
+image: "/images/projects/cosmetics.webp"
 partner: "Сеть «Красный Яр», г. Москва"
 partnerUrl: "https://example.com"
 card:

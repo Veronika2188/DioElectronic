@@ -1,6 +1,7 @@
 ---
 title: "Контроль этикеток на фармацевтическом заводе"
 description: "Автоматическая проверка качества печати этикеток на линии розлива лекарств."
+image: "/images/projects/pharma.webp"
 partner: "Фармзавод «Витамины», г. Новосибирск"
 partnerUrl: "https://example.com"
 card:

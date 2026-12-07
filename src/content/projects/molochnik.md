@@ -1,6 +1,7 @@
 ---
 title: "Маркировка молочной продукции"
 description: "Система сериализации для завода молочных продуктов, 4 линии, 12 000 упаковок в час."
+image: "/images/projects/dairy.webp"
 partner: "Завод «Молочник», г. Казань"
 partnerUrl: "https://example.com"
 card:

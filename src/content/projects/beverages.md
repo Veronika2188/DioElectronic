@@ -1,6 +1,7 @@
 ---
 title: "Агрегация напитков «АкваЛайф»"
 description: "Групповая упаковка воды и соков: привязка кодов единиц к коробам и паллетам."
+image: "/images/projects/beverages.webp"
 partner: "Завод «АкваЛайф», г. Тверь"
 partnerUrl: "https://example.com"
 card:

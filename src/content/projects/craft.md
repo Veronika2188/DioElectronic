@@ -1,6 +1,7 @@
 ---
 title: "Маркировка крафтового пивоваренного завода"
 description: "Решение для малых партий: быстрая смена ассортимента, гибкая печать этикеток."
+image: "/images/projects/craft-brewery.webp"
 partner: "Пивоварня «Хмель», г. Екатеринбург"
 partnerUrl: "https://example.com"
 card:
