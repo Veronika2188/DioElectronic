@@ -66,7 +66,7 @@ const faqSchema = schema
 
   {
     items.length > 0 && collapsible && (
-      <div class:list={['mx-auto max-w-3xl divide-y divide-gray-200 dark:divide-slate-700', classes?.list ?? '']}>
+      <div class:list={['mx-auto max-w-2xl divide-y divide-gray-200 dark:divide-slate-700', classes?.list ?? '']}>
         {items.map(({ title: itemTitle, description, icon, callToAction }, index) => {
           const isOpen = index === defaultOpen;
           const panelId = `${groupName}-panel-${index}`;
@@ -82,7 +82,10 @@ const faqSchema = schema
                   aria-controls={panelId}
                   data-aw-faq-trigger
                 >
-                  <span class="type-lead font-normal text-heading">{itemTitle}</span>
+                  <span class="flex min-w-0 items-center gap-3">
+                    <span aria-hidden="true" class="h-2 w-2 shrink-0 rounded-full bg-primary"></span>
+                    <span class="type-lead font-normal text-heading">{itemTitle}</span>
+                  </span>
                   <Icon
                     name={icon || 'tabler:chevron-down'}
                     class="h-6 w-6 shrink-0 text-primary transition-transform duration-300 ease-out group-aria-expanded:rotate-180"
