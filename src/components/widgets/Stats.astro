@@ -33,7 +33,7 @@ const {
       title={title}
       subtitle={subtitle}
       tagline={tagline}
-      classes={classes?.headline as Record<string, string>}
+      classes={{ container: 'mb-8 md:mb-8', ...(classes?.headline as Record<string, string> | undefined) }}
     />
     <div class="flex flex-wrap justify-center -m-4 text-center">
       {
