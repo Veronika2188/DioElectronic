@@ -10,6 +10,8 @@ const {
   tagline,
   stats = [],
   countUp = false,
+  sectionType = 'results-section',
+  sectionTone,
 
   id,
   isDark = false,
@@ -18,7 +20,14 @@ const {
 } = Astro.props;
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+<WidgetWrapper
+  id={id}
+  isDark={isDark}
+  sectionType={sectionType}
+  sectionTone={sectionTone}
+  containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`}
+  bg={bg}
+>
   <aw-stats data-count-up={countUp ? '' : undefined}>
     <Headline
       title={title}

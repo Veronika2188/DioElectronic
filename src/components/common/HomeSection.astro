@@ -1,0 +1,224 @@
+---
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import Contact from '~/components/widgets/Contact.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { Item, Stat } from '~/types';
+
+interface Props {
+  section: CollectionEntry<'sections'>;
+  items?: Item[];
+  stats?: Stat[];
+  faqItems?: Item[];
+  phone?: string;
+  socials?: Array<{ icon: string; href: string; label: string }>;
+  formAction?: string;
+}
+
+const { section, items = [], stats = [], faqItems = [], phone, socials = [], formAction } = Astro.props;
+const data = section.data;
+const sectionItems = data.items?.length ? data.items : items;
+const sectionStats = data.stats?.length ? data.stats : stats;
+const sectionContent = await Astro.slots.render('content');
+
+const screen = { container: 'min-h-[80vh] flex flex-col justify-center' };
+const screenSpacious = { container: 'min-h-[80vh] flex flex-col justify-center py-20 lg:py-24' };
+const screenLeft = {
+  container: 'min-h-[80vh] flex flex-col justify-center',
+  headline: { container: 'max-w-3xl text-left mx-0 md:mx-0' },
+};
+const screenCentered = {
+  container: 'min-h-[80vh] flex flex-col justify-center',
+  headline: { container: 'max-w-3xl text-center mx-auto' },
+};
+const faqClasses = {
+  container: 'w-fit max-w-full mx-auto min-h-[80vh] flex flex-col justify-center',
+  headline: { container: 'w-full max-w-none text-left mx-0 md:mx-0' },
+  widthMatchText: 'Смотрим производство, продукт и требования маркировки, считаем нужную производительность.',
+};
+const darkCard = {
+  container: 'min-h-[80vh] flex flex-col justify-center',
+  card: 'dark:border-white/15 dark:bg-white/[0.07] transition dark:hover:border-primary/40 dark:hover:bg-white/[0.12]',
+  headline: { container: 'max-w-3xl text-left mx-0 md:mx-0' },
+};
+
+const layoutClasses =
+  data.layout === 'spacious'
+    ? screenSpacious
+    : data.layout === 'narrow'
+      ? screenLeft
+      : data.layout === 'centered'
+        ? screenCentered
+        : screen;
+
+const headingClasses =
+  data.alignHeadline === 'card-content' ? { headline: { container: 'max-w-3xl text-left mx-0 md:mx-0 md:pl-6' } } : {};
+
+const sectionBackground =
+  data.tone === 'muted-blue'
+    ? '<div class="absolute inset-0 bg-slate-200 dark:bg-slate-800/60"></div>'
+    : data.tone === 'dark'
+      ? '<div class="absolute inset-0 bg-slate-800 dark:bg-slate-800"></div>'
+      : data.tone === 'white' && ['advantages', 'steps'].includes(data.id ?? '')
+        ? '<div class="absolute inset-0 bg-white dark:bg-slate-800/60"></div>'
+        : data.tone === 'contact-blue'
+          ? '<div class="absolute inset-0 bg-[#526f91]"></div>'
+          : undefined;
+
+const ctaClass =
+  data.cta?.variant === 'primary'
+    ? undefined
+    : data.ctaSurface === 'white'
+      ? 'type-lead py-3.5 pl-8 pr-5 bg-white hover:bg-slate-50'
+      : data.ctaSurface === 'transparent'
+        ? 'type-lead py-3.5 pl-8 pr-5'
+        : 'type-lead py-3.5 pl-8 pr-5 bg-slate-200 hover:bg-slate-300';
+
+const heroBackground = data.backgroundImage
+  ? `<div class="absolute inset-x-0 -top-[120px] h-[calc(100%+120px)]"><img src="${data.backgroundImage}" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" /><div class="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/75 to-slate-950/35 dark:from-slate-950/95 dark:via-slate-950/85 dark:to-slate-950/55"></div></div>`
+  : undefined;
+
+const faqSource = data.source === 'faq' ? faqItems : sectionItems;
+---
+
+{
+  data.type === 'main-section' && (
+    <Hero
+      id={data.id}
+      align="left"
+      theme="dark"
+      scrollTo="#advantages"
+      title={data.title}
+      subtitle={data.subtitle}
+      actions={[
+        ...(data.cta ? [{ ...data.cta }] : []),
+        ...(data.secondaryCta ? [{ ...data.secondaryCta, icon: 'tabler:arrow-right' }] : []),
+      ]}
+      bg={heroBackground}
+      sectionType="main-section"
+      sectionTone={data.tone}
+      headlineInset="card-content"
+    >
+      {data.trustLine && (
+        <Fragment slot="content">
+          <p class="type-body text-white/75 mt-6">{data.trustLine}</p>
+        </Fragment>
+      )}
+    </Hero>
+  )
+}
+
+{
+  data.type === 'card-section' && (
+    <Features2
+      id={data.id}
+      sectionType="card-section"
+      align="left"
+      tagline={data.tagline}
+      title={data.title}
+      subtitle={data.subtitle}
+      items={sectionItems}
+      content={sectionContent}
+      isDark={data.tone === 'dark'}
+      sectionTone={data.tone}
+      bg={sectionBackground}
+      classes={{ ...layoutClasses, ...(data.tone === 'dark' ? darkCard : {}), ...headingClasses }}
+      right={
+        data.cta
+          ? {
+              cta: {
+                ...data.cta,
+                icon: 'tabler:arrow-right',
+                ...(ctaClass ? { class: ctaClass } : {}),
+              },
+            }
+          : undefined
+      }
+    />
+  )
+}
+
+{
+  data.type === 'results-section' && (
+    <Stats
+      id={data.id}
+      sectionType="results-section"
+      sectionTone={data.tone}
+      isDark={data.tone === 'dark'}
+      tagline={data.tagline}
+      title={data.title}
+      subtitle={data.subtitle}
+      stats={sectionStats}
+      classes={{
+        ...screenLeft,
+        ...(data.alignHeadline === 'card-content'
+          ? { headline: { container: 'max-w-3xl text-left mx-0 md:mx-0 md:pl-6' } }
+          : {}),
+      }}
+      bg={sectionBackground}
+    />
+  )
+}
+
+{
+  data.type === 'contact-section' && (
+    <Contact
+      id={data.id}
+      sectionType="contact-section"
+      sectionTone={data.tone}
+      isDark
+      tagline={data.tagline}
+      title={data.title}
+      subtitle={data.subtitle}
+      classes={screen}
+      phone={phone}
+      socials={socials}
+      action={formAction || undefined}
+      inputs={[
+        { type: 'text', name: 'name', label: 'Ваше имя', autocomplete: 'name', required: true },
+        { type: 'tel', name: 'phone', label: 'Телефон', autocomplete: 'tel', required: true },
+        { type: 'email', name: 'email', label: 'Email (необязательно)', autocomplete: 'email' },
+      ]}
+      textarea={{ label: 'Опишите задачу', name: 'message', required: true }}
+      disclaimer={{ label: 'Я согласен с', href: '/privacy', required: true }}
+      button="Отправить запрос"
+      bg={sectionBackground}
+    />
+  )
+}
+
+{
+  data.type === 'steps-section' && (
+    <Steps
+      id={data.id}
+      sectionType="steps-section"
+      sectionTone={data.tone}
+      tagline={data.tagline}
+      title={data.title}
+      subtitle={data.subtitle}
+      items={sectionItems}
+      classes={screenLeft}
+      bg={sectionBackground}
+    />
+  )
+}
+
+{
+  data.type === 'animated-list' && (
+    <FAQs
+      id={data.id}
+      sectionType="animated-list"
+      sectionTone={data.tone}
+      tagline={data.tagline}
+      title={data.title}
+      subtitle={data.subtitle}
+      items={faqSource}
+      schema
+      classes={faqClasses}
+      bg={sectionBackground}
+    />
+  )
+}

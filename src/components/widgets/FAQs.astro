@@ -15,6 +15,8 @@ const {
   collapsible = true,
   defaultOpen = 0,
   schema = false,
+  sectionType = 'animated-list',
+  sectionTone,
 
   id,
   isDark = false,
@@ -55,12 +57,21 @@ const faqSchema = schema
   : null;
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
-  {classes?.widthMatchText && (
-    <span aria-hidden="true" class="hidden h-0 overflow-hidden whitespace-nowrap pl-14 type-body md:block">
-      {classes.widthMatchText}
-    </span>
-  )}
+<WidgetWrapper
+  id={id}
+  isDark={isDark}
+  sectionType={sectionType}
+  sectionTone={sectionTone}
+  containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`}
+  bg={bg}
+>
+  {
+    classes?.widthMatchText && (
+      <span aria-hidden="true" class="hidden h-0 overflow-hidden whitespace-nowrap pl-14 type-body md:block">
+        {classes.widthMatchText}
+      </span>
+    )
+  }
   <Fragment set:html={noJsFallback} />
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
 
@@ -86,7 +97,7 @@ const faqSchema = schema
                     <span
                       aria-hidden="true"
                       class="h-2 w-2 shrink-0 rounded-full bg-[#7891b0] transition-colors group-aria-expanded:bg-[#314f76]"
-                    ></span>
+                    />
                     <span class="type-lead font-normal text-heading">{itemTitle}</span>
                   </span>
                   <Icon

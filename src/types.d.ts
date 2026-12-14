@@ -112,7 +112,21 @@ export interface Widget {
   isDark?: boolean;
   bg?: string;
   classes?: Record<string, string | Record<string, string>>;
+  sectionType?: SectionType;
+  sectionTone?: SectionTone;
 }
+
+/** Semantic section layouts used by the DioElectronic site system. */
+export type SectionType =
+  | 'main-section'
+  | 'card-section'
+  | 'results-section'
+  | 'contact-section'
+  | 'steps-section'
+  | 'animated-list'
+  | 'article-page';
+
+export type SectionTone = 'photo-dark' | 'white' | 'muted-blue' | 'dark' | 'contact-blue';
 
 export interface Headline {
   title?: string;
@@ -246,6 +260,8 @@ export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' |
   scrollTo?: string;
   /** `dark` — text turns white, for a hero with a dark photo background. */
   theme?: 'light' | 'dark';
+  /** Align the whole hero copy group with the text inset used inside cards. */
+  headlineInset?: 'section' | 'card-content';
 }
 
 export interface Stats extends Omit<Headline, 'classes'>, Widget {
@@ -282,6 +298,8 @@ export interface Brands extends Omit<Headline, 'classes'>, Widget {
 export interface Features extends Omit<Headline, 'classes'>, Widget {
   image?: string | unknown;
   items?: Array<Item>;
+  /** Optional Markdown body rendered after the card grid. */
+  content?: string;
   columns?: number;
   defaultIcon?: string;
   isBeforeContent?: boolean;

@@ -116,6 +116,35 @@
   @apply text-base leading-[1.5];
 }
 
+/* Shared card frame and the filled variant used by the home-page card grid. */
+@utility site-card {
+  @apply relative border border-gray-200 p-6;
+}
+
+@utility site-card-solid {
+  @apply flex flex-col rounded-md bg-white dark:bg-slate-900;
+}
+
+/* Card media variants share one predictable frame. The visual card shell is
+   still controlled by the existing utility classes; these semantic selectors
+   define only how a card behaves when its content includes an image. */
+@layer components {
+  .site-card[data-card-type='image'] {
+    overflow: hidden;
+  }
+
+  .site-card__media {
+    display: block;
+    width: calc(100% + var(--spacing) * 12);
+    max-width: none;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    margin: calc(var(--spacing) * -6) calc(var(--spacing) * -6) calc(var(--spacing) * 6);
+    border: 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+}
+
 /* Sticky header: solid page background on phones, translucent page background with blur on desktop. */
 #header.scroll > div:first-child {
   @apply bg-page lg:backdrop-blur-md;
@@ -174,6 +203,118 @@
 
 .dd *:first-child {
   margin-top: 0;
+}
+
+/*
+ * Landing-page layout system. Section type controls which shared layout rules
+ * apply; special sections keep their dedicated width and composition.
+ */
+:root {
+  --site-content-inset: clamp(22px, 1.35rem, 27px);
+}
+
+@media (min-width: 768px) {
+  section[data-section-type]:not([data-section-type='steps-section']):not([data-section-type='animated-list'])
+    > .relative.mx-auto {
+    width: 90%;
+  }
+
+  /* The hero uses full-size type and controls; its shell still shares the
+     same outer width and content guide as the card sections below. */
+  section[data-section-type='main-section'] > .main-section__shell {
+    width: 90%;
+    padding-right: var(--site-content-inset);
+    padding-left: var(--site-content-inset);
+  }
+
+  section[data-section-type='main-section'] .main-section__copy {
+    padding-left: var(--site-content-inset);
+  }
+
+  section[data-section-type]:not([data-section-type='steps-section']):not([data-section-type='animated-list']):not(
+      [data-section-type='main-section']
+    )
+    > .relative.mx-auto {
+    --spacing: clamp(3.67px, 0.225rem, 4.5px);
+    --container-3xs: 14.4rem;
+    --container-2xs: 16.2rem;
+    --container-xs: 18rem;
+    --container-sm: 21.6rem;
+    --container-md: 25.2rem;
+    --container-lg: 28.8rem;
+    --container-xl: 32.4rem;
+    --container-2xl: 37.8rem;
+    --container-3xl: 43.2rem;
+    --container-4xl: 50.4rem;
+    --container-5xl: 57.6rem;
+    --container-6xl: 64.8rem;
+    --container-7xl: 72rem;
+    --text-xs: calc(0.75rem * 0.9);
+    --text-sm: calc(0.875rem * 0.9);
+    --text-base: calc(1rem * 0.9);
+    --text-lg: calc(1.125rem * 0.9);
+    --text-xl: calc(1.25rem * 0.9);
+    --text-2xl: calc(1.5rem * 0.9);
+    --text-3xl: calc(1.875rem * 0.9);
+    --text-4xl: calc(2.25rem * 0.9);
+    --text-5xl: calc(3rem * 0.9);
+    --text-6xl: calc(3.75rem * 0.9);
+    --text-7xl: calc(4.5rem * 0.9);
+    --text-8xl: calc(6rem * 0.9);
+    --text-9xl: calc(8rem * 0.9);
+    --radius-xs: calc(0.125rem * 0.9);
+    --radius-sm: calc(0.25rem * 0.9);
+    --radius-md: calc(0.375rem * 0.9);
+    --radius-lg: calc(0.5rem * 0.9);
+    --radius-xl: calc(0.75rem * 0.9);
+    --radius-2xl: calc(1rem * 0.9);
+    --radius-3xl: calc(1.5rem * 0.9);
+    --radius-4xl: calc(2rem * 0.9);
+  }
+
+  section[data-section-type]:not([data-section-type='steps-section']):not([data-section-type='animated-list']):not(
+      [data-section-type='main-section']
+    )
+    > .relative.mx-auto
+    [class~='md:mt-[30px]'] {
+    margin-top: 27px;
+  }
+
+  section[data-section-type]:not([data-section-type='steps-section']):not([data-section-type='animated-list']):not(
+      [data-section-type='main-section']
+    )
+    > .relative.mx-auto
+    [class~='min-w-[220px]'] {
+    min-width: 198px;
+  }
+
+  section[data-section-type]:not([data-section-type='steps-section']):not([data-section-type='animated-list']):not(
+      [data-section-type='main-section']
+    )
+    > .relative.mx-auto
+    .border:not(.border-0),
+  section[data-section-type]:not([data-section-type='steps-section']):not([data-section-type='animated-list']):not(
+      [data-section-type='main-section']
+    )
+    > .relative.mx-auto
+    .border-t,
+  section[data-section-type]:not([data-section-type='steps-section']):not([data-section-type='animated-list']):not(
+      [data-section-type='main-section']
+    )
+    > .relative.mx-auto
+    .border-r,
+  section[data-section-type]:not([data-section-type='steps-section']):not([data-section-type='animated-list']):not(
+      [data-section-type='main-section']
+    )
+    > .relative.mx-auto
+    .border-b,
+  section[data-section-type]:not([data-section-type='steps-section']):not([data-section-type='animated-list']):not(
+      [data-section-type='main-section']
+    )
+    > .relative.mx-auto
+    .border-l {
+    border-width: 1px;
+  }
 }
 
 /* Blog prose: inline code without the typography plugin's backticks, and

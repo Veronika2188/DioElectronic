@@ -20,6 +20,9 @@ const {
   scrollTo,
   theme = 'light',
   bg = await Astro.slots.render('bg'),
+  sectionType = 'main-section',
+  sectionTone,
+  headlineInset,
 } = Astro.props;
 
 const isLeft = align === 'left';
@@ -37,6 +40,8 @@ const imageWhole = imageAspect === 'auto';
 
 <section
   class="relative flex min-h-[100svh] flex-col justify-center not-prose md:-mt-[76px] md:pt-[76px]"
+  data-section-type={sectionType}
+  {...sectionTone ? { 'data-section-tone': sectionTone } : {}}
   {...id ? { id } : {}}
 >
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -44,9 +49,16 @@ const imageWhole = imageAspect === 'auto';
       {bg ? <Fragment set:html={bg} /> : null}
     </slot>
   </div>
-  <div class="relative w-full max-w-7xl mx-auto px-4 md:px-6">
+  <div class="main-section__shell relative w-full max-w-7xl mx-auto px-4 md:px-6">
     <div class="py-12 md:py-20">
-      <div class:list={['pb-10 md:pb-16', isLeft ? 'text-left max-w-4xl' : 'text-center mx-auto max-w-5xl']}>
+      <div
+        class:list={[
+          'pb-10 md:pb-16',
+          'main-section__copy',
+          isLeft ? 'text-left max-w-4xl' : 'text-center mx-auto max-w-5xl',
+          headlineInset === 'card-content' ? 'md:pl-6' : '',
+        ]}
+      >
         {
           badge && (
             <span class="inline-block mb-4 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 type-body font-bold uppercase tracking-wide text-primary dark:bg-primary/25 dark:text-blue-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">

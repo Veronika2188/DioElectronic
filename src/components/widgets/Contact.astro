@@ -16,6 +16,8 @@ const {
   description,
   phone,
   socials,
+  sectionType = 'contact-section',
+  sectionTone,
 
   action,
   method,
@@ -40,7 +42,14 @@ const headlineClasses = {
 };
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+<WidgetWrapper
+  id={id}
+  isDark={isDark}
+  sectionType={sectionType}
+  sectionTone={sectionTone}
+  containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`}
+  bg={bg}
+>
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={headlineClasses} />
 
   {

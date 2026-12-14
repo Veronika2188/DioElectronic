@@ -1,0 +1,118 @@
+---
+import { Icon } from 'astro-icon/components';
+import PageCta from '~/components/common/PageCta.astro';
+
+interface MetaItem {
+  value: string;
+  label?: string;
+  icon?: string;
+  href?: string;
+}
+
+interface RelatedItem {
+  id: string;
+  title?: string;
+  description?: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  imageFrame?: 'bordered' | 'plain';
+  metaItems?: MetaItem[];
+  metaLayout?: 'plain' | 'inline' | 'icon';
+  relatedTitle?: string;
+  relatedItems?: RelatedItem[];
+  ctaTitle?: string;
+  ctaText?: string;
+}
+
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  imageFrame = 'bordered',
+  metaItems = [],
+  metaLayout = 'inline',
+  relatedTitle,
+  relatedItems = [],
+  ctaTitle,
+  ctaText,
+} = Astro.props;
+---
+
+<section class="article-page mx-auto max-w-4xl px-4 py-16 md:px-6" data-page-type="article-page">
+  <h1 class="type-display font-bold text-heading text-balance">{title}</h1>
+  <p class="type-lead text-muted mt-6 text-pretty">{description}</p>
+
+  {
+    metaItems.length > 0 && (
+      <div
+        class:list={[
+          'type-body text-muted mt-4',
+          metaLayout === 'inline' ? 'flex flex-wrap gap-x-8 gap-y-2' : '',
+          metaLayout === 'icon' ? 'flex items-center gap-2' : '',
+        ]}
+      >
+        {metaItems.map((item) => (
+          <span class:list={[item.icon ? 'flex items-center gap-2' : '']}>
+            {item.icon && <Icon name={item.icon} class="w-5 h-5" />}
+            {item.label && `${item.label}: `}
+            {item.href ? (
+              <a href={item.href} class="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+                {item.value}
+              </a>
+            ) : (
+              item.value
+            )}
+          </span>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    image && (
+      <img
+        src={image}
+        alt={imageAlt ?? `Изображение: ${title}`}
+        class:list={[
+          'w-full object-cover',
+          imageFrame === 'bordered'
+            ? 'mt-8 rounded-md border border-gray-200 dark:border-slate-700'
+            : 'mt-8 rounded-lg',
+        ]}
+      />
+    )
+  }
+
+  <div class="prose dark:prose-invert mt-10">
+    <slot />
+  </div>
+
+  {
+    relatedItems.length > 0 && (
+      <>
+        <h2 class="type-h2 font-bold text-heading mt-16">{relatedTitle}</h2>
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {relatedItems.map((item) => (
+            <a
+              href={item.href}
+              data-card-type="text"
+              class="site-card block rounded-lg transition-colors hover:border-primary/40 hover:bg-slate-50 dark:border-gray-700 dark:hover:bg-slate-900"
+            >
+              <h3 class="type-lead font-bold text-heading">{item.title}</h3>
+              <p class="type-body text-muted mt-2">{item.description}</p>
+            </a>
+          ))}
+        </div>
+      </>
+    )
+  }
+</section>
+
+<PageCta title={ctaTitle} text={ctaText} />

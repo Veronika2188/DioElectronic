@@ -1,9 +1,9 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import ArticlePage from '~/components/common/ArticlePage.astro';
 import { getCollection, render } from 'astro:content';
 import { getCatalogUsecases } from '~/utils/relations';
 import { cardData } from '~/utils/card';
-import PageCta from '~/components/common/PageCta.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('catalog');
@@ -18,47 +18,20 @@ const { Content } = await render(entry);
 const usecases = (await getCatalogUsecases(entry.id)).map((item) => ({
   id: item.id,
   ...cardData(item.data),
+  href: `/usecases/${item.id}`,
 }));
 ---
 
 <Layout metadata={{ title: entry.data.title }}>
-  <section class="mx-auto max-w-4xl px-4 py-16 md:px-6">
-    <h1 class="type-display font-bold text-heading text-balance">{entry.data.title}</h1>
-    <p class="type-lead text-muted mt-6 text-pretty">{entry.data.description}</p>
-    {entry.data.category && <p class="type-body text-muted mt-4">Категория: {entry.data.category}</p>}
-    {
-      entry.data.image && (
-        <img
-          src={entry.data.image}
-          alt={`Изображение: ${entry.data.title}`}
-          class="mt-8 w-full rounded-md border border-gray-200 object-cover dark:border-slate-700"
-        />
-      )
-    }
-
-    <div class="prose dark:prose-invert mt-10">
-      <Content />
-    </div>
-
-    {
-      usecases.length > 0 ? (
-        <>
-          <h2 class="type-h2 font-bold text-heading mt-16">Решаемые задачи</h2>
-          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {usecases.map((item) => (
-              <a
-                href={'/usecases/' + item.id}
-                class="block rounded-lg border border-gray-200 p-6 transition-colors hover:border-primary/40 hover:bg-slate-50 dark:border-gray-700 dark:hover:bg-slate-900"
-              >
-                <h3 class="type-lead font-bold text-heading">{item.title}</h3>
-                <p class="type-body text-muted mt-2">{item.description}</p>
-              </a>
-            ))}
-          </div>
-        </>
-      ) : null
-    }
-  </section>
-
-  <PageCta />
+  <ArticlePage
+    title={entry.data.title}
+    description={entry.data.description}
+    image={entry.data.image}
+    metaItems={entry.data.category ? [{ label: 'Категория', value: entry.data.category }] : []}
+    metaLayout="plain"
+    relatedTitle="Решаемые задачи"
+    relatedItems={usecases}
+  >
+    <Content />
+  </ArticlePage>
 </Layout>

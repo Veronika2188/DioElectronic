@@ -200,6 +200,72 @@ const advantages = defineCollection({
   }),
 });
 
+/**
+ * Главная собирается из этих Markdown-конфигураций. Тип выбирает готовую
+ * компоновку, а источник данных — карточки или элементы соответствующей секции.
+ */
+const homeSections = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/sections' }),
+  schema: z.object({
+    order: z.number(),
+    type: z.enum([
+      'main-section',
+      'card-section',
+      'results-section',
+      'contact-section',
+      'steps-section',
+      'animated-list',
+    ]),
+    id: z.string().optional(),
+    source: z
+      .enum(['usecases', 'catalog', 'services', 'projects', 'blog', 'stats', 'advantages', 'steps', 'faq'])
+      .optional(),
+    tagline: z.string().optional(),
+    title: z.string().optional(),
+    subtitle: z.string().optional(),
+    tone: z.enum(['photo-dark', 'white', 'muted-blue', 'dark', 'contact-blue']).optional(),
+    layout: z.enum(['screen', 'spacious', 'narrow', 'centered']).optional(),
+    alignHeadline: z.enum(['section', 'card-content']).optional(),
+    ctaSurface: z.enum(['soft', 'white', 'transparent']).optional(),
+    trustLine: z.string().optional(),
+    backgroundImage: z.string().optional(),
+    cta: z
+      .object({
+        text: z.string(),
+        href: z.string(),
+        variant: z.enum(['primary', 'secondary', 'tertiary']).optional(),
+      })
+      .optional(),
+    secondaryCta: z
+      .object({
+        text: z.string(),
+        href: z.string(),
+        variant: z.enum(['primary', 'secondary', 'tertiary']).optional(),
+      })
+      .optional(),
+    items: z
+      .array(
+        z.object({
+          title: z.string(),
+          description: z.string().optional(),
+          icon: z.string().optional(),
+          image: z.string().optional(),
+          href: z.string().optional(),
+        })
+      )
+      .optional(),
+    stats: z
+      .array(
+        z.object({
+          amount: z.string(),
+          title: z.string(),
+          icon: z.string().optional(),
+        })
+      )
+      .optional(),
+  }),
+});
+
 // Факты в цифрах — список показателей в одном файле
 const stats = defineCollection({
   loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/stats' }),
@@ -237,6 +303,7 @@ export const collections = {
   services,
   steps,
   advantages,
+  sections: homeSections,
   stats,
   faq,
 };

@@ -1,16 +1,11 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Steps from '~/components/widgets/Steps.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
-import Contact from '~/components/widgets/Contact.astro';
-import SectionTint from '~/components/common/SectionTint.astro';
-import { getCollection } from 'astro:content';
+import HomeSection from '~/components/common/HomeSection.astro';
+import { getCollection, render } from 'astro:content';
 import { sortByOrder } from '~/utils/contentOrder';
 import { cardData } from '~/utils/card';
 import { contactsData } from '~/navigation';
+import type { Item, Stat } from '~/types';
 
 // Куда отправлять заявки: адрес сервиса (Formspree, Web3Forms) или своего
 // эндпоинта. Пока строка пустая — форма проверит поля и покажет подсказку
@@ -26,6 +21,10 @@ const allAdvantages = sortByOrder(await getCollection('advantages'), 'advantages
 
 const statsEntry = (await getCollection('stats'))[0];
 const faqEntry = (await getCollection('faq'))[0];
+const sectionEntries = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
+const sections = await Promise.all(
+  sectionEntries.map(async (section) => ({ section, Content: (await render(section)).Content }))
+);
 
 /** Дата в формате «5 октября 2026» */
 const formatDate = (date?: Date) =>
@@ -33,7 +32,7 @@ const formatDate = (date?: Date) =>
     ? date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '')
     : '';
 
-// Три свежие публикации блога — блок «Новости и статьи» на главной
+// Три свежие публикации блога — источник карточек для секции из Markdown.
 const latestPosts = (await getCollection('post'))
   .filter((post) => !post.data.draft)
   .sort((a, b) => (b.data.publishDate?.valueOf() ?? 0) - (a.data.publishDate?.valueOf() ?? 0))
@@ -52,7 +51,7 @@ const latestPosts = (await getCollection('post'))
 type Entry = { id: string; data: { card?: Record<string, unknown> } };
 
 /** md-файл → карточка: поля блока `card:` перебивают общие, как в других коллекциях */
-const toCards = (entries: Entry[], fallbackIcon: string, route?: string) =>
+const toCards = (entries: Entry[], fallbackIcon: string, route?: string): Item[] =>
   entries.map((item) => {
     const card = cardData(item.data) as { title: string; description: string; icon?: string; image?: string };
     return {
@@ -64,17 +63,21 @@ const toCards = (entries: Entry[], fallbackIcon: string, route?: string) =>
     };
   });
 
-const usecaseCards = toCards(allUsecases, 'tabler:check', '/usecases');
-const catalogCards = toCards(allCatalog, 'tabler:box', '/catalog');
-const projectCards = toCards(allProjects, 'tabler:building-factory', '/projects');
-const serviceCards = toCards(allServices, 'tabler:tool');
-const advantageCards = toCards(allAdvantages, 'tabler:shield-check');
-const stepItems = toCards(allSteps, 'tabler:point');
+const sectionSources: Record<string, Item[]> = {
+  usecases: toCards(allUsecases, 'tabler:check', '/usecases'),
+  catalog: toCards(allCatalog, 'tabler:box', '/catalog'),
+  services: toCards(allServices, 'tabler:tool'),
+  projects: toCards(allProjects, 'tabler:building-factory', '/projects'),
+  blog: latestPosts,
+  advantages: toCards(allAdvantages, 'tabler:shield-check'),
+  steps: toCards(allSteps, 'tabler:point'),
+};
 
-const statItems = statsEntry ? statsEntry.data.items : [];
-const faqItems = faqEntry
-  ? faqEntry.data.items.map(({ question, answer }) => ({ title: question, description: answer }))
-  : [];
+const statItems = (statsEntry?.data.items ?? []) as Stat[];
+const faqItems: Item[] = (faqEntry?.data.items ?? []).map(({ question, answer }) => ({
+  title: question,
+  description: answer,
+}));
 
 const socials = [
   { icon: 'tabler:brand-telegram', href: contactsData.telegram, label: 'Telegram' },
@@ -82,48 +85,16 @@ const socials = [
   { icon: 'tabler:brand-vk', href: contactsData.vk, label: 'ВКонтакте' },
 ];
 
-// Секции примерно в один экран: контент центрируется по вертикали.
-const screen = { container: 'min-h-[80vh] flex flex-col justify-center' };
-const screenSpacious = { container: 'min-h-[80vh] flex flex-col justify-center py-20 lg:py-24' };
-const catalogClasses = {
-  ...screenSpacious,
-  image: '-mt-6 -mx-6 w-[calc(100%+3rem)] max-w-none aspect-[3/2] object-cover rounded-none rounded-t-md border-0',
-};
-const projectClasses = {
-  ...screen,
-  image: '-mt-6 -mx-6 w-[calc(100%+3rem)] max-w-none aspect-[3/2] object-cover rounded-none rounded-t-md border-0',
-};
-const screenLeft = {
-  container: 'min-h-[80vh] flex flex-col justify-center',
-  headline: { container: 'max-w-3xl text-left mx-0 md:mx-0' },
-};
-const faqClasses = {
-  container: 'w-fit max-w-full mx-auto min-h-[80vh] flex flex-col justify-center',
-  headline: { container: 'w-full max-w-none text-left mx-0 md:mx-0' },
-  widthMatchText: 'Смотрим производство, продукт и требования маркировки, считаем нужную производительность.',
-};
-// Тёмная акцентная полоса: карточки светлее фона — «стеклянные», с белой рамкой
-const darkCard = {
-  container: 'min-h-[80vh] flex flex-col justify-center',
-  card: 'dark:border-white/15 dark:bg-white/[0.07] transition dark:hover:border-primary/40 dark:hover:bg-white/[0.12]',
-  headline: { container: 'max-w-3xl text-left mx-0 md:mx-0' },
-};
-
 const metadata = {
   title: 'Оборудование для маркировки и сериализации',
 };
 ---
 
 <Layout metadata={metadata}>
-  {
-    /* Первый экран тёмный: пока шапка лежит на нём, её текст и кнопка светлые.
-      После прокрутки шапка получает класс .scroll и возвращается к обычному виду. */
-  }
   <Fragment slot="head">
     <style is:inline>
-      /* Первый экран тёмный: пока шапка лежит на нём, её текст и кнопка светлые.
-         При прокрутке шапка получает .scroll, при раскрытом мобильном меню —
-         .expanded: в обоих случаях возвращаются обычные цвета. */
+      /* На первом экране шапка лежит на тёмной фотографии. После прокрутки
+         или открытия мобильного меню возвращаем обычные цвета навигации. */
       #header:not(.scroll):not(.expanded) :is(a, button, span, li) {
         color: #fff;
       }
@@ -131,277 +102,22 @@ const metadata = {
         background-color: rgb(255 255 255 / 16%);
         color: #fff;
       }
-
-      @media (min-width: 768px) {
-        section:not(#steps):not(#faq) > .relative.mx-auto {
-          /* Keep the same 90% composition using the actual layout dimensions.
-             Scoped Tailwind tokens shrink the content, spacing, and card widths
-             together, while the section itself keeps its normal document flow. */
-          --spacing: 0.225rem;
-          --container-3xs: 14.4rem;
-          --container-2xs: 16.2rem;
-          --container-xs: 18rem;
-          --container-sm: 21.6rem;
-          --container-md: 25.2rem;
-          --container-lg: 28.8rem;
-          --container-xl: 32.4rem;
-          --container-2xl: 37.8rem;
-          --container-3xl: 43.2rem;
-          --container-4xl: 50.4rem;
-          --container-5xl: 57.6rem;
-          --container-6xl: 64.8rem;
-          --container-7xl: 72rem;
-          --text-xs: calc(0.75rem * 0.9);
-          --text-sm: calc(0.875rem * 0.9);
-          --text-base: calc(1rem * 0.9);
-          --text-lg: calc(1.125rem * 0.9);
-          --text-xl: calc(1.25rem * 0.9);
-          --text-2xl: calc(1.5rem * 0.9);
-          --text-3xl: calc(1.875rem * 0.9);
-          --text-4xl: calc(2.25rem * 0.9);
-          --text-5xl: calc(3rem * 0.9);
-          --text-6xl: calc(3.75rem * 0.9);
-          --text-7xl: calc(4.5rem * 0.9);
-          --text-8xl: calc(6rem * 0.9);
-          --text-9xl: calc(8rem * 0.9);
-          --radius-xs: calc(0.125rem * 0.9);
-          --radius-sm: calc(0.25rem * 0.9);
-          --radius-md: calc(0.375rem * 0.9);
-          --radius-lg: calc(0.5rem * 0.9);
-          --radius-xl: calc(0.75rem * 0.9);
-          --radius-2xl: calc(1rem * 0.9);
-          --radius-3xl: calc(1.5rem * 0.9);
-          --radius-4xl: calc(2rem * 0.9);
-          width: 90%;
-        }
-
-        /* Carry over the few absolute dimensions that do not use Tailwind's
-           spacing tokens, so they match the same 90% visual size. */
-        section:not(#steps):not(#faq) > .relative.mx-auto [class~="md:mt-[30px]"] {
-          margin-top: 27px;
-        }
-
-        section:not(#steps):not(#faq) > .relative.mx-auto [class~="min-w-[220px]"] {
-          min-width: 198px;
-        }
-
-        section:not(#steps):not(#faq) > .relative.mx-auto img[class*="w-[calc(100%+3rem)]"] {
-          width: calc(100% + 2.7rem);
-        }
-
-        section:not(#steps):not(#faq) > .relative.mx-auto .border:not(.border-0),
-        section:not(#steps):not(#faq) > .relative.mx-auto .border-t,
-        section:not(#steps):not(#faq) > .relative.mx-auto .border-r,
-        section:not(#steps):not(#faq) > .relative.mx-auto .border-b,
-        section:not(#steps):not(#faq) > .relative.mx-auto .border-l {
-          border-width: 0.9px;
-        }
-      }
     </style>
   </Fragment>
 
-  {/* 1. Первый экран: оффер, два действия и короткая строка доверия */}
-  <Hero
-    align="left"
-    theme="dark"
-    scrollTo="#advantages"
-    actions={[
-      { variant: 'primary', text: 'Заказать у нас комплекс', href: '#contact' },
-      { variant: 'tertiary', text: 'Наше оборудование', href: '#catalog', icon: 'tabler:arrow-right' },
-    ]}
-  >
-    <Fragment slot="bg">
-      {/* Фото приподнято над секцией, чтобы упираться в самый верх страницы и уходить под шапку */}
-      <div class="absolute inset-x-0 -top-[120px] h-[calc(100%+120px)]">
-        <img
-          src="/images/photos/hero-line.jpg"
-          alt=""
-          aria-hidden="true"
-          class="absolute inset-0 h-full w-full object-cover"
-        />
-        <div
-          class="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/75 to-slate-950/35 dark:from-slate-950/95 dark:via-slate-950/85 dark:to-slate-950/55"
-        >
-        </div>
-      </div>
-    </Fragment>
-    <Fragment slot="title">Оборудование и ПО<br />для маркировки и этикетирования</Fragment>
-    <Fragment slot="subtitle">
-      Комплексные решения для малых предприятий: сериализация, отбраковка и групповая упаковка.
-    </Fragment>
-    <Fragment slot="content">
-      <p class="type-body text-white/75 mt-6">Внедряем за 6 недель · Гарантия 12 месяцев · Поддержка после запуска</p>
-    </Fragment>
-  </Hero>
-
-  {/* 2. Решим проблемы вашего производства */}
-  <Features2
-    id="usecases"
-    align="left"
-    tagline="ЗАДАЧИ"
-    title="Решаем проблемы автоматизации"
-    subtitle="Подберём оборудование и ПО под конкретную задачу вашего производства."
-    items={usecaseCards}
-    right={{
-      cta: {
-        variant: 'secondary',
-        text: 'Свяжитесь с нами',
-        href: '#contact',
-        icon: 'tabler:arrow-right',
-        class: 'type-lead py-3.5 pl-8 pr-5 bg-slate-200 hover:bg-slate-300',
-      },
-    }}
-    classes={screenSpacious}
-  />
-
-  {/* 3. Наше оборудование */}
-  <Features2
-    id="catalog"
-    align="left"
-    tagline="ОБОРУДОВАНИЕ"
-    title="Производим оборудование"
-    subtitle="Проектируем и производим оборудование для маркировки, контроля качества и упаковки."
-    items={catalogCards}
-    classes={catalogClasses}
-    right={{
-      cta: {
-        variant: 'secondary',
-        text: 'Заказать комплекс',
-        href: '#contact',
-        icon: 'tabler:arrow-right',
-        // Секция на серой полосе: заливка светлее фона, иначе кнопка сливается
-        class: 'type-lead py-3.5 pl-8 pr-5 bg-white hover:bg-slate-50',
-      },
-    }}
-  >
-    <SectionTint slot="bg" />
-  </Features2>
-
-  {/* 4. Поддерживаем после внедрения */}
-  <Features2
-    id="services"
-    align="left"
-    tagline="СЕРВИС"
-    title="Поддерживаем после внедрения"
-    subtitle="Остаёмся на связи после запуска: диагностика, плановое обслуживание и оперативная поддержка."
-    items={serviceCards}
-    classes={screen}
-    right={{
-      cta: {
-        variant: 'tertiary',
-        text: 'Запросить обслуживание',
-        href: '#contact',
-        icon: 'tabler:arrow-right',
-        // Секция на серой полосе: заливка светлее фона
-        class: 'type-lead py-3.5 pl-8 pr-5 bg-white hover:bg-slate-50',
-      },
-    }}
-  />
-
-  {/* 5. Работаем с различными отраслями */}
-  <Features2
-    id="projects"
-    align="left"
-    tagline="ЗАКАЗЧИКИ"
-    title="Работаем с различными отраслями"
-    subtitle="Системы маркировки, которые уже работают на предприятиях."
-    items={projectCards}
-    classes={projectClasses}
-    right={{
-      cta: { variant: 'secondary', text: 'Связаться с нами', href: '#contact', icon: 'tabler:arrow-right', class: 'type-lead py-3.5 pl-8 pr-5 bg-slate-200 hover:bg-slate-300' },
-    }}
-  >
-    <SectionTint slot="bg" />
-  </Features2>
-
-  {/* 6. Новости и статьи */}
-  <Features2
-    id="blog"
-    isDark
-    align="left"
-    tagline="БЛОГ"
-    title="Новости и статьи"
-    subtitle="Рассказываем о внедрениях, изменениях требований маркировки и нашем оборудовании."
-    items={latestPosts}
-    classes={darkCard}
-    right={{
-      cta: { variant: 'tertiary', text: 'Все статьи', href: '/blog', icon: 'tabler:arrow-right', class: 'type-lead py-3.5 pl-8 pr-5' },
-    }}
-  >
-    <SectionTint slot="bg" tone="dark" />
-  </Features2>
-
-  {/* 7. О компании — факты в цифрах */}
-  <Stats
-    id="facts"
-    isDark
-    tagline="РЕЗУЛЬТАТЫ"
-    title="О компании"
-    subtitle="Результаты, которые уже работают на предприятиях."
-    stats={statItems}
-    classes={screenLeft}
-  >
-    <SectionTint slot="bg" tone="dark" />
-  </Stats>
-
-  {/* Дополнительный блок компании */}
-  <Features2
-    id="advantages"
-    align="left"
-    tagline="О КОМПАНИИ"
-    title="Почему нам доверяют"
-    subtitle="Оборудование и программу делаем сами, поэтому отвечаем за результат от аудита линии до сервиса."
-    items={advantageCards}
-    classes={screen}
-  >
-    <div slot="bg" class="absolute inset-0 bg-white dark:bg-slate-800/60"></div>
-  </Features2>
-
-  {/* 9. Обсудим вашу задачу */}
-  <Contact
-    id="contact"
-    isDark
-    tagline="КОНТАКТЫ"
-    title="Обсудим вашу задачу"
-    subtitle="Ответим в рабочее время, подберём оборудование и посчитаем стоимость."
-    classes={screen}
-    phone={contactsData.phone}
-    socials={socials}
-    action={FORM_ACTION || undefined}
-    inputs={[
-      { type: 'text', name: 'name', label: 'Ваше имя', autocomplete: 'name', required: true },
-      { type: 'tel', name: 'phone', label: 'Телефон', autocomplete: 'tel', required: true },
-      { type: 'email', name: 'email', label: 'Email (необязательно)', autocomplete: 'email' },
-    ]}
-    textarea={{ label: 'Опишите задачу', name: 'message', required: true }}
-    disclaimer={{ label: 'Я согласен с', href: '/privacy', required: true }}
-    button="Отправить запрос"
-  >
-    <div slot="bg" class="absolute inset-0 bg-[#526f91]"></div>
-  </Contact>
-
-  {/* 10. Этапы внедрения */}
-  <Steps
-    id="steps"
-    tagline="ВНЕДРЕНИЕ"
-    title="Этапы внедрения"
-    subtitle="Пять шагов от аудита линии до сервиса — на каждом этапе за вами закреплён инженер."
-    items={stepItems}
-    classes={screenLeft}
-  >
-    <div slot="bg" class="absolute inset-0 bg-white dark:bg-slate-800/60"></div>
-  </Steps>
-
-  {/* 11. Частые вопросы */}
-  <FAQs
-    id="faq"
-    tagline="ВОПРОСЫ"
-    title="Частые вопросы"
-    subtitle="Коротко о сроках, стоимости и работе с «Честным ЗНАКом»."
-    items={faqItems}
-    schema
-    classes={faqClasses}
-  >
-    <SectionTint slot="bg" />
-  </FAQs>
+  {
+    sections.map(({ section, Content }) => (
+      <HomeSection
+        section={section}
+        items={section.data.source ? sectionSources[section.data.source] : section.data.items}
+        stats={statItems}
+        faqItems={faqItems}
+        phone={contactsData.phone}
+        socials={socials}
+        formAction={FORM_ACTION}
+      >
+        <Content slot="content" />
+      </HomeSection>
+    ))
+  }
 </Layout>

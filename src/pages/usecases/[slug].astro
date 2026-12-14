@@ -1,9 +1,9 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import ArticlePage from '~/components/common/ArticlePage.astro';
 import { getCollection, render } from 'astro:content';
 import { getUsecaseEquipment } from '~/utils/relations';
 import { cardData } from '~/utils/card';
-import PageCta from '~/components/common/PageCta.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('usecases');
@@ -18,45 +18,23 @@ const { Content } = await render(entry);
 const equipment = (await getUsecaseEquipment(entry.id)).map((item) => ({
   id: item.id,
   ...cardData(item.data),
+  href: `/catalog/${item.id}`,
 }));
+const metaItems = [
+  ...(entry.data.price ? [{ label: 'Стоимость', value: entry.data.price }] : []),
+  ...(entry.data.time ? [{ label: 'Срок', value: entry.data.time }] : []),
+];
 ---
 
 <Layout metadata={{ title: entry.data.title }}>
-  <section class="mx-auto max-w-4xl px-4 py-16 md:px-6">
-    <h1 class="type-display font-bold text-heading text-balance">{entry.data.title}</h1>
-    <p class="type-lead text-muted mt-6 text-pretty">{entry.data.description}</p>
-    {
-      (entry.data.price || entry.data.time) && (
-        <p class="type-body text-muted mt-4 flex flex-wrap gap-x-8 gap-y-2">
-          {entry.data.price && <span>Стоимость: {entry.data.price}</span>}
-          {entry.data.time && <span>Срок: {entry.data.time}</span>}
-        </p>
-      )
-    }
-
-    <div class="prose dark:prose-invert mt-10">
-      <Content />
-    </div>
-
-    {
-      equipment.length > 0 ? (
-        <>
-          <h2 class="type-h2 font-bold text-heading mt-16">Используемое оборудование</h2>
-          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {equipment.map((item) => (
-              <a
-                href={'/catalog/' + item.id}
-                class="block rounded-lg border border-gray-200 p-6 transition-colors hover:border-primary/40 hover:bg-slate-50 dark:border-gray-700 dark:hover:bg-slate-900"
-              >
-                <h3 class="type-lead font-bold text-heading">{item.title}</h3>
-                <p class="type-body text-muted mt-2">{item.description}</p>
-              </a>
-            ))}
-          </div>
-        </>
-      ) : null
-    }
-  </section>
-
-  <PageCta />
+  <ArticlePage
+    title={entry.data.title}
+    description={entry.data.description}
+    metaItems={metaItems}
+    metaLayout="inline"
+    relatedTitle="Используемое оборудование"
+    relatedItems={equipment}
+  >
+    <Content />
+  </ArticlePage>
 </Layout>
