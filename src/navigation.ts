@@ -2,14 +2,14 @@ import { getHomePermalink, getBlogPermalink, getAsset } from './utils/permalinks
 
 // ─────────────────────────────────────────────────────────────────────
 // Контакты компании — в одном месте.
-// ЗАГЛУШКИ: замените на реальные данные (телефон, почта, адрес, соцсети).
+// Контактные данные компании сверены с исходным сайтом.
 // Отсюда они попадают в футер и в блок «Форма связи» на главной.
 // ─────────────────────────────────────────────────────────────────────
 export const contactsData = {
-  company: 'ООО «DioElectronic»',
-  phone: '+7 (900) 000-00-00',
-  email: 'info@example.ru',
-  address: 'Москва, ул. Примерная, 1',
+  company: 'ООО «ДИО-ЭЛЕКТРОНИК»',
+  phone: '+7 (920) 550-48-05',
+  email: 'dio-electronik@bk.ru',
+  address: 'Россия',
   telegram: 'https://t.me/',
   whatsapp: 'https://wa.me/',
   vk: 'https://vk.com/',
