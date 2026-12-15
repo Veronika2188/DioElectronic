@@ -13,6 +13,7 @@ export const contactsData = {
   telegram: 'https://t.me/',
   whatsapp: 'https://wa.me/',
   vk: 'https://vk.com/',
+  max: 'https://max.ru/',
 };
 
 /** Телефон в формате для ссылки tel: */
@@ -65,6 +66,7 @@ export const footerData = {
     { ariaLabel: 'Telegram', icon: 'tabler:brand-telegram', href: contactsData.telegram },
     { ariaLabel: 'WhatsApp', icon: 'tabler:brand-whatsapp', href: contactsData.whatsapp },
     { ariaLabel: 'ВКонтакте', icon: 'tabler:brand-vk', href: contactsData.vk },
+    { ariaLabel: 'MAX', icon: 'tabler:brand-messenger', href: contactsData.max },
   ],
   footNote: `© ${new Date().getFullYear()} ${contactsData.company}. Все права защищены.`,
 };
