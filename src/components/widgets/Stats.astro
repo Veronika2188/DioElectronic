@@ -3,6 +3,7 @@ import type { Stats as Props } from '~/types';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Headline from '~/components/ui/Headline.astro';
 import { Icon } from 'astro-icon/components';
+import { twMerge } from 'tailwind-merge';
 
 const {
   title = await Astro.slots.render('title'),
@@ -33,9 +34,12 @@ const {
       title={title}
       subtitle={subtitle}
       tagline={tagline}
-      classes={{ container: 'mb-8 md:mb-8', ...(classes?.headline as Record<string, string> | undefined) }}
+      classes={{
+        ...(classes?.headline as Record<string, string> | undefined),
+        container: twMerge((classes?.headline as Record<string, string> | undefined)?.container, 'mb-8 md:mb-8'),
+      }}
     />
-    <div class="flex flex-wrap justify-center -m-4 text-center">
+    <div class="flex flex-wrap justify-center -mx-4 -mb-4 text-center">
       {
         stats &&
           stats.map(({ amount, title, icon }) => (

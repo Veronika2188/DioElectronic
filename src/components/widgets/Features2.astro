@@ -54,12 +54,13 @@ const bottomTextClass = isBottomAccent ? 'font-bold type-lead text-heading text-
 const bottomTextAfterClass = isBottomAccent ? 'type-lead text-muted' : 'type-body text-muted';
 
 const headlineClasses = {
-  container: twMerge(
-    'max-w-3xl mb-0',
-    isLeft ? 'text-left mx-0 md:mx-0 md:pl-6' : 'text-center md:mx-auto',
-    hasSide ? 'mb-0 md:mb-0' : ''
-  ),
   ...(classes?.headline as Record<string, string> | undefined),
+  container: twMerge(
+    'max-w-3xl',
+    isLeft ? 'text-left mx-0 md:mx-0 md:pl-6' : 'text-center md:mx-auto',
+    (classes?.headline as Record<string, string> | undefined)?.container,
+    'mb-0 md:mb-0'
+  ),
 };
 
 const cardClass = twMerge(
@@ -81,13 +82,13 @@ const cardClass = twMerge(
     (title || subtitle || tagline || hasSide) && (
       <div
         class:list={[
-          'mb-8 md:mb-8',
+          'mb-8 md:mb-14',
           isLeft && hasSide ? 'flex flex-col gap-6 md:flex-row md:items-start md:justify-between' : '',
         ]}
       >
         <Headline title={title} subtitle={subtitle} tagline={tagline} classes={headlineClasses} />
         {right ? (
-          <div class="flex shrink-0 flex-col items-center gap-3 md:ml-auto md:mr-6 md:translate-y-12">
+          <div class="flex shrink-0 flex-col items-center gap-3 md:ml-auto md:mr-6 md:translate-y-7">
             {right.cta && (
               <div class="shrink-0 [&_svg]:!ml-6 [&_svg]:!mr-0">
                 <Button {...right.cta} />
@@ -95,7 +96,7 @@ const cardClass = twMerge(
             )}
           </div>
         ) : cta ? (
-          <div class="shrink-0 md:mr-6 md:translate-y-12 [&_svg]:!ml-6 [&_svg]:!mr-0">
+          <div class="shrink-0 md:mr-6 md:translate-y-7 [&_svg]:!ml-6 [&_svg]:!mr-0">
             <Button {...cta} />
           </div>
         ) : null}
