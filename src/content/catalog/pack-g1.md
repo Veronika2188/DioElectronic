@@ -5,10 +5,10 @@ icon: "tabler:packages"
 category: "Упаковка"
 image: "/images/photos/pack-g1.jpg"
 card:
-  title: "Агрегатор групповой упаковки Pack-G1"
-  description: "Формирование групповых упаковок и коробов с проверкой вложенности кодов."
+  title: "Конвейер"
+  description: "Конвейер собственного изготовления длиной от 2 до 4 метров."
   icon: "tabler:packages"
-  category: "Упаковка"
+  category: "Оборудование для маркировки"
 ---
 
 ### Технические характеристики

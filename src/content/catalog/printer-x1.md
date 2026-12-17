@@ -5,8 +5,8 @@ icon: "tabler:printer"
 category: "Нанесение маркировки"
 image: "/images/photos/printer-x1-device.webp"
 card:
-  title: "Принтер-аппликатор Серия-X"
-  description: "Автоматическая печать и нанесение этикеток со скоростью до 120 шт/мин."
+  title: "Устройство нанесения"
+  description: "Аппликатор этикеток высокой точности."
   icon: "tabler:printer"
   category: "Нанесение маркировки"
 ---

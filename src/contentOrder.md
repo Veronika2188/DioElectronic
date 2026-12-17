@@ -39,11 +39,13 @@
 
 ## catalog
 
-- [Принтер-аппликатор Серия-X](content/catalog/printer-x1.md)
-- [Система машинного зрения Vision-C1](content/catalog/vision-c1.md)
-- [Отбраковщик Reject-B1](content/catalog/reject-b1.md)
-- [Агрегатор групповой упаковки Pack-G1](content/catalog/pack-g1.md)
-- [Программное обеспечение DioTrack](content/catalog/diotrack.md)
+- [Комплекс для маркировки/агрегации/сериализации](content/catalog/kompleks-marking.md)
+- [Конвейер](content/catalog/pack-g1.md)
+- [Автоматическая система агрегации и отбраковки кодов «Честный знак»](content/catalog/reject-b1.md)
+- [Устройство нанесения](content/catalog/printer-x1.md)
+- [Узел контроля](content/catalog/vision-c1.md)
+- [Механизм отбраковки](content/catalog/reject-mechanism.md)
+- [Линейные дозаторы](content/catalog/diotrack.md)
 
 ## team
 

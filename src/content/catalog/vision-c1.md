@@ -5,8 +5,8 @@ icon: "tabler:eye-check"
 category: "Контроль"
 image: "/images/photos/vision-c1.jpg"
 card:
-  title: "Система машинного зрения Vision-C1"
-  description: "Проверяет наличие, качество и читаемость кодов DataMatrix прямо на конвейере."
+  title: "Узел контроля"
+  description: "Камера машинного зрения собственной разработки: свет, оптика и программное обеспечение для верификации по ГОСТ ISO/IEC 15415."
   icon: "tabler:eye-check"
   category: "Контроль"
 ---
