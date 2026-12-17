@@ -31,11 +31,12 @@
 
 ## usecases
 
-- [Маркировка и сериализация](content/usecases/serialization.md)
-- [Печать и нанесение этикеток](content/usecases/labeling.md)
-- [Верификация кодов и контроль качества](content/usecases/verification.md)
-- [Групповая упаковка и агрегация](content/usecases/aggregation.md)
-- [Маркировка малых партий](content/usecases/small-batch.md)
+- [Нанесение кодов маркировки](content/usecases/labeling.md)
+- [Контроль маркировки и отбраковка](content/usecases/verification.md)
+- [Сериализация продукции](content/usecases/serialization.md)
+- [Агрегация маркированной продукции](content/usecases/aggregation.md)
+- [Обмен с базой данных «Честный ЗНАК»](content/usecases/small-batch.md)
+- [Линейное дозирование и розлив](content/usecases/dosing.md)
 
 ## catalog
 
