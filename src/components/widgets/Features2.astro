@@ -132,7 +132,7 @@ const cardClass = twMerge(
               ) : icon || defaultIcon ? (
                 <Icon name={icon || defaultIcon} class="mb-6 w-12 h-12 text-primary dark:text-blue-300" />
               ) : null}
-              <h3 class="type-h3 font-light text-balance">{itemTitle}</h3>
+              <h3 class="type-h3 min-h-[2.6em] font-light text-balance">{itemTitle}</h3>
               {description && <p class="type-body text-muted mt-3 text-pretty" set:html={description} />}
               {callToAction && !href && (
                 <div class="mt-2">
