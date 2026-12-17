@@ -6,7 +6,7 @@ category: "ПО"
 image: "/images/photos/diotrack.jpg"
 card:
   title: "Линейные дозаторы"
-  description: "Для пакетов, банок и бутылок."
+  description: "Для точного дозирования жидких, пастообразных и сыпучих продуктов при розливе в пакеты, банки и бутылки."
   icon: "tabler:settings"
   category: "Дозирование"
 ---
