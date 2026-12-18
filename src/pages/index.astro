@@ -97,11 +97,11 @@ const metadata = {
       /* На первом экране шапка лежит на тёмной фотографии. После прокрутки
          или открытия мобильного меню возвращаем обычные цвета навигации. */
       #header:not(.scroll):not(.expanded) :is(a, button, span, li) {
-        color: #fff;
+        color: var(--aw-color-text-inverse, #fff);
       }
       #header:not(.scroll):not(.expanded) .btn-secondary {
         background-color: rgb(255 255 255 / 16%);
-        color: #fff;
+        color: var(--aw-color-text-inverse, #fff);
       }
     </style>
   </Fragment>

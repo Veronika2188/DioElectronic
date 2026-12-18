@@ -70,14 +70,14 @@ const sectionBackground =
 
 const ctaColors =
   data.tone === 'muted-blue'
-    ? 'bg-slate-300 hover:bg-slate-400 dark:bg-slate-600 dark:hover:bg-slate-500'
-    : 'bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600';
+    ? 'bg-[#d2dce8] hover:bg-[#b8c5d6] dark:bg-slate-600 dark:hover:bg-slate-500'
+    : 'bg-[#e9eef5] hover:bg-[#d2dce8] dark:bg-slate-700 dark:hover:bg-slate-600';
 const ctaClass =
   data.cta?.variant === 'primary'
     ? undefined
     : data.ctaSurface === 'transparent'
       ? 'type-lead py-3.5 pl-8 pr-5'
-      : `type-lead py-3.5 pl-8 pr-5 text-heading dark:text-white ${ctaColors}`;
+      : `type-lead py-3.5 pl-8 pr-5 text-slate-700 hover:text-slate-700 dark:text-slate-100 dark:hover:text-slate-100 ${ctaColors}`;
 
 const heroBackground = data.backgroundImage
   ? `<div class="absolute inset-x-0 -top-[120px] h-[calc(100%+120px)]"><img src="${data.backgroundImage}" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" /><div class="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/75 to-slate-950/35 dark:from-slate-950/95 dark:via-slate-950/85 dark:to-slate-950/55"></div></div>`

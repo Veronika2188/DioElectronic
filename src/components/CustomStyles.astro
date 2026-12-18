@@ -35,14 +35,15 @@
     --aw-color-secondary: rgb(1 84 207);
     --aw-color-accent: rgb(109 40 217);
 
-    --aw-color-text-heading: rgb(247, 248, 248);
-    --aw-color-text-default: rgb(229 236 246);
+    --aw-color-text-heading: #edeef0;
+    --aw-color-text-default: #e1e3e6;
+    --aw-color-text-inverse: var(--aw-color-text-heading);
     --aw-color-text-muted: rgb(229 236 246 / 66%);
     --aw-color-bg-page: rgb(8 9 10);
 
     ::selection {
       background-color: black;
-      color: snow;
+      color: var(--aw-color-text-heading);
     }
   }
 </style>
