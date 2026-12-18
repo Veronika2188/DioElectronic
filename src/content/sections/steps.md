@@ -1,5 +1,5 @@
 ---
-order: 100
+order: 60
 type: steps-section
 id: steps
 source: steps

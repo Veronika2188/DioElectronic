@@ -1,5 +1,5 @@
 ---
-order: 90
+order: 100
 type: contact-section
 id: contact
 tagline: КОНТАКТЫ
