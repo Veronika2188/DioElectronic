@@ -9,7 +9,7 @@ subtitle: 'Остаёмся на связи после запуска: диаг�
 tone: white
 layout: screen
 alignHeadline: card-content
-ctaSurface: white
+ctaSurface: soft
 cta:
   text: Запросить обслуживание
   href: '#contact'

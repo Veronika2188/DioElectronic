@@ -9,7 +9,7 @@ subtitle: Проектируем и производим оборудовани�
 tone: muted-blue
 layout: spacious
 alignHeadline: card-content
-ctaSurface: white
+ctaSurface: soft
 cta:
   text: Заказать комплекс
   href: '#contact'
