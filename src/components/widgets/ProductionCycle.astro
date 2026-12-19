@@ -1,0 +1,118 @@
+---
+import { Icon } from 'astro-icon/components';
+import Button from '~/components/ui/Button.astro';
+import Headline from '~/components/ui/Headline.astro';
+
+const steps = [
+  { title: 'Дозирование и розлив', icon: 'tabler:droplet' },
+  { title: 'Нанесение кодов', icon: 'tabler:qrcode' },
+  { title: 'Контроль и отбраковка', icon: 'tabler:scan' },
+  { title: 'Агрегация', icon: 'tabler:packages' },
+  { title: 'Передача данных', icon: 'tabler:cloud-upload' },
+];
+---
+
+<div class="cycle">
+  <div class="h-px bg-gray-200 dark:bg-slate-700" aria-hidden="true"></div>
+  <Headline
+    title="Автоматизируем полный цикл производства"
+    subtitle="Объединяем дозирование, нанесение и проверку кодов, упаковку и передачу данных в «Честный ЗНАК» в единую производственную линию."
+    classes={{ container: 'mx-auto max-w-3xl' }}
+  />
+  <ol class="cycle-steps">
+    {
+      steps.map(({ title, icon }, index) => (
+        <li>
+          <Icon name={icon} aria-hidden="true" class="cycle-icon text-primary dark:text-blue-300" />
+          <span class="type-body text-balance text-gray-800 dark:text-slate-200">{title}</span>
+          {index < steps.length - 1 && (
+            <Icon
+              name="tabler:arrow-right"
+              aria-hidden="true"
+              class="cycle-arrow text-slate-400"
+            />
+          )}
+        </li>
+      ))
+    }
+  </ol>
+  <div class="mt-8 text-center md:mt-14">
+    <Button
+      variant="primary"
+      href="#contact"
+      data-contact-subject="Расчёт комплекса автоматизации"
+      text="Рассчитать комплекс"
+    />
+  </div>
+</div>
+
+<style>
+  .cycle {
+    --space: calc(var(--spacing) * 16);
+    margin-top: var(--space);
+  }
+
+  .cycle > :first-child {
+    margin-bottom: var(--space);
+  }
+
+  .cycle-steps {
+    --icon: calc(var(--spacing) * 12);
+    display: grid;
+    width: fit-content;
+    margin-inline: auto;
+    gap: calc(var(--spacing) * 2);
+  }
+
+  .cycle-steps li {
+    display: grid;
+    grid-template-columns: var(--icon) 1fr;
+    align-items: center;
+    gap: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  }
+
+  .cycle-icon {
+    width: var(--icon);
+    height: var(--icon);
+  }
+
+  .cycle-arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  @media (min-width: 48rem) {
+    .cycle {
+      --space: calc(var(--spacing) * 24);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .cycle-steps {
+      width: 100%;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 3rem;
+    }
+
+    .cycle-steps li {
+      grid-template-columns: 100%;
+      grid-template-rows: var(--icon) auto;
+      justify-items: center;
+      align-content: start;
+      text-align: center;
+      row-gap: calc(var(--spacing) * 4);
+    }
+
+    .cycle-arrow {
+      grid-area: 1 / 1;
+      justify-self: end;
+      transform: translateX(150%);
+    }
+
+    .cycle-icon {
+      grid-area: 1 / 1;
+    }
+  }
+</style>
