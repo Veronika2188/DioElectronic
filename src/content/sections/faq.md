@@ -1,5 +1,5 @@
 ---
-order: 110
+order: 90
 type: animated-list
 id: faq
 source: faq

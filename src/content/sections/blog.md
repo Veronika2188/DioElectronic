@@ -6,10 +6,10 @@ source: blog
 tagline: БЛОГ
 title: Новости и статьи
 subtitle: Рассказываем о внедрениях, изменениях требований маркировки и нашем оборудовании.
-tone: dark
+tone: white
 layout: screen
 alignHeadline: card-content
-ctaSurface: transparent
+ctaSurface: soft
 cta:
   text: Все статьи
   href: /blog

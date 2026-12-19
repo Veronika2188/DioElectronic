@@ -1,5 +1,5 @@
 ---
-order: 80
+order: 60
 type: card-section
 id: advantages
 source: advantages
