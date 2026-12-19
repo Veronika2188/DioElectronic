@@ -32,7 +32,7 @@ const {
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
 
-const columnsClass = getColumnsClass(columns);
+const columnsClass = openColumns ? 'lg:grid-cols-3' : getColumnsClass(columns);
 
 const isLeft = align === 'left';
 const hasSide = Boolean(right || cta);
@@ -68,7 +68,9 @@ const headlineClasses = {
 };
 
 const cardClass = twMerge(
-  openColumns ? 'flex flex-col p-6' : 'site-card site-card-solid dark:border-slate-700',
+  openColumns
+    ? 'relative flex flex-col p-6 after:absolute after:inset-x-6 after:-bottom-2 after:h-px after:bg-gray-200 last:after:hidden md:after:-bottom-3 lg:after:inset-x-auto lg:after:inset-y-6 lg:after:-right-3 lg:after:h-auto lg:after:w-px dark:after:bg-slate-700'
+    : 'site-card site-card-solid dark:border-slate-700',
   'intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
   // Секция может переопределить вид карточки (например, на тёмной полосе)
   (classes?.card as string) ?? ''
@@ -139,7 +141,10 @@ const cardClass = twMerge(
                   class="site-card__media"
                 />
               ) : icon || defaultIcon ? (
-                <Icon name={icon || defaultIcon} class="mb-6 w-12 h-12 text-primary dark:text-blue-300" />
+                <Icon
+                  name={icon || defaultIcon}
+                  class={`w-12 h-12 text-primary dark:text-blue-300 ${openColumns ? 'mb-4' : 'mb-6'}`}
+                />
               ) : null}
               <h3
                 class:list={[
