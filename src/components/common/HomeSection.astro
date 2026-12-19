@@ -125,6 +125,7 @@ const faqSource = data.source === 'faq' ? faqItems : sectionItems;
   data.type === 'card-section' && (
     <Features2
       taskCards={data.source === 'usecases'}
+      openColumns={data.source === 'services'}
       id={data.id}
       sectionType="card-section"
       align="left"
