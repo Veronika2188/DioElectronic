@@ -1,5 +1,6 @@
 ---
 import type { Stats as Props } from '~/types';
+import { Font } from 'astro:assets';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Headline from '~/components/ui/Headline.astro';
 import { Icon } from 'astro-icon/components';
@@ -21,6 +22,7 @@ const {
 } = Astro.props;
 ---
 
+<Font cssVariable="--font-inter-cyrillic" />
 <WidgetWrapper
   id={id}
   isDark={isDark}
@@ -39,7 +41,7 @@ const {
         container: twMerge((classes?.headline as Record<string, string> | undefined)?.container, 'mb-8 md:mb-8'),
       }}
     />
-    <div class="flex flex-wrap justify-center -mx-4 -mb-4 text-center">
+    <div class="flex flex-wrap justify-center -mx-4 -mb-4 text-center" style="font-family: var(--font-inter-cyrillic), var(--font-inter)">
       {
         stats &&
           stats.map(({ amount, title, icon }) => (
@@ -51,14 +53,14 @@ const {
               )}
               {amount && (
                 <div
-                  class="font-heading type-h2 font-bold text-primary tabular-nums dark:text-white"
+                  class="type-h2 font-normal tracking-normal text-primary dark:text-white"
                   data-aw-amount={countUp ? String(amount) : undefined}
                 >
                   {amount}
                 </div>
               )}
               {title && (
-                <div class="type-body mt-2 uppercase tracking-widest text-gray-800 dark:text-slate-200">{title}</div>
+                <div class="type-body mt-2 text-gray-800 dark:text-slate-200">{title}</div>
               )}
             </div>
           ))

@@ -46,6 +46,15 @@ export default defineConfig({
       subsets: ['latin'],
       fallbacks: ['sans-serif'],
     },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Inter',
+      cssVariable: '--font-inter-cyrillic',
+      weights: ['100 900'],
+      styles: ['normal'],
+      subsets: ['cyrillic'],
+      fallbacks: [],
+    },
   ],
 
   integrations: [

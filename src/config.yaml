@@ -9,7 +9,7 @@ site:
 metadata:
   title:
     default: DioElectronic
-    template: '%s — DioElectronic'
+    template: '%s – DioElectronic'
   description: 'Оборудование и ПО для маркировки, сериализации и групповой упаковки малых предприятий.'
   robots:
     index: true

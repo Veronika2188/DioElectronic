@@ -42,7 +42,7 @@ const latestPosts = (await getCollection('post'))
     const lead = [formatDate(post.data.publishDate), card.category].filter(Boolean).join(' · ');
     return {
       title: card.title,
-      description: lead ? `${lead} — ${card.excerpt ?? ''}` : (card.excerpt ?? ''),
+      description: lead ? `${lead} – ${card.excerpt ?? ''}` : (card.excerpt ?? ''),
       icon: 'tabler:news',
       href: `/blog/${post.id}`,
     };
