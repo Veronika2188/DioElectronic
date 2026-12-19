@@ -165,10 +165,14 @@ const faqSource = data.source === 'faq' ? faqItems : sectionItems;
       sectionTone={data.tone}
       isDark={data.tone === 'dark'}
       bg={sectionBackground}
-      containerClass={layoutClasses.container}
+      containerClass="pb-0 lg:pb-0"
     >
       <div class="md:px-6">
         <Headline tagline={data.tagline} title={data.title} classes={{ container: 'text-left' }} />
+        <div
+          class="mb-8 text-lg leading-relaxed text-slate-200 md:mb-12 [&>p]:max-w-4xl [&>p+p]:mt-5 [&>h3]:mt-24 [&>h3]:font-heading [&>h3]:type-h2 [&>h3]:font-light [&>h3]:text-white"
+          set:html={sectionContent}
+        />
         <div class="space-y-10 text-slate-200 md:space-y-8">
           {sectionItems.map(({ title, description }, index) => (
             <div class="grid gap-5 md:grid-cols-2 md:gap-12">
@@ -199,6 +203,7 @@ const faqSource = data.source === 'faq' ? faqItems : sectionItems;
       stats={sectionStats}
       classes={{
         ...screenLeft,
+        container: 'min-h-[80vh] flex flex-col justify-start pt-24 lg:pt-24',
         ...(data.alignHeadline === 'card-content'
           ? { headline: { container: 'max-w-3xl text-left mx-0 md:mx-0 md:pl-6' } }
           : {}),
