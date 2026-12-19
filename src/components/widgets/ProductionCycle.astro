@@ -4,11 +4,36 @@ import Button from '~/components/ui/Button.astro';
 import Headline from '~/components/ui/Headline.astro';
 
 const steps = [
-  { title: 'Дозирование и розлив', icon: 'tabler:droplet' },
-  { title: 'Нанесение кодов', icon: 'tabler:qrcode' },
-  { title: 'Контроль и отбраковка', icon: 'tabler:scan' },
-  { title: 'Агрегация', icon: 'tabler:packages' },
-  { title: 'Передача данных', icon: 'tabler:cloud-upload' },
+  {
+    title: 'Контроль',
+    icon: 'tabler:camera',
+    description: 'Камера техзрения: проверка читаемости, контраста, ISO-верификация.',
+    detail: 'Собственные алгоритмы распознавания, отбраковщик в комплекте.',
+  },
+  {
+    title: 'Нанесение',
+    icon: 'tabler:tag',
+    description: 'Аппликатор для нанесения этикеток с кодами маркировки.',
+    detail: 'Высокая точность позиционирования.',
+  },
+  {
+    title: 'Агрегация',
+    icon: 'tabler:packages',
+    description: 'Формирование SSCC (иерархия - пачка, короб, паллета).',
+    detail: 'Поддержка смешанных паллет, печать логистических этикеток.',
+  },
+  {
+    title: 'Интеграция',
+    icon: 'tabler:link',
+    description: 'Обмен с базой данных «Честный ЗНАК».',
+    detail: 'Прямой API, очереди сообщений, повтор при ошибках.',
+  },
+  {
+    title: 'Поддержка',
+    icon: 'tabler:headset',
+    description: 'Удалённая диагностика, выезд, доработки.',
+    detail: 'Инженеры, а не колл-центр.',
+  },
 ];
 ---
 
@@ -21,10 +46,11 @@ const steps = [
   />
   <ol class="cycle-steps">
     {
-      steps.map(({ title, icon }, index) => (
+      steps.map(({ title, icon, description, detail }, index) => (
         <li>
           <Icon name={icon} aria-hidden="true" class="cycle-icon text-primary dark:text-blue-300" />
-          <span class="type-body text-balance text-gray-800 dark:text-slate-200">{title}</span>
+          <h3 class="type-lead font-medium text-heading">{title}</h3>
+          <p class="type-body text-muted text-left">{description}<br />{detail}</p>
           {index < steps.length - 1 && (
             <Icon
               name="tabler:arrow-right"
@@ -57,18 +83,29 @@ const steps = [
   }
 
   .cycle-steps {
-    --icon: calc(var(--spacing) * 12);
+    --icon: calc(var(--spacing) * 16);
     display: grid;
-    width: fit-content;
+    max-width: 34rem;
     margin-inline: auto;
     gap: calc(var(--spacing) * 2);
   }
 
   .cycle-steps li {
     display: grid;
-    grid-template-columns: var(--icon) 1fr;
+    grid-template-columns: var(--icon) minmax(0, 1fr);
     align-items: center;
     gap: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  }
+
+  .cycle-steps h3 {
+    font-size: calc(var(--text-xl) * 1.1);
+    white-space: nowrap;
+  }
+
+  .cycle-steps p {
+    grid-column: 2;
+    width: 100%;
+    hyphens: none;
   }
 
   .cycle-icon {
@@ -77,6 +114,7 @@ const steps = [
   }
 
   .cycle-arrow {
+    grid-area: 2 / 1 / 3 / 2;
     width: 1.5rem;
     height: 1.5rem;
     justify-self: center;
@@ -91,28 +129,50 @@ const steps = [
 
   @media (min-width: 64rem) {
     .cycle-steps {
-      width: 100%;
+      max-width: none;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 3rem;
+      --step-gap: 1.5rem;
+      gap: calc(var(--spacing) * 4) var(--step-gap);
     }
 
     .cycle-steps li {
       grid-template-columns: 100%;
-      grid-template-rows: var(--icon) auto;
-      justify-items: center;
-      align-content: start;
-      text-align: center;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      align-items: start;
       row-gap: calc(var(--spacing) * 4);
+    }
+
+    .cycle-steps h3,
+    .cycle-icon {
+      justify-self: center;
+    }
+
+    .cycle-steps p {
+      grid-column: 1;
+    }
+
+    .cycle-steps li:not(:first-child) p {
+      width: var(--description-width, 90%);
+      min-width: min-content;
+      justify-self: end;
     }
 
     .cycle-arrow {
       grid-area: 1 / 1;
+      align-self: center;
       justify-self: end;
-      transform: translateX(150%);
+      transform: translateX(calc(50% + var(--step-gap) / 2));
     }
 
     .cycle-icon {
       grid-area: 1 / 1;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .cycle-steps li:nth-child(2) {
+      --description-width: 83%;
     }
   }
 </style>
