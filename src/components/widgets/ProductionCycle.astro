@@ -3,6 +3,9 @@ import { Icon } from 'astro-icon/components';
 import Button from '~/components/ui/Button.astro';
 import Headline from '~/components/ui/Headline.astro';
 
+const keepShortWords = (text: string) =>
+  text.replace(/(^|\s)(в|и|с|на|по|при|через) /giu, '$1$2\u00a0');
+
 const steps = [
   {
     title: 'Контроль',
@@ -14,7 +17,13 @@ const steps = [
   {
     title: 'Нанесение',
     icon: 'tabler:tag',
-    description: 'Аппликатор точно наносит этикетку с кодом маркировки в заданное место на упаковке.',
+    description: [
+      'Аппликатор наносит этикетку',
+      'с кодом маркировки',
+      'в заданное место на упаковке',
+      'с высокой точностью',
+      'позиционирования.',
+    ],
   },
   {
     title: 'Агрегация',
@@ -41,7 +50,9 @@ const steps = [
   <div class="h-px bg-gray-200 dark:bg-slate-700" aria-hidden="true"></div>
   <Headline
     title="Автоматизируем полный цикл производства"
-    subtitle="Объединяем дозирование, нанесение и проверку кодов, упаковку и передачу данных в «Честный ЗНАК» в единую производственную линию."
+    subtitle={keepShortWords(
+      'Объединяем дозирование, нанесение и проверку кодов, упаковку и передачу данных в «Честный ЗНАК» в единую производственную линию.'
+    )}
     classes={{ container: 'mx-auto max-w-3xl' }}
   />
   <ol class="cycle-steps">
@@ -51,8 +62,10 @@ const steps = [
           <Icon name={icon} aria-hidden="true" class="cycle-icon text-primary dark:text-blue-300" />
           <h3 class="type-lead font-medium text-heading">{title}</h3>
           <p class="type-body text-muted text-left">
-            {description}
-            {detail && <span class="block">{detail}</span>}
+            {Array.isArray(description)
+              ? description.map((line) => <span class="label-line">{keepShortWords(line)} </span>)
+              : keepShortWords(description)}
+            {detail && <span class="block">{keepShortWords(detail)}</span>}
           </p>
           {index < steps.length - 1 && (
             <Icon
@@ -134,8 +147,8 @@ const steps = [
   @media (min-width: 64rem) {
     .cycle-steps {
       max-width: none;
-      grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
-      --step-gap: 1rem;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      --step-gap: 1.25rem;
       gap: calc(var(--spacing) * 4) var(--step-gap);
     }
 
@@ -156,21 +169,6 @@ const steps = [
       grid-column: 1;
     }
 
-    .cycle-steps li:first-child p {
-      width: calc(100% + 0.75rem);
-      justify-self: end;
-    }
-
-    .cycle-steps li:not(:first-child) p {
-      width: 90%;
-      min-width: min-content;
-      justify-self: end;
-    }
-
-    .cycle-steps li:nth-child(4) p {
-      justify-self: center;
-    }
-
     .cycle-arrow {
       grid-area: 1 / 1;
       align-self: center;
@@ -184,8 +182,8 @@ const steps = [
   }
 
   @media (min-width: 80rem) {
-    .cycle-steps li:nth-child(2) p {
-      width: 83%;
+    .label-line {
+      display: block;
     }
   }
 </style>
