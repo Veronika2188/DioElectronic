@@ -7,26 +7,26 @@ const steps = [
   {
     title: 'Контроль',
     icon: 'tabler:camera',
-    description: 'Камера техзрения: проверка читаемости, контраста, ISO-верификация.',
-    detail: 'Собственные алгоритмы распознавания, отбраковщик в комплекте.',
+    description: 'Камера проверяет читаемость и контраст кодов по ISO.',
+    detail: 'Отбраковщик в комплекте.',
   },
   {
     title: 'Нанесение',
     icon: 'tabler:tag',
-    description: 'Аппликатор для нанесения этикеток с кодами маркировки.',
+    description: 'Аппликатор наносит этикетки с кодами маркировки.',
     detail: 'Высокая точность позиционирования.',
   },
   {
     title: 'Агрегация',
     icon: 'tabler:packages',
-    description: 'Формирование SSCC (иерархия - пачка, короб, паллета).',
-    detail: 'Поддержка смешанных паллет, печать логистических этикеток.',
+    description: 'Формирование SSCC (иерархия — пачка, короб, паллета).',
+    detail: 'Смешанные паллеты и печать этикеток.',
   },
   {
     title: 'Интеграция',
     icon: 'tabler:link',
-    description: 'Обмен с базой данных «Честный ЗНАК».',
-    detail: 'Прямой API, очереди сообщений, повтор при ошибках.',
+    description: 'Обмен данными через API системы «Честный ЗНАК».',
+    detail: 'Очереди сообщений и повтор при сбое.',
   },
   {
     title: 'Поддержка',
@@ -98,7 +98,8 @@ const steps = [
   }
 
   .cycle-steps h3 {
-    font-size: calc(var(--text-xl) * 1.1);
+    font-size: calc(var(--text-xl) * 1.2);
+    text-align: left;
     white-space: nowrap;
   }
 
@@ -150,12 +151,8 @@ const steps = [
 
     .cycle-steps p {
       grid-column: 1;
-    }
-
-    .cycle-steps li:not(:first-child) p {
-      width: var(--description-width, 90%);
-      min-width: min-content;
-      justify-self: end;
+      width: 90%;
+      justify-self: center;
     }
 
     .cycle-arrow {
@@ -167,12 +164,6 @@ const steps = [
 
     .cycle-icon {
       grid-area: 1 / 1;
-    }
-  }
-
-  @media (min-width: 80rem) {
-    .cycle-steps li:nth-child(2) {
-      --description-width: 83%;
     }
   }
 </style>
