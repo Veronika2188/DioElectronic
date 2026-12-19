@@ -30,7 +30,7 @@ const metadata = {
           {members.map((member) => (
             <a
               href={`/team/${member.id}`}
-              class="relative flex flex-col items-center text-center rounded-md border border-gray-200 bg-white p-6 transition hover:border-primary/50 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800/60"
+              class="group relative flex flex-col items-center text-center rounded-md border border-gray-200 bg-white p-6 transition hover:border-primary/50 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800/60"
             >
               {member.photo ? (
                 <img
@@ -44,7 +44,7 @@ const metadata = {
                   <Icon name="tabler:user" class="w-12 h-12 text-gray-400" />
                 </div>
               )}
-              <h3 class="type-h3 font-bold text-balance">{member.name}</h3>
+              <h3 class="type-h3 font-bold text-balance transition-colors group-hover:text-primary dark:group-hover:text-blue-300">{member.name}</h3>
               <p class="type-body text-muted mt-3">{member.role}</p>
             </a>
           ))}
