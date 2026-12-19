@@ -106,7 +106,14 @@ const faqSource = data.source === 'faq' ? faqItems : sectionItems;
     >
       {data.trustLine && (
         <Fragment slot="content">
-          <p class="type-body text-white/75 mt-6">{data.trustLine}</p>
+          <p class="type-body text-white/75 mt-6">
+            {data.trustLine.split(' · ').map((benefit, index) => (
+              <>
+                {index > 0 && <span class="px-2 md:px-4">{' · '}</span>}
+                {benefit}
+              </>
+            ))}
+          </p>
         </Fragment>
       )}
     </Hero>

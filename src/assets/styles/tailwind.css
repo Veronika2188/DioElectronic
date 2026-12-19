@@ -222,6 +222,37 @@
   --site-content-inset: clamp(22px, 1.35rem, 27px);
 }
 
+#hero > a[href='#advantages'] {
+  @apply bottom-2;
+}
+
+#hero > a[href='#advantages'] svg {
+  @apply max-md:size-6;
+}
+
+/* Keep the headline and buttons in place, allowing extra room above the arrow. */
+#hero::before,
+#hero::after {
+  content: '';
+  flex: 1 0 0;
+}
+
+#hero::after {
+  @apply min-h-4 md:min-h-8;
+}
+
+#hero .main-section__copy {
+  @apply pb-0 -mb-6 md:-mb-14;
+
+  .type-lead {
+    @apply mb-6 md:mb-[44px];
+  }
+
+  > .type-body {
+    @apply mt-22 md:mt-[124px];
+  }
+}
+
 @media (min-width: 768px) {
   section[data-section-type]:not([data-section-type='steps-section']):not([data-section-type='animated-list'])
     > .relative.mx-auto {
