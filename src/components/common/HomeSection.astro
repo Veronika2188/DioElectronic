@@ -3,6 +3,8 @@ import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import ProductionCycle from '~/components/widgets/ProductionCycle.astro';
 import Stats from '~/components/widgets/Stats.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import Contact from '~/components/widgets/Contact.astro';
@@ -63,7 +65,7 @@ const sectionBackground =
     ? '<div class="absolute inset-0 bg-slate-200 dark:bg-slate-800/60"></div>'
     : data.tone === 'dark'
       ? '<div class="absolute inset-0 bg-slate-800 dark:bg-slate-800"></div>'
-      : data.tone === 'white' && ['advantages', 'steps', 'blog'].includes(data.id ?? '')
+      : data.tone === 'white' && ['steps', 'blog'].includes(data.id ?? '')
         ? '<div class="absolute inset-0 bg-white dark:bg-slate-800/60"></div>'
         : data.tone === 'contact-blue'
           ? '<div class="absolute inset-0 bg-[#526f91]"></div>'
@@ -152,6 +154,35 @@ const faqSource = data.source === 'faq' ? faqItems : sectionItems;
     >
       <Fragment slot="afterCards">{data.id === 'usecases' && <ProductionCycle />}</Fragment>
     </Features2>
+  )
+}
+
+{
+  data.type === 'comparison-section' && (
+    <WidgetWrapper
+      id={data.id}
+      sectionType={data.type}
+      sectionTone={data.tone}
+      isDark={data.tone === 'dark'}
+      bg={sectionBackground}
+      containerClass={layoutClasses.container}
+    >
+      <div class="md:px-6">
+        <Headline tagline={data.tagline} title={data.title} classes={{ container: 'text-left' }} />
+        <div class="space-y-10 text-slate-200 md:space-y-8">
+          {sectionItems.map(({ title, description }, index) => (
+            <div class="grid gap-5 md:grid-cols-2 md:gap-12">
+              {[['Проблемы рынка', title], ['ДИО-ЭЛЕКТРОНИК', description]].map(([label, thesis]) => (
+                <div>
+                  <p class:list={['type-lead font-bold mb-3', index > 0 && 'md:sr-only']}>{label}</p>
+                  <p class="type-body">{thesis}</p>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </WidgetWrapper>
   )
 }
 

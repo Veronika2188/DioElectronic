@@ -120,6 +120,7 @@ export interface Widget {
 export type SectionType =
   | 'main-section'
   | 'card-section'
+  | 'comparison-section'
   | 'results-section'
   | 'contact-section'
   | 'steps-section'

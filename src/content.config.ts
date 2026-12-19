@@ -212,6 +212,7 @@ const homeSections = defineCollection({
     type: z.enum([
       'main-section',
       'card-section',
+      'comparison-section',
       'results-section',
       'contact-section',
       'steps-section',
