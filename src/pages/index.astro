@@ -4,7 +4,6 @@ import HomeSection from '~/components/common/HomeSection.astro';
 import { getCollection, render } from 'astro:content';
 import { sortByOrder } from '~/utils/contentOrder';
 import { cardData } from '~/utils/card';
-import { contactsData } from '~/navigation';
 import type { Item, Stat } from '~/types';
 
 // Куда отправлять заявки: адрес сервиса (Formspree, Web3Forms) или своего
@@ -79,13 +78,6 @@ const faqItems: Item[] = (faqEntry?.data.items ?? []).map(({ question, answer })
   description: answer,
 }));
 
-const socials = [
-  { icon: 'tabler:brand-telegram', href: contactsData.telegram, label: 'Telegram' },
-  { icon: 'tabler:brand-whatsapp', href: contactsData.whatsapp, label: 'WhatsApp' },
-  { icon: 'tabler:brand-vk', href: contactsData.vk, label: 'ВКонтакте' },
-  { icon: 'tabler:brand-messenger', href: contactsData.max, label: 'MAX' },
-];
-
 const metadata = {
   title: 'Оборудование для маркировки и сериализации',
 };
@@ -113,8 +105,6 @@ const metadata = {
         items={section.data.source ? sectionSources[section.data.source] : section.data.items}
         stats={statItems}
         faqItems={faqItems}
-        phone={contactsData.phone}
-        socials={socials}
         formAction={FORM_ACTION}
       >
         <Content slot="content" />

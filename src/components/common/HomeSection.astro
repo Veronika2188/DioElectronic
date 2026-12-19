@@ -16,12 +16,10 @@ interface Props {
   items?: Item[];
   stats?: Stat[];
   faqItems?: Item[];
-  phone?: string;
-  socials?: Array<{ icon: string; href: string; label: string }>;
   formAction?: string;
 }
 
-const { section, items = [], stats = [], faqItems = [], phone, socials = [], formAction } = Astro.props;
+const { section, items = [], stats = [], faqItems = [], formAction } = Astro.props;
 const data = section.data;
 const sectionItems = data.items?.length ? data.items : items;
 const sectionStats = data.stats?.length ? data.stats : stats;
@@ -68,7 +66,7 @@ const sectionBackground =
       : data.tone === 'white' && ['steps', 'blog'].includes(data.id ?? '')
         ? '<div class="absolute inset-0 bg-white dark:bg-slate-800/60"></div>'
         : data.tone === 'contact-blue'
-          ? '<div class="absolute inset-0 bg-[#526f91]"></div>'
+          ? '<div class="absolute inset-0 bg-slate-500 dark:bg-slate-700"></div>'
           : undefined;
 
 const ctaColors =
@@ -219,22 +217,25 @@ const faqSource = data.source === 'faq' ? faqItems : sectionItems;
       id={data.id}
       sectionType="contact-section"
       sectionTone={data.tone}
-      isDark
       tagline={data.tagline}
       title={data.title}
       subtitle={data.subtitle}
       classes={screen}
-      phone={phone}
-      socials={socials}
       action={formAction || undefined}
       inputs={[
         { type: 'text', name: 'name', label: 'Ваше имя', autocomplete: 'name', required: true },
-        { type: 'tel', name: 'phone', label: 'Телефон', autocomplete: 'tel', required: true },
-        { type: 'email', name: 'email', label: 'Email (необязательно)', autocomplete: 'email' },
+        {
+          type: 'text',
+          name: 'contact',
+          label: 'Телефон или email',
+          placeholder: 'Номер или адрес почты',
+          required: true,
+        },
       ]}
-      textarea={{ label: 'Опишите задачу', name: 'message', required: true }}
-      disclaimer={{ label: 'Я согласен с', href: '/privacy', required: true }}
-      button="Отправить запрос"
+      textarea={{ label: 'Описание задачи', placeholder: 'Что хотите автоматизировать?', name: 'message', required: true }}
+      disclaimer={{ label: 'Я согласен на обработку персональных данных в соответствии с', href: '/privacy', required: true }}
+      button="Отправить заявку"
+      unconfiguredMessage="Отправка пока не подключена. Свяжитесь с нами по телефону или электронной почте."
       bg={sectionBackground}
     />
   )
