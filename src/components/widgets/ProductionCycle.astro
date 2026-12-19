@@ -7,32 +7,32 @@ const steps = [
   {
     title: 'Контроль',
     icon: 'tabler:camera',
-    description: 'Камера проверяет читаемость и контраст кодов по ISO.',
-    detail: 'Отбраковщик в комплекте.',
+    description:
+      'Камера техзрения проверяет читаемость и контраст кодов при помощи собственных алгоритмов распознавания, выполняет ISO-верификацию.',
+    detail: 'Отбраковщик входит в комплект.',
   },
   {
     title: 'Нанесение',
     icon: 'tabler:tag',
-    description: 'Аппликатор наносит этикетки с кодами маркировки.',
-    detail: 'Высокая точность позиционирования.',
+    description: 'Аппликатор точно наносит этикетку с кодом маркировки в заданное место на упаковке.',
   },
   {
     title: 'Агрегация',
     icon: 'tabler:packages',
     description: 'Формирование SSCC (иерархия — пачка, короб, паллета).',
-    detail: 'Смешанные паллеты и печать этикеток.',
+    detail: 'Поддерживаем смешанные паллеты и печатаем логистические этикетки.',
   },
   {
     title: 'Интеграция',
     icon: 'tabler:link',
-    description: 'Обмен данными через API системы «Честный ЗНАК».',
-    detail: 'Очереди сообщений и повтор при сбое.',
+    description: 'Прямой обмен через API системы «Честный ЗНАК».',
+    detail: 'Система ставит сообщения в очередь и повторяет отправку при сбое.',
   },
   {
     title: 'Поддержка',
     icon: 'tabler:headset',
-    description: 'Удалённая диагностика, выезд, доработки.',
-    detail: 'Инженеры, а не колл-центр.',
+    description: 'Вы общаетесь напрямую с инженерами.',
+    detail: 'Они проводят удалённую диагностику, выезжают на объект и выполняют доработки.',
   },
 ];
 ---
@@ -50,7 +50,10 @@ const steps = [
         <li>
           <Icon name={icon} aria-hidden="true" class="cycle-icon text-primary dark:text-blue-300" />
           <h3 class="type-lead font-medium text-heading">{title}</h3>
-          <p class="type-body text-muted text-left">{description}<br />{detail}</p>
+          <p class="type-body text-muted text-left">
+            {description}
+            {detail && <span class="block">{detail}</span>}
+          </p>
           {index < steps.length - 1 && (
             <Icon
               name="tabler:arrow-right"
@@ -131,8 +134,8 @@ const steps = [
   @media (min-width: 64rem) {
     .cycle-steps {
       max-width: none;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      --step-gap: 1.5rem;
+      grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
+      --step-gap: 1rem;
       gap: calc(var(--spacing) * 4) var(--step-gap);
     }
 
@@ -151,7 +154,20 @@ const steps = [
 
     .cycle-steps p {
       grid-column: 1;
+    }
+
+    .cycle-steps li:first-child p {
+      width: calc(100% + 0.75rem);
+      justify-self: end;
+    }
+
+    .cycle-steps li:not(:first-child) p {
       width: 90%;
+      min-width: min-content;
+      justify-self: end;
+    }
+
+    .cycle-steps li:nth-child(4) p {
       justify-self: center;
     }
 
@@ -164,6 +180,12 @@ const steps = [
 
     .cycle-icon {
       grid-area: 1 / 1;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .cycle-steps li:nth-child(2) p {
+      width: 83%;
     }
   }
 </style>
