@@ -3,7 +3,6 @@ import Layout from '~/layouts/PageLayout.astro';
 import ArticlePage from '~/components/common/ArticlePage.astro';
 import { getCollection, render } from 'astro:content';
 import { getCatalogUsecases } from '~/utils/relations';
-import { cardData } from '~/utils/card';
 
 export async function getStaticPaths() {
   const entries = await getCollection('catalog');
@@ -17,7 +16,9 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const usecases = (await getCatalogUsecases(entry.id)).map((item) => ({
   id: item.id,
-  ...cardData(item.data),
+  title: item.data.title,
+  description: item.data.catalogDescription ?? item.data.description,
+  icon: item.data.card?.icon ?? item.data.icon,
   href: `/usecases/${item.id}`,
 }));
 ---

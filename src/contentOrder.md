@@ -33,8 +33,8 @@
 
 - [Нанесение кодов маркировки](content/usecases/labeling.md)
 - [Контроль маркировки и отбраковка](content/usecases/verification.md)
-- [Сериализация продукции](content/usecases/serialization.md)
 - [Агрегация маркированной продукции](content/usecases/aggregation.md)
+- [Сериализация продукции](content/usecases/serialization.md)
 - [Обмен с базой данных «Честный ЗНАК»](content/usecases/small-batch.md)
 - [Линейное дозирование и розлив](content/usecases/dosing.md)
 

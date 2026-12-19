@@ -5,9 +5,12 @@ import Button from '~/components/ui/Button.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import { getColumnsClass } from '~/utils/utils';
-import type { Features as Props } from '~/types';
+import type { Features } from '~/types';
+
+type Props = Features & { taskCards?: boolean };
 
 const {
+  taskCards = false,
   title = await Astro.slots.render('title'),
   subtitle = await Astro.slots.render('subtitle'),
   tagline = await Astro.slots.render('tagline'),
@@ -116,8 +119,11 @@ const cardClass = twMerge(
               data-card-type={image ? 'image' : icon || defaultIcon ? 'icon' : 'text'}
               class:list={[
                 cardClass,
+                taskCards &&
+                  'group transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary dark:hover:border-blue-300 dark:focus-visible:outline-blue-300',
                 // Свои состояния наведения — только если карточка не переопределена
                 href &&
+                  !taskCards &&
                   !classes?.card &&
                   'transition hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-slate-800/60',
               ]}
@@ -132,7 +138,15 @@ const cardClass = twMerge(
               ) : icon || defaultIcon ? (
                 <Icon name={icon || defaultIcon} class="mb-6 w-12 h-12 text-primary dark:text-blue-300" />
               ) : null}
-              <h3 class="type-h3 min-h-[2.6em] font-light text-balance">{itemTitle}</h3>
+              <h3
+                class:list={[
+                  'type-h3 min-h-[2.6em] font-light text-balance',
+                  taskCards &&
+                    'wrap-anywhere transition-colors group-hover:text-primary dark:group-hover:text-blue-300',
+                ]}
+              >
+                {itemTitle}
+              </h3>
               {description && <p class="type-body text-muted mt-3 text-pretty" set:html={description} />}
               {callToAction && !href && (
                 <div class="mt-2">

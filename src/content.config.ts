@@ -95,6 +95,7 @@ const usecases = defineCollection({
     time: z.string().optional(),
     /** Идентификаторы (id файлов) оборудования из каталога, используемого в решении */
     equipment: z.array(z.string()).optional(),
+    catalogDescription: z.string().optional(),
     card: cardOverride({
       title: z.string(),
       description: z.string(),
