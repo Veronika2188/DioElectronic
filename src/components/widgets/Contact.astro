@@ -101,7 +101,26 @@ const headlineClasses = {
             successMessage={successMessage}
             errorMessage={errorMessage}
             unconfiguredMessage={unconfiguredMessage}
-          />
+          >
+            <input type="hidden" name="topic" value="" />
+            <div
+              hidden
+              data-topic-badge
+              class="mb-4 flex w-fit max-w-full items-center gap-2 rounded-lg bg-slate-100 pl-3 text-sm text-slate-800 dark:bg-slate-800 dark:text-slate-100"
+            >
+              <span class="min-w-0 py-2 wrap-anywhere" role="status">
+                Тема обращения: <strong class="font-medium" data-topic-text />
+              </span>
+              <button
+                type="button"
+                data-clear-topic
+                aria-label="Убрать тему обращения"
+                class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"
+              >
+                <Icon name="tabler:x" class="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          </FormContainer>
         </div>
       )
     }

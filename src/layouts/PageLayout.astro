@@ -34,3 +34,53 @@ const { metadata } = Astro.props;
   </main>
   {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerData} />}
 </Layout>
+
+<script>
+  const topics: Record<string, string> = {
+    header: 'Общая консультация',
+    hero: 'Заказ комплекса оборудования',
+    usecases: 'Подбор решения',
+    catalog: 'Подбор оборудования',
+    services: 'Сервисное обслуживание',
+    projects: 'Обсуждение проекта',
+  };
+
+  function setTopic(doc: Document, topic = '') {
+    const field = doc.querySelector<HTMLInputElement>('#contact input[name="topic"]');
+    const badge = doc.querySelector<HTMLElement>('[data-topic-badge]');
+    const label = badge?.querySelector('[data-topic-text]');
+    if (!field || !badge || !label) return;
+    field.value = topic;
+    label.textContent = topic;
+    badge.hidden = !topic;
+  }
+
+  function topicFor(link: Element) {
+    return link.getAttribute('data-contact-topic') ?? topics[link.closest('header, section[id]')?.id ?? ''];
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (event.target.closest('[data-clear-topic]')) {
+      setTopic(document);
+      document.querySelector<HTMLInputElement>('#contact input[name="name"]')?.focus({ preventScroll: true });
+      return;
+    }
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href="#contact"], a[href="/#contact"]');
+    if (link && document.getElementById('contact')) {
+      const topic = topicFor(link);
+      if (topic) setTopic(document, topic);
+    }
+  });
+
+  document.addEventListener('astro:before-swap', (event) => {
+    if (event.to.hash === '#contact' && event.sourceElement) {
+      setTopic(event.newDocument, topicFor(event.sourceElement));
+    }
+  });
+
+  document.addEventListener('reset', (event) => {
+    if (event.target instanceof HTMLFormElement && event.target.closest('#contact')) setTopic(document);
+  });
+</script>

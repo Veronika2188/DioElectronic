@@ -35,6 +35,7 @@ const formId = `form-${name}`;
   {...name ? { name } : {}}
 >
   <input type="hidden" name="form-name" value={name} />
+  <slot />
 
   {/* Anti-spam honeypot: hidden from people, filled by bots. */}
   <div class="absolute left-[-9999px] top-0" aria-hidden="true">
@@ -134,8 +135,11 @@ const formId = `form-${name}`;
     status.classList.toggle('text-red-600', !ok);
   };
 
-  document.querySelectorAll<HTMLFormElement>('form[data-aw-form]').forEach((form) => {
-    form.addEventListener('submit', (event) => {
+  document.addEventListener(
+    'submit',
+    (event) => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement) || !form.matches('[data-aw-form]')) return;
       const action = form.getAttribute('action');
 
       // No backend configured yet — keep the visitor on the page and say so.
@@ -155,6 +159,7 @@ const formId = `form-${name}`;
           showStatus(form, form.dataset.success ?? '', true);
         })
         .catch(() => showStatus(form, form.dataset.error ?? '', false));
-    });
-  });
+    },
+    true
+  );
 </script>
