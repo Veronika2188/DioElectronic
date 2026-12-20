@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import ContactForm from './ContactForm.astro';
+import ContactDetails from './ContactDetails.astro';
 ---
 
 <dialog
@@ -19,6 +20,10 @@ import ContactForm from './ContactForm.astro';
       >
         <Icon name="tabler:x" class="size-6" aria-hidden="true" />
       </button>
+    </div>
+    <div class="mb-5 rounded-lg bg-slate-100 px-4 py-3 dark:bg-slate-800">
+      <p class="text-sm text-slate-700 dark:text-slate-200">Напишите или позвоните нам напрямую</p>
+      <ContactDetails compact />
     </div>
     <ContactForm compact />
   </div>

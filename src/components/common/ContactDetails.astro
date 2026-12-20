@@ -1,0 +1,88 @@
+---
+import { contactsData, phoneHref } from '~/navigation';
+import { Icon } from 'astro-icon/components';
+const { compact = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    'relative grid max-w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 font-semibold',
+    compact ? 'text-base' : 'w-fit type-lead',
+  ]}
+>
+  {
+    [
+      { value: contactsData.email, href: `mailto:${contactsData.email}`, label: 'Копировать email' },
+      { value: contactsData.phone, href: phoneHref, label: 'Копировать номер телефона' },
+    ].map(({ value, href, label }) => (
+      <>
+        <a
+          class:list={[
+            'justify-self-start break-all underline-offset-4 hover:underline',
+            compact ? 'text-blue-700 dark:text-blue-300' : 'text-white',
+          ]}
+          href={href}
+        >
+          {value}
+        </a>
+        <button
+          type="button"
+          data-copy-contact={value}
+          aria-label={label}
+          title={label}
+          class:list={[
+            'grid size-11 cursor-pointer place-items-center rounded-lg transition-colors focus-visible:outline-2',
+            compact
+              ? 'text-slate-700 hover:bg-slate-200 dark:text-slate-200 dark:hover:bg-slate-700'
+              : 'text-white hover:bg-white/15 focus-visible:outline-white active:bg-white/25',
+          ]}
+        >
+          <Icon name="tabler:copy" class="size-5" aria-hidden="true" />
+        </button>
+      </>
+    ))
+  }
+  <p class="col-span-2 text-sm font-normal dark:text-slate-200">Пн–Пт, 9:00–18:00</p>
+  <p
+    data-copy-status
+    role="status"
+    class="pointer-events-none absolute top-full left-0 z-10 mt-2 w-max max-w-full rounded-lg bg-white px-3 py-2 text-sm font-medium text-slate-900 shadow-lg empty:opacity-0 dark:bg-slate-900 dark:text-white"
+  >
+  </p>
+</div>
+<script>
+  let copyRequest = 0;
+  document.addEventListener('click', async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>('[data-copy-contact]');
+    const value = button?.dataset.copyContact;
+    const status = button?.parentElement?.querySelector('[data-copy-status]');
+    if (!value || !status) return;
+
+    const request = ++copyRequest;
+    status.getAnimations().forEach((animation) => animation.cancel());
+    status.textContent = '';
+    let message: string;
+    try {
+      await navigator.clipboard.writeText(value);
+      message = 'Скопировано в буфер обмена';
+    } catch {
+      message = 'Не удалось скопировать. Выделите текст и скопируйте вручную.';
+    }
+    if (request !== copyRequest) return;
+    status.textContent = message;
+    const animation = status.animate(
+      [
+        { opacity: 0, easing: 'ease-in-out' },
+        { opacity: 1, offset: 0.2 },
+        { opacity: 1, offset: 0.8, easing: 'ease-in-out' },
+        { opacity: 0 },
+      ],
+      { duration: 2000, fill: 'both' }
+    );
+    animation.onfinish = () => {
+      if (request === copyRequest) status.textContent = '';
+      animation.cancel();
+    };
+  });
+</script>
