@@ -75,7 +75,7 @@ import ContactDetails from './ContactDetails.astro';
     @apply size-9;
   }
   dialog :global(form label) {
-    @apply text-sm leading-5;
+    @apply text-base leading-5;
   }
   dialog :global(form label.block) {
     @apply mb-1;
@@ -100,6 +100,9 @@ import ContactDetails from './ContactDetails.astro';
     }
     .direct :global([data-copy-contact]) {
       @apply size-8;
+    }
+    dialog :global(form button[type='submit']) {
+      @apply py-2.5;
     }
   }
   @media (max-height: 600px) {
