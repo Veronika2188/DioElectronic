@@ -1,0 +1,39 @@
+---
+import { Icon } from 'astro-icon/components';
+import ContactForm from './ContactForm.astro';
+---
+
+<dialog
+  id="contact-dialog"
+  aria-labelledby="contact-dialog-title"
+  class="m-auto max-h-[90dvh] w-lg max-w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-xl bg-white text-slate-900 shadow-xl backdrop:bg-slate-950/60 dark:bg-slate-900 dark:text-white"
+>
+  <div class="p-4 sm:p-6">
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <h2 id="contact-dialog-title" class="text-xl font-bold sm:text-2xl">Обсудим вашу задачу</h2>
+      <button
+        type="button"
+        data-close-contact
+        aria-label="Закрыть форму"
+        class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+      >
+        <Icon name="tabler:x" class="size-6" aria-hidden="true" />
+      </button>
+    </div>
+    <ContactForm compact />
+  </div>
+</dialog>
+
+<script>
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const dialog = event.target.closest<HTMLDialogElement>('#contact-dialog');
+    if (dialog && (event.target === dialog || event.target.closest('[data-close-contact]'))) dialog.close();
+  });
+</script>
+
+<style>
+  :global(html:has(#contact-dialog[open])) {
+    overflow: hidden;
+  }
+</style>

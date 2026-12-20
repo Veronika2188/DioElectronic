@@ -1,7 +1,7 @@
 ---
 import { contactsData, phoneHref } from '~/navigation';
 import { Icon } from 'astro-icon/components';
-import FormContainer from '~/components/ui/Form.astro';
+import ContactForm from '~/components/common/ContactForm.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import type { Contact as Props } from '~/types';
@@ -10,21 +10,8 @@ const {
   title = await Astro.slots.render('title'),
   subtitle = await Astro.slots.render('subtitle'),
   tagline = await Astro.slots.render('tagline'),
-  inputs,
-  textarea,
-  disclaimer,
-  button,
-  description,
   sectionType = 'contact-section',
   sectionTone,
-
-  action,
-  method,
-  name,
-  honeypot,
-  successMessage,
-  errorMessage,
-  unconfiguredMessage,
 
   id,
   isDark = false,
@@ -85,45 +72,7 @@ const headlineClasses = {
       </div>
       <slot name="messengers" />
     </div>
-    {
-      inputs && (
-        <div class="contact-card w-full rounded-lg border border-slate-200 bg-white p-4 shadow-lg sm:p-6 lg:p-8 dark:border-slate-600 dark:bg-slate-900">
-          <FormContainer
-            inputs={inputs}
-            textarea={textarea}
-            disclaimer={disclaimer}
-            button={button}
-            description={description}
-            action={action}
-            method={method}
-            name={name}
-            honeypot={honeypot}
-            successMessage={successMessage}
-            errorMessage={errorMessage}
-            unconfiguredMessage={unconfiguredMessage}
-          >
-            <input type="hidden" name="topic" value="" />
-            <div
-              hidden
-              data-topic-badge
-              class="mb-4 flex w-fit max-w-full items-center gap-2 rounded-lg bg-slate-100 pl-3 text-sm text-slate-800 dark:bg-slate-800 dark:text-slate-100"
-            >
-              <span class="min-w-0 py-2 wrap-anywhere" role="status">
-                Тема обращения: <strong class="font-medium" data-topic-text />
-              </span>
-              <button
-                type="button"
-                data-clear-topic
-                aria-label="Убрать тему обращения"
-                class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"
-              >
-                <Icon name="tabler:x" class="size-4" aria-hidden="true" />
-              </button>
-            </div>
-          </FormContainer>
-        </div>
-      )
-    }
+    <ContactForm />
   </div>
 </WidgetWrapper>
 
@@ -163,38 +112,3 @@ const headlineClasses = {
     };
   });
 </script>
-
-<style>
-  @reference "../../assets/styles/tailwind.css";
-
-  .contact-card :global(label) {
-    @apply text-slate-800 dark:text-(color:--color-slate-100);
-  }
-  .contact-card :global(label.block) {
-    @apply mb-1.5;
-  }
-  .contact-card :global(label[for$='-consent']) {
-    @apply text-slate-700 dark:text-slate-300;
-  }
-  .contact-card :global(label :is(a, span)) {
-    @apply text-blue-700 dark:text-blue-300;
-  }
-  .contact-card :global(a) {
-    @apply underline underline-offset-2 hover:decoration-2;
-  }
-  .contact-card :global(:is(input, textarea)) {
-    @apply border-slate-400 bg-white text-slate-900 placeholder:text-slate-500 dark:bg-slate-800 dark:text-slate-50 dark:placeholder:text-slate-300;
-  }
-  .contact-card :global(input[type='checkbox']) {
-    @apply accent-primary dark:scheme-dark;
-  }
-  .contact-card :global(:focus-visible) {
-    @apply outline-2 outline-offset-2 outline-blue-700 dark:outline-blue-300;
-  }
-  .contact-card :global(:user-invalid) {
-    @apply border-red-700 dark:border-red-300;
-  }
-  .contact-card :global([data-aw-form-status].text-red-600) {
-    @apply text-red-700 dark:text-red-300;
-  }
-</style>

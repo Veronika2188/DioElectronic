@@ -6,11 +6,6 @@ import { sortByOrder } from '~/utils/contentOrder';
 import { cardData } from '~/utils/card';
 import type { Item, Stat } from '~/types';
 
-// Куда отправлять заявки: адрес сервиса (Formspree, Web3Forms) или своего
-// эндпоинта. Пока строка пустая — форма проверит поля и покажет подсказку
-// вместо отправки. Подробнее: .agents/skills/configure-contact-form.md
-const FORM_ACTION = '';
-
 const allUsecases = sortByOrder(await getCollection('usecases'), 'usecases');
 const allCatalog = sortByOrder(await getCollection('catalog'), 'catalog');
 const allProjects = sortByOrder(await getCollection('projects'), 'projects');
@@ -105,7 +100,6 @@ const metadata = {
         items={section.data.source ? sectionSources[section.data.source] : section.data.items}
         stats={statItems}
         faqItems={faqItems}
-        formAction={FORM_ACTION}
       >
         <Content slot="content" />
       </HomeSection>

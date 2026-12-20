@@ -2,6 +2,7 @@
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/widgets/Header.astro';
 import Footer from '~/components/widgets/Footer.astro';
+import ContactDialog from '~/components/common/ContactDialog.astro';
 import AnchorScroll from '~/components/common/AnchorScroll.astro';
 
 import { headerData, footerData } from '~/navigation';
@@ -33,6 +34,7 @@ const { metadata } = Astro.props;
     <slot />
   </main>
   {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerData} />}
+  {Astro.url.pathname !== '/' && <ContactDialog />}
 </Layout>
 
 <script>
@@ -46,7 +48,7 @@ const { metadata } = Astro.props;
   };
 
   function setTopic(doc: Document, topic = '') {
-    const field = doc.querySelector<HTMLInputElement>('#contact input[name="topic"]');
+    const field = doc.querySelector<HTMLInputElement>('#form-contact input[name="topic"]');
     const badge = doc.querySelector<HTMLElement>('[data-topic-badge]');
     const label = badge?.querySelector('[data-topic-text]');
     if (!field || !badge || !label) return;
@@ -59,28 +61,32 @@ const { metadata } = Astro.props;
     return link.getAttribute('data-contact-topic') ?? topics[link.closest('header, section[id]')?.id ?? ''];
   }
 
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) return;
-    if (event.target.closest('[data-clear-topic]')) {
-      setTopic(document);
-      document.querySelector<HTMLInputElement>('#contact input[name="name"]')?.focus({ preventScroll: true });
-      return;
-    }
-    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a[href="#contact"], a[href="/#contact"]');
-    if (link && document.getElementById('contact')) {
-      const topic = topicFor(link);
-      if (topic) setTopic(document, topic);
-    }
-  });
-
-  document.addEventListener('astro:before-swap', (event) => {
-    if (event.to.hash === '#contact' && event.sourceElement) {
-      setTopic(event.newDocument, topicFor(event.sourceElement));
-    }
-  });
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest('[data-clear-topic]')) {
+        setTopic(document);
+        document.querySelector<HTMLInputElement>('#form-contact input[name="name"]')?.focus({ preventScroll: true });
+        return;
+      }
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href="#contact"], a[href="/#contact"]');
+      if (!link) return;
+      const dialog = document.querySelector<HTMLDialogElement>('#contact-dialog');
+      if (dialog && link.closest('header, main')) {
+        event.preventDefault();
+        setTopic(document, topicFor(link));
+        dialog.showModal();
+      } else if (!dialog) {
+        const topic = topicFor(link);
+        if (topic) setTopic(document, topic);
+      }
+    },
+    true
+  );
 
   document.addEventListener('reset', (event) => {
-    if (event.target instanceof HTMLFormElement && event.target.closest('#contact')) setTopic(document);
+    if (event.target instanceof HTMLFormElement && event.target.id === 'form-contact') setTopic(document);
   });
 </script>

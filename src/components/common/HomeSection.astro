@@ -16,10 +16,9 @@ interface Props {
   items?: Item[];
   stats?: Stat[];
   faqItems?: Item[];
-  formAction?: string;
 }
 
-const { section, items = [], stats = [], faqItems = [], formAction } = Astro.props;
+const { section, items = [], stats = [], faqItems = [] } = Astro.props;
 const data = section.data;
 const sectionItems = data.items?.length ? data.items : items;
 const sectionStats = data.stats?.length ? data.stats : stats;
@@ -221,21 +220,6 @@ const faqSource = data.source === 'faq' ? faqItems : sectionItems;
       title={data.title}
       subtitle={data.subtitle}
       classes={screen}
-      action={formAction || undefined}
-      inputs={[
-        { type: 'text', name: 'name', label: 'Ваше имя', autocomplete: 'name', required: true },
-        {
-          type: 'text',
-          name: 'contact',
-          label: 'Телефон или email',
-          placeholder: 'Номер или адрес почты',
-          required: true,
-        },
-      ]}
-      textarea={{ label: 'Описание задачи', placeholder: 'Что хотите автоматизировать?', name: 'message', required: true }}
-      disclaimer={{ label: 'Я согласен на обработку персональных данных в соответствии с', href: '/privacy', required: true }}
-      button="Отправить заявку"
-      unconfiguredMessage="Отправка пока не подключена. Свяжитесь с нами по телефону или электронной почте."
       bg={sectionBackground}
     />
   )
